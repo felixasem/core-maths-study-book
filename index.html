@@ -824,6 +824,107 @@ const MORE2={
 {q:"A line of best fit passes through the mean point (4, 10) and (0, 2). Find its gradient.",a:["2"],h:"Gradient = change in y ÷ change in x.",sol:"(10 − 2) ÷ (4 − 0) = 8 ÷ 4 = 2"}]
 };
 T.forEach(t=>t.pr.push(...(MORE2[t.id]||[])));
+const MORE3={
+"surds":[
+{q:"Simplify √50.",a:["5sqrt2","5√2","5root2"],h:"50 = 25 × 2, and √25 = 5.",sol:"√50 = √25 × √2 = 5√2"},
+{q:"Work out √12 × √3.",a:["6"],h:"√a × √b = √(ab).",sol:"√12 × √3 = √36 = 6"},
+{q:"Simplify 2√3 + 5√3.",a:["7sqrt3","7√3","7root3"],h:"Add them like 2x + 5x.",sol:"(2 + 5)√3 = 7√3"},
+{q:"Rationalise 6/√3.",a:["2sqrt3","2√3","2root3"],h:"Multiply top and bottom by √3.",sol:"6√3/3 = 2√3"},
+{q:"Simplify √20 + √45.",a:["5sqrt5","5√5","5root5"],h:"Write both as a number times √5.",sol:"√20 = 2√5 and √45 = 3√5, so 2√5 + 3√5 = 5√5"},
+{q:"Expand (√5 + 1)(√5 − 1).",a:["4"],h:"Difference of two squares: (a + b)(a − b) = a² − b².",sol:"(√5)² − 1² = 5 − 1 = 4"}],
+"indices":[
+{q:"Evaluate 8^(2/3).",a:["4"],h:"Cube root first, then square.",sol:"∛8 = 2, then 2² = 4"},
+{q:"Evaluate 3⁻².",a:["1/9"],h:"A negative power means 1 over.",sol:"3⁻² = 1/3² = 1/9"},
+{q:"Simplify x³ × x⁵. (type powers as x^8)",a:["x^8","x8","x⁸"],h:"Multiplying: add the powers.",sol:"x³⁺⁵ = x⁸"},
+{q:"Solve 3ˣ = 81.",a:["4"],h:"Write 81 as a power of 3.",sol:"81 = 3⁴, so x = 4"},
+{q:"Solve 9ˣ = 27.",a:["1.5","3/2"],h:"Write both as powers of 3.",sol:"3²ˣ = 3³ → 2x = 3 → x = 1.5"},
+{q:"Simplify (2x²)³. (type powers as x^6)",a:["8x^6","8x6","8x⁶"],h:"Cube the 2 and the x² separately.",sol:"2³ × x⁶ = 8x⁶"}],
+"logarithms":[
+{q:"Evaluate log₃27.",a:["3"],h:"3 to what power gives 27?",sol:"3³ = 27, so log₃27 = 3"},
+{q:"Simplify log 50 + log 2.",a:["2"],h:"log a + log b = log ab.",sol:"log 100 = 2"},
+{q:"Simplify log 200 − log 2.",a:["2"],h:"log a − log b = log (a ÷ b).",sol:"log 100 = 2"},
+{q:"Solve log₂x = 6.",a:["64"],h:"Change to index form: x = 2⁶.",sol:"x = 2⁶ = 64"},
+{q:"Evaluate log₉3.",a:["0.5","1/2"],h:"3 is the square root of 9.",sol:"9^(1/2) = 3, so log₉3 = ½"},
+{q:"Simplify 3 log 2 + log 125.",a:["3"],h:"3 log 2 = log 2³ = log 8.",sol:"log 8 + log 125 = log 1000 = 3"}],
+"modular":[
+{q:"Find 50 mod 6.",a:["2"],h:"Divide 50 by 6 and keep the remainder.",sol:"50 = 8 × 6 + 2, so the answer is 2"},
+{q:"Find (7 + 9) mod 6.",a:["4"],h:"Add first, then find the remainder.",sol:"16 = 2 × 6 + 4, so the answer is 4"},
+{q:"Find (8 × 5) mod 6.",a:["4"],h:"Multiply first, then find the remainder.",sol:"40 = 6 × 6 + 4, so the answer is 4"},
+{q:"Today is Monday. What day is it in 30 days?",a:["wednesday"],h:"Find 30 mod 7, then count on.",sol:"30 = 4 × 7 + 2. Monday + 2 days = Wednesday"},
+{q:"Solve x + 4 ≡ 2 (mod 7), with x between 0 and 6.",a:["5"],h:"Try values of x until x + 4 leaves remainder 2.",sol:"5 + 4 = 9 = 7 + 2, so x = 5"},
+{q:"Solve 2x ≡ 3 (mod 7), with x between 0 and 6.",a:["5"],h:"Try x = 0, 1, 2, … until 2x leaves remainder 3.",sol:"2 × 5 = 10 = 7 + 3, so x = 5"}],
+"simultaneous":[
+{q:"x + y = 12 and x − y = 4. Find y.",a:["4"],h:"Add the equations to find x first.",sol:"2x = 16 → x = 8, so y = 12 − 8 = 4"},
+{q:"2x + 3y = 13 and x + y = 5. Find y.",a:["3"],h:"Double the second equation, then subtract.",sol:"2x + 2y = 10. Subtract: y = 13 − 10 = 3"},
+{q:"y = 2x and x + y = 15. Find x.",a:["5"],h:"Put 2x in place of y.",sol:"x + 2x = 15 → 3x = 15 → x = 5"},
+{q:"5x − 2y = 4 and 3x + 2y = 12. Find x.",a:["2"],h:"Add the equations: the y terms cancel.",sol:"8x = 16 → x = 2"},
+{q:"Ama is 4 years older than Kofi. Their ages add up to 30. How old is Ama?",a:["17"],h:"a = k + 4 and a + k = 30.",sol:"(k + 4) + k = 30 → 2k = 26 → k = 13, so Ama is 17"},
+{q:"2 pens and 3 books cost GH₵19. 2 pens and 1 book cost GH₵9. Find the price of one book.",a:["5"],h:"Subtract the second equation from the first.",sol:"2 books = 19 − 9 = 10, so one book = GH₵5"}],
+"transformations":[
+{q:"Reflect (2, −5) in the x-axis.",a:["(2,5)"],h:"Reflecting in the x-axis changes the sign of y.",sol:"(2, 5)"},
+{q:"Reflect (3, 4) in the line y = −x.",a:["(-4,-3)"],h:"(x, y) → (−y, −x).",sol:"(−4, −3)"},
+{q:"Translate (5, −2) by the vector (−4, 6).",a:["(1,4)"],h:"Add the vector to the point.",sol:"(5 − 4, −2 + 6) = (1, 4)"},
+{q:"Enlarge (4, 6) by scale factor ½ from the origin.",a:["(2,3)"],h:"Multiply both numbers by ½.",sol:"(2, 3)"},
+{q:"Rotate (2, 5) through 90° anticlockwise about the origin.",a:["(-5,2)"],h:"(x, y) → (−y, x).",sol:"(−5, 2)"},
+{q:"A translation moves (1, 2) to (4, 7). Find the translation vector as (x,y).",a:["(3,5)"],h:"Image minus start.",sol:"(4 − 1, 7 − 2) = (3, 5)"}],
+"data":[
+{q:"Out of 40 people, 10 chose rice. What angle on a pie chart?",a:["90"],h:"Angle = part ÷ total × 360°.",sol:"10 ÷ 40 × 360° = 90°"},
+{q:"A 45° slice of a pie chart of 160 people stands for how many people?",a:["20"],h:"People = angle ÷ 360 × total.",sol:"45 ÷ 360 × 160 = 20"},
+{q:"Find the mean of 3, 7, 8, 10, 12.",a:["8"],h:"Add them up and divide by 5.",sol:"40 ÷ 5 = 8"},
+{q:"Find the median of 4, 9, 2, 7, 5.",a:["5"],h:"Put them in order first.",sol:"2, 4, 5, 7, 9. The middle one is 5"},
+{q:"Find the mode of 2, 3, 3, 5, 3, 7, 5.",a:["3"],h:"Which value appears most often?",sol:"3 appears 3 times, more than any other"},
+{q:"Find the range of 12, 5, 20, 9.",a:["15"],h:"Largest minus smallest.",sol:"20 − 5 = 15"}],
+"ratio":[
+{q:"Simplify 24 : 36.",a:["2:3"],h:"Divide both sides by 12.",sol:"24 : 36 = 2 : 3"},
+{q:"Share GH₵120 in the ratio 1 : 2 : 3. What is the largest share?",a:["60"],h:"There are 1 + 2 + 3 = 6 parts.",sol:"One part = 120 ÷ 6 = 20, so the largest share = 3 × 20 = GH₵60"},
+{q:"6 pens cost GH₵18. How much do 10 pens cost?",a:["30"],h:"Find the cost of one pen first.",sol:"One pen = 18 ÷ 6 = 3, so 10 pens = GH₵30"},
+{q:"A bus travels at 50 km/h for 3.5 hours. How far does it go (km)?",a:["175"],h:"Distance = speed × time.",sol:"50 × 3.5 = 175 km"},
+{q:"4 taps fill a tank in 6 hours. How many hours do 3 taps take?",a:["8"],h:"Fewer taps take longer (inverse proportion).",sol:"4 × 6 = 24 tap-hours, so 24 ÷ 3 = 8 hours"},
+{q:"The ratio of boys to girls is 3 : 4. There are 21 boys. How many girls are there?",a:["28"],h:"3 parts = 21, so find one part.",sol:"One part = 21 ÷ 3 = 7, so girls = 4 × 7 = 28"}],
+"sequences":[
+{q:"Find the 15th term of 4, 9, 14, …",a:["74"],h:"Tₙ = a + (n − 1)d.",sol:"4 + 14 × 5 = 74"},
+{q:"Find the 6th term of the GP 2, 6, 18, …",a:["486"],h:"Tₙ = arⁿ⁻¹ with r = 3.",sol:"2 × 3⁵ = 2 × 243 = 486"},
+{q:"Find the nth term of 3, 7, 11, … (type like 4n-1)",a:["4n-1","-1+4n"],h:"d = 4, so start with 4n and adjust.",sol:"Tₙ = 3 + (n − 1)4 = 4n − 1"},
+{q:"Find the sum of the first 20 terms of 3, 5, 7, …",a:["440"],h:"Sₙ = n/2 × (2a + (n − 1)d).",sol:"20/2 × (6 + 19 × 2) = 10 × 44 = 440"},
+{q:"Find the next term of 1, 4, 9, 16, …",a:["25"],h:"These are square numbers.",sol:"5² = 25"},
+{q:"Find the sum to infinity of the GP 8, 4, 2, …",a:["16"],h:"S∞ = a ÷ (1 − r) with r = ½.",sol:"8 ÷ (1 − ½) = 8 ÷ ½ = 16"}],
+"mensuration":[
+{q:"Find the volume of a cuboid 5 cm × 4 cm × 3 cm.",a:["60"],h:"Length × width × height.",sol:"5 × 4 × 3 = 60 cm³"},
+{q:"Find the total surface area of a cube with side 3 cm.",a:["54"],h:"6 faces, each a square.",sol:"6 × 3² = 6 × 9 = 54 cm²"},
+{q:"Find the curved surface area of a cylinder with r = 7 cm and h = 10 cm. (π = 22/7)",a:["440"],h:"Curved area = 2πrh.",sol:"2 × 22/7 × 7 × 10 = 440 cm²"},
+{q:"Find the volume of a pyramid with a square base of side 6 cm and height 5 cm.",a:["60"],h:"V = ⅓ × base area × height.",sol:"⅓ × 36 × 5 = 60 cm³"},
+{q:"Find the volume of a hemisphere with r = 3 cm. (π = 3.14)",a:["56.52"],h:"Hemisphere = half a sphere = ⅔πr³.",sol:"⅔ × 3.14 × 27 = 56.52 cm³"},
+{q:"Change 2.5 litres to cm³.",a:["2500"],h:"1 litre = 1000 cm³.",sol:"2.5 × 1000 = 2500 cm³"}],
+"probability":[
+{q:"Two dice are thrown. P(total of 7)? (fraction like 1/2)",a:["1/6","6/36"],h:"Count the pairs that add to 7.",sol:"(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 out of 36 = 1/6"},
+{q:"A card is drawn from a pack of 52. P(king)?",a:["1/13","4/52"],h:"There are 4 kings.",sol:"4/52 = 1/13"},
+{q:"A bag has 5 red and 3 blue balls. Two are picked without replacement. P(both red)?",a:["5/14","20/56"],h:"Multiply: 5/8 × 4/7.",sol:"5/8 × 4/7 = 20/56 = 5/14"},
+{q:"A and B cannot happen together. P(A) = 0.4 and P(B) = 0.3. Find P(A or B).",a:["0.7"],h:"Mutually exclusive: add.",sol:"0.4 + 0.3 = 0.7"},
+{q:"A and B are independent. P(A) = 1/2 and P(B) = 1/3. Find P(A and B).",a:["1/6"],h:"Independent: multiply.",sol:"1/2 × 1/3 = 1/6"},
+{q:"A coin is tossed 3 times. P(three tails)?",a:["1/8"],h:"½ × ½ × ½.",sol:"1/8"}],
+"vectors":[
+{q:"a = (3, −2), b = (1, 4). Find a + b as (x,y).",a:["(4,2)"],h:"Add tops, add bottoms.",sol:"(3 + 1, −2 + 4) = (4, 2)"},
+{q:"a = (3, −2). Find 3a as (x,y).",a:["(9,-6)"],h:"Multiply both numbers by 3.",sol:"(9, −6)"},
+{q:"Find the magnitude of (−3, 4).",a:["5"],h:"√(x² + y²). A negative squared is positive.",sol:"√(9 + 16) = √25 = 5"},
+{q:"A is (1, 2) and B is (4, −2). Find AB as (x,y).",a:["(3,-4)"],h:"AB = OB − OA.",sol:"(4 − 1, −2 − 2) = (3, −4)"},
+{q:"In the question above, find |AB|.",a:["5"],h:"Magnitude of (3, −4).",sol:"√(9 + 16) = 5"},
+{q:"a = (2, 1), b = (−1, 3). Find 2a − b as (x,y).",a:["(5,-1)"],h:"Work out 2a first.",sol:"2a = (4, 2). (4 − (−1), 2 − 3) = (5, −1)"}],
+"trigonometry":[
+{q:"What is tan 45°?",a:["1"],h:"In a 45° right triangle, opposite = adjacent.",sol:"tan 45° = 1"},
+{q:"cos θ = 0.5. Find θ.",a:["60"],h:"Which special angle has cos = ½?",sol:"cos 60° = 0.5, so θ = 60°"},
+{q:"Opposite = 6 cm and hypotenuse = 12 cm. Find the angle.",a:["30"],h:"sin θ = opposite ÷ hypotenuse.",sol:"sin θ = 6/12 = 0.5 → θ = 30°"},
+{q:"Hypotenuse 10 cm, angle 60°. Find the side adjacent to the angle.",a:["5"],h:"adjacent = hypotenuse × cos θ.",sol:"10 × cos 60° = 10 × 0.5 = 5 cm"},
+{q:"From the top of a 20 m cliff, the angle of depression of a boat is 45°. How far is the boat from the foot of the cliff (m)?",a:["20"],h:"tan 45° = 1, so the two sides are equal.",sol:"distance = 20 ÷ tan 45° = 20 m"},
+{q:"A right triangle has sides 3, 4 and 5. Find sin of the angle opposite the side 3.",a:["0.6","3/5"],h:"sin = opposite ÷ hypotenuse.",sol:"3/5 = 0.6"}],
+"spread":[
+{q:"Find the range of 3, 9, 4, 12.",a:["9"],h:"Largest minus smallest.",sol:"12 − 3 = 9"},
+{q:"Find the variance of 2, 4, 6, 8.",a:["5"],h:"Mean = 5. Average the squared distances from the mean.",sol:"(9 + 1 + 1 + 9) ÷ 4 = 20 ÷ 4 = 5"},
+{q:"Find the standard deviation of 2, 4, 6, 8 to 2 d.p.",a:["2.24"],h:"SD = √variance. The variance is 5.",sol:"√5 = 2.24"},
+{q:"The standard deviation is 3. Find the variance.",a:["9"],h:"Variance = SD².",sol:"3² = 9"},
+{q:"Find the mean deviation of 2, 4, 6, 8.",a:["2"],h:"Mean = 5. Average the distances from the mean.",sol:"(3 + 1 + 1 + 3) ÷ 4 = 8 ÷ 4 = 2"},
+{q:"10 is added to every value in a data set. Does the standard deviation change? (yes/no)",a:["no"],h:"Does the spread change if everything moves up together?",sol:"No: the values move together, so the spread stays the same"}]
+};
+T.forEach(t=>t.pr.push(...(MORE3[t.id]||[])));
 const X=(q,...steps)=>({q:`<span class="exam">Exam style</span> ${q}`,steps});
 const MOREX={
 sets:[X(`100 students: 45 study Maths, 40 English, 35 French. 15 study Maths and English, 12 Maths and French, 10 English and French, and 5 study all three. How many study none?`,`Fill the centre first: all three = 5`,`Maths and English only = 15 − 5 = 10; Maths and French only = 12 − 5 = 7; English and French only = 10 − 5 = 5`,`Maths only = 45 − 10 − 7 − 5 = 23`,`English only = 40 − 10 − 5 − 5 = 20; French only = 35 − 7 − 5 − 5 = 18`,`Inside the circles: 23 + 20 + 18 + 10 + 7 + 5 + 5 = 88`,`None = 100 − 88 = <span class="ans">12 students</span>`)],
