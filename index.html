@@ -708,6 +708,122 @@ bearings:[P(`What is the bearing of North-East?`,['045'],`Halfway between North 
 'cumulative-frequency':[P(`Frequencies are 2, 5, 8, 5. What is the third cumulative frequency?`,'15',`2 + 5 + 8`,`15`),P(`What is the upper class boundary of 21–30?`,'30.5',`Halfway between 30 and 31.`,`30.5`),P(`There are 60 values. At which position is the median read?`,'30',`n ÷ 2`,`30th`),P(`There are 60 values. At which position is Q₃ read?`,'45',`3n ÷ 4`,`45th`),P(`Q₁ = 15 and Q₃ = 27. Find the semi-interquartile range.`,'6',`(Q₃ − Q₁) ÷ 2`,`12 ÷ 2 = 6`),P(`There are 80 values. At which position is Q₁ read?`,'20',`n ÷ 4`,`20th`)]
 };
 T.forEach(t=>t.pr.push(...(MORE[t.id]||[])));
+const MORE2={
+"quadratics":[
+{q:"Solve x² + x − 12 = 0. Give the positive root.",a:["3"],h:"Find two numbers that multiply to −12 and add to 1.",sol:"(x + 4)(x − 3) = 0, so x = −4 or x = 3. Positive root: 3"},
+{q:"Solve x² − 2x − 15 = 0. Give the negative root.",a:["-3"],h:"Two numbers that multiply to −15 and add to −2.",sol:"(x − 5)(x + 3) = 0, so x = 5 or x = −3. Negative root: −3"},
+{q:"Solve 3x² − 12 = 0. Give the positive root.",a:["2"],h:"Divide by 3 first.",sol:"3x² = 12 → x² = 4 → x = ±2. Positive root: 2"},
+{q:"A rectangle is x cm long and (x − 3) cm wide. Its area is 28 cm². Find x.",a:["7"],h:"x(x − 3) = 28, then make one side 0.",sol:"x² − 3x − 28 = 0 → (x − 7)(x + 4) = 0 → x = 7 (a length cannot be −4)"},
+{q:"x² + bx + 10 = 0 has roots 2 and 5. Find b.",a:["-7"],h:"Sum of roots = −b.",sol:"(x − 2)(x − 5) = x² − 7x + 10, so b = −7"},
+{q:"Use the formula to solve x² + 2x − 4 = 0. Give the positive root to 2 d.p.",a:["1.24"],h:"x = (−b ± √(b² − 4ac)) ÷ 2a with a = 1, b = 2, c = −4.",sol:"x = (−2 ± √(4 + 16)) ÷ 2 = (−2 ± 4.472) ÷ 2 → x = 1.24 (or −3.24)"}],
+"variation":[
+{q:"y varies inversely as the square of x; y = 9 when x = 2. Find y when x = 3.",a:["4"],h:"y = k/x². Find k first.",sol:"k = 9 × 2² = 36, so y = 36 ÷ 3² = 36 ÷ 9 = 4"},
+{q:"y varies directly as x; y = 12 when x = 4. Find x when y = 30.",a:["10"],h:"y = kx. Find k, then solve for x.",sol:"k = 12 ÷ 4 = 3, so 30 = 3x → x = 10"},
+{q:"The cost of a round mat varies as the square of its radius. A mat of radius 1 m costs GH₵40. Find the cost of a mat of radius 3 m.",a:["360"],h:"C = kr².",sol:"k = 40 ÷ 1² = 40, so C = 40 × 3² = 40 × 9 = GH₵360"},
+{q:"y varies directly as x and inversely as z; y = 6 when x = 4 and z = 2. Find y when x = 10 and z = 5.",a:["6"],h:"y = kx/z.",sol:"6 = 4k/2 → k = 3, so y = 3 × 10 ÷ 5 = 6"},
+{q:"y is partly constant and partly varies as x: y = a + bx. y = 7 when x = 1, and y = 11 when x = 3. Find a.",a:["5"],h:"Subtract the two equations to find b first.",sol:"a + 3b = 11 and a + b = 7 → 2b = 4 → b = 2, so a = 7 − 2 = 5"},
+{q:"A journey takes 3 hours at 60 km/h. Time varies inversely as speed. How many hours does it take at 90 km/h?",a:["2"],h:"t = k/s. Find k first.",sol:"k = 3 × 60 = 180, so t = 180 ÷ 90 = 2 hours"}],
+"logic":[
+{q:"p is false and q is false. Is p ⇒ q true or false?",a:["true"],h:"\"If p then q\" is only false when p is true and q is false.",sol:"True: p is false, so the implication cannot be broken"},
+{q:"p is true and q is false. Is p ∧ q true or false?",a:["false"],h:"\"And\" needs both to be true.",sol:"False, because q is false"},
+{q:"p is true and q is false. Is p ⇔ q true or false?",a:["false"],h:"\"If and only if\" is true when both have the same truth value.",sol:"False: p and q have different truth values"},
+{q:"p is false and q is false. Is p ⇔ q true or false?",a:["true"],h:"Same truth value on both sides?",sol:"True: both are false, so they match"},
+{q:"All Ghanaians are Africans. Kofi is a Ghanaian. Is Kofi an African? (yes/no)",a:["yes"],h:"Draw the Ghanaians circle inside the Africans circle.",sol:"Yes: Kofi is in the Ghanaians circle, which is inside the Africans circle"},
+{q:"All dogs are animals. Ama's pet is an animal. Must Ama's pet be a dog? (yes/no)",a:["no"],h:"The animals circle has things outside the dogs circle too.",sol:"No: the pet could be any animal, like a cat or a goat"},
+{q:"How many rows does a truth table for p, q and r have?",a:["8"],h:"Each statement doubles the rows.",sol:"2 × 2 × 2 = 8 rows"}],
+"circle-theorems":[
+{q:"The angle at the centre is 140°. Find the angle at the circumference on the same arc.",a:["70"],h:"The angle at the centre is twice the angle at the circumference.",sol:"140° ÷ 2 = 70°"},
+{q:"AB is a diameter and C is on the circle. Angle CAB = 32°. Find angle ABC.",a:["58"],h:"Angle ACB is in a semicircle.",sol:"Angle ACB = 90°, so ABC = 180° − 90° − 32° = 58°"},
+{q:"Opposite angles of a cyclic quadrilateral are x and 2x. Find x.",a:["60"],h:"Opposite angles of a cyclic quadrilateral add to 180°.",sol:"x + 2x = 180° → 3x = 180° → x = 60°"},
+{q:"The angle between a tangent and a chord is 55°. Find the angle in the alternate segment.",a:["55"],h:"Alternate segment theorem.",sol:"The angle in the alternate segment equals the tangent–chord angle: 55°"},
+{q:"PA and PB are tangents from P to a circle with centre O. Angle APB = 50°. Find angle AOB.",a:["130"],h:"OAPB is a quadrilateral with two 90° angles.",sol:"360° − 90° − 90° − 50° = 130°"},
+{q:"A circle has radius 5 cm. A tangent from P is 12 cm long. Find OP.",a:["13"],h:"The radius meets the tangent at 90°, so use Pythagoras.",sol:"OP² = 5² + 12² = 25 + 144 = 169 → OP = 13 cm"}],
+"bearings":[
+{q:"What is the bearing of South-West?",a:["225"],h:"Halfway between South (180°) and West (270°).",sol:"225°"},
+{q:"Find the back bearing of 045°.",a:["225"],h:"Add 180° if the bearing is under 180°.",sol:"45° + 180° = 225°"},
+{q:"The bearing of Q from P is 060°. Find the bearing of P from Q.",a:["240"],h:"Back bearing: add 180°.",sol:"60° + 180° = 240°"},
+{q:"A ship sails 8 km due East, then 6 km due South. How far is it from the start (km)?",a:["10"],h:"East and South meet at a right angle.",sol:"√(8² + 6²) = √(64 + 36) = √100 = 10 km"},
+{q:"A girl walks 10 km on a bearing of 030°. How far north of the start is she, to 1 d.p.?",a:["8.7","8.66"],h:"North distance = distance × cos(bearing).",sol:"10 × cos 30° = 10 × 0.866 = 8.7 km"},
+{q:"In the question above, how far east of the start is she (km)?",a:["5"],h:"East distance = distance × sin(bearing).",sol:"10 × sin 30° = 10 × 0.5 = 5 km"}],
+"cumulative-frequency":[
+{q:"What is the lower class boundary of the class 31–40?",a:["30.5"],h:"Take 0.5 away from the lower class limit.",sol:"31 − 0.5 = 30.5"},
+{q:"What is the class width of 11–20?",a:["10"],h:"Upper boundary minus lower boundary.",sol:"20.5 − 10.5 = 10"},
+{q:"There are 40 values. At which position is the median read?",a:["20"],h:"Median at n ÷ 2 on the ogive.",sol:"40 ÷ 2 = 20th position"},
+{q:"There are 100 values. At which position is Q₁ read?",a:["25"],h:"Q₁ at n ÷ 4.",sol:"100 ÷ 4 = 25th position"},
+{q:"Q₁ = 18, median = 25 and Q₃ = 34. Find the interquartile range.",a:["16"],h:"IQR = Q₃ − Q₁ (the median is not needed).",sol:"34 − 18 = 16"},
+{q:"200 students sat a test. At which position is the 90th percentile read?",a:["180"],h:"90th percentile at 90% of n.",sol:"90 ÷ 100 × 200 = 180th position"}],
+"formulae":[
+{q:"Make u the subject of v = u + at.",a:["v-at"],h:"Take at away from both sides.",sol:"u = v − at"},
+{q:"Make x the subject of y = (x + 4)/2.",a:["2y-4"],h:"Multiply both sides by 2 first.",sol:"2y = x + 4 → x = 2y − 4"},
+{q:"Make r the subject of A = πr². (Type √ or sqrt.)",a:["√(a/π)","sqrt(a/π)","√(a/pi)","sqrt(a/pi)"],h:"Divide by π, then take the square root.",sol:"r² = A/π → r = √(A/π)"},
+{q:"Simplify 1/2 + 1/x into one fraction.",a:["(x+2)/(2x)","(x+2)/2x","(2+x)/(2x)","(2+x)/2x"],h:"Common denominator is 2x.",sol:"x/(2x) + 2/(2x) = (x + 2)/(2x)"},
+{q:"Simplify (x² + 5x + 6)/(x + 2).",a:["x+3","3+x"],h:"Factorise the top first.",sol:"(x + 2)(x + 3)/(x + 2) = x + 3"},
+{q:"F = 9C/5 + 32. Find F when C = 100.",a:["212"],h:"Multiply first, then add 32.",sol:"9 × 100 ÷ 5 + 32 = 180 + 32 = 212"}],
+"compound-interest":[
+{q:"Find the amount when GH₵5000 is saved at 10% compound interest for 3 years.",a:["6655"],h:"A = P(1 + r/100)ⁿ.",sol:"5000 × 1.1³ = 5000 × 1.331 = GH₵6655"},
+{q:"In the question above, how much is the interest?",a:["1655"],h:"Interest = amount − principal.",sol:"6655 − 5000 = GH₵1655"},
+{q:"Find the amount when GH₵1200 is saved at 5% compound interest for 2 years.",a:["1323"],h:"Multiply by 1.05 twice.",sol:"1200 × 1.05² = 1200 × 1.1025 = GH₵1323"},
+{q:"A car worth GH₵20 000 depreciates by 20% a year. Find its value after 2 years.",a:["12800"],h:"Multiply by 0.8 each year.",sol:"20 000 × 0.8² = 20 000 × 0.64 = GH₵12 800"},
+{q:"A town of 10 000 people grows by 2% a year. Find the population after 2 years.",a:["10404"],h:"Multiply by 1.02 each year.",sol:"10 000 × 1.02² = 10 000 × 1.0404 = 10 404"},
+{q:"A phone worth GH₵2400 loses 25% of its value each year. Find its value after 2 years.",a:["1350"],h:"Multiply by 0.75 each year.",sol:"2400 × 0.75 = 1800, then 1800 × 0.75 = GH₵1350"}],
+"arcs-sectors":[
+{q:"Find the arc length: radius 14 cm, angle 90°. (π = 22/7)",a:["22"],h:"Arc = θ/360 × 2πr.",sol:"90/360 × 2 × 22/7 × 14 = ¼ × 88 = 22 cm"},
+{q:"Find the sector area: radius 7 cm, angle 72°. (π = 22/7)",a:["30.8"],h:"Sector = θ/360 × πr².",sol:"72/360 × 22/7 × 49 = 0.2 × 154 = 30.8 cm²"},
+{q:"Find the perimeter of a sector with radius 7 cm and angle 90°. (π = 22/7)",a:["25"],h:"Perimeter = arc + two radii.",sol:"Arc = ¼ × 44 = 11 cm, so perimeter = 11 + 7 + 7 = 25 cm"},
+{q:"An arc is 44 cm long and the radius is 14 cm. Find the angle at the centre. (π = 22/7)",a:["180"],h:"Compare the arc with the full circumference.",sol:"Circumference = 2 × 22/7 × 14 = 88 cm. 44/88 × 360° = 180°"},
+{q:"A circle has circumference 88 cm. Find its radius. (π = 22/7)",a:["14"],h:"C = 2πr, so r = C ÷ 2π.",sol:"r = 88 ÷ (2 × 22/7) = 88 × 7/44 = 14 cm"},
+{q:"A sector of radius 7 cm has area 38.5 cm². Find its angle. (π = 22/7)",a:["90"],h:"Compare with the full circle area.",sol:"Circle area = 154 cm². 38.5/154 × 360° = ¼ × 360° = 90°"}],
+"similar-shapes":[
+{q:"A 3, 4, 5 triangle is similar to a triangle whose shortest side is 9 cm. Find its longest side.",a:["15"],h:"Scale factor = 9 ÷ 3.",sol:"Scale factor 3, so 5 × 3 = 15 cm"},
+{q:"Two similar shapes have areas in the ratio 4 : 9. What is the ratio of their lengths?",a:["2:3"],h:"Take the square root of each part.",sol:"√4 : √9 = 2 : 3"},
+{q:"A small jug holds 2 litres. A similar jug is twice as tall. How many litres does it hold?",a:["16"],h:"Volume scale factor = (length scale factor)³.",sol:"2³ = 8, so 2 × 8 = 16 litres"},
+{q:"In triangle ABC, DE is parallel to BC with D on AB. AD = 3 cm, AB = 9 cm and DE = 4 cm. Find BC.",a:["12"],h:"Triangles ADE and ABC are similar.",sol:"Scale factor = 9 ÷ 3 = 3, so BC = 4 × 3 = 12 cm"},
+{q:"A map has scale 1 : 50 000. Two towns are 4 cm apart on the map. How many km apart are they?",a:["2"],h:"Multiply, then change cm to km (÷ 100 000).",sol:"4 × 50 000 = 200 000 cm = 2 km"},
+{q:"A model car is made to a scale of 1 : 20. The model is 20 cm long. How long is the real car in metres?",a:["4"],h:"Multiply by 20, then change cm to m.",sol:"20 × 20 = 400 cm = 4 m"}],
+"linear-programming":[
+{q:"Does (3, 1) satisfy y ≥ 2x − 4? (yes/no)",a:["no"],h:"Put x = 3 into the right side.",sol:"2 × 3 − 4 = 2, and 1 ≥ 2 is false, so no"},
+{q:"Is the boundary line of y &lt; 4 solid or dashed?",a:["dashed"],h:"Is the line itself included?",sol:"Dashed, because < does not include the line"},
+{q:"Write \"y is at least 5\" as an inequality.",a:["y≥5","y>=5"],h:"\"At least\" means 5 or more.",sol:"y ≥ 5"},
+{q:"A farmer has at most 50 acres for maize (x acres) and rice (y acres). Write this as an inequality.",a:["x+y≤50","x+y<=50","y+x≤50","y+x<=50"],h:"The total land is x + y.",sol:"x + y ≤ 50"},
+{q:"Corners are (0, 0), (6, 0), (4, 3) and (0, 5). Find the maximum of P = 3x + 4y.",a:["24"],h:"Work out P at every corner.",sol:"P = 0, 18, 24, 20. Maximum = 24 at (4, 3)"},
+{q:"Corners are (1, 1), (4, 1) and (1, 5). Find the minimum of C = 2x + y.",a:["3"],h:"Work out C at every corner.",sol:"C = 3, 9, 7. Minimum = 3 at (1, 1)"}],
+"business":[
+{q:"A trader buys a radio for GH₵80 and sells it for GH₵100. Find the profit percent.",a:["25"],h:"Profit ÷ cost price × 100.",sol:"Profit = 20. 20 ÷ 80 × 100 = 25%"},
+{q:"A trader buys goods for GH₵200 and sells them for GH₵170. Find the loss percent.",a:["15"],h:"Loss ÷ cost price × 100.",sol:"Loss = 30. 30 ÷ 200 × 100 = 15%"},
+{q:"After a 20% discount, a dress costs GH₵320. Find the original price.",a:["400"],h:"GH₵320 is 80% of the original.",sol:"320 ÷ 0.8 = GH₵400"},
+{q:"A worker earns GH₵2400 a month. 5.5% is taken for SSNIT. How much is taken?",a:["132"],h:"5.5 ÷ 100 × 2400.",sol:"0.055 × 2400 = GH₵132"},
+{q:"A man buys 200 shares at GH₵1.50 each. How much does he pay?",a:["300"],h:"Number of shares × price per share.",sol:"200 × 1.50 = GH₵300"},
+{q:"A family uses 150 units of electricity at GH₵1.20 a unit, plus a GH₵10 service charge. Find the bill.",a:["190"],h:"Units × rate, then add the charge.",sol:"150 × 1.20 = 180, then 180 + 10 = GH₵190"}],
+"sine-cosine-rules":[
+{q:"Find the area of a triangle with sides 8 cm and 6 cm and an angle of 30° between them.",a:["12"],h:"Area = ½ab sin C.",sol:"½ × 8 × 6 × sin 30° = 24 × 0.5 = 12 cm²"},
+{q:"Find the area of a triangle with sides 12 cm and 10 cm and an angle of 150° between them.",a:["30"],h:"sin 150° = sin 30° = 0.5.",sol:"½ × 12 × 10 × 0.5 = 30 cm²"},
+{q:"b = 5, c = 8 and A = 60°. Find a.",a:["7"],h:"Cosine rule: a² = b² + c² − 2bc cos A.",sol:"a² = 25 + 64 − 2 × 5 × 8 × 0.5 = 49 → a = 7"},
+{q:"b = 6, c = 6 and A = 60°. Find a.",a:["6"],h:"Cosine rule, or notice the triangle is equilateral.",sol:"a² = 36 + 36 − 72 × 0.5 = 36 → a = 6"},
+{q:"A triangle has sides 3, 5 and 7. Find its largest angle.",a:["120"],h:"The largest angle is opposite the longest side. cos C = (a² + b² − c²) ÷ 2ab.",sol:"cos C = (9 + 25 − 49) ÷ 30 = −0.5 → C = 120°"},
+{q:"a = 10, A = 30° and B = 45°. Find b to 2 d.p.",a:["14.14","10√2"],h:"Sine rule: b/sin B = a/sin A.",sol:"b = 10 × sin 45° ÷ sin 30° = 10 × 0.7071 ÷ 0.5 = 14.14"}],
+"trig-graphs":[
+{q:"What is the minimum value of y = 2 cos x?",a:["-2"],h:"cos x goes from −1 to 1.",sol:"2 × (−1) = −2"},
+{q:"Find sin 150° without a calculator.",a:["0.5","1/2"],h:"sin(180° − x) = sin x.",sol:"sin 150° = sin 30° = 0.5"},
+{q:"Find cos 300° without a calculator.",a:["0.5","1/2"],h:"300° is in the 4th quadrant, where cos is positive.",sol:"cos 300° = cos 60° = 0.5"},
+{q:"Find tan 225° without a calculator.",a:["1"],h:"225° is in the 3rd quadrant, where tan is positive.",sol:"tan 225° = tan 45° = 1"},
+{q:"Solve cos x = −0.5 for 0° to 360°. Give the smaller answer.",a:["120"],h:"cos is negative in the 2nd and 3rd quadrants. cos 60° = 0.5.",sol:"x = 180° − 60° = 120° or 180° + 60° = 240°. Smaller: 120°"},
+{q:"What is the maximum value of y = 1 + 2 sin x?",a:["3"],h:"The biggest sin x can be is 1.",sol:"1 + 2 × 1 = 3"}],
+"loci":[
+{q:"The locus of points 3 cm from a point P is a circle. What is its diameter (cm)?",a:["6"],h:"The radius is 3 cm.",sol:"2 × 3 = 6 cm"},
+{q:"Bisecting a 30° angle gives what angle?",a:["15"],h:"Bisect means cut in half.",sol:"30° ÷ 2 = 15°"},
+{q:"A point moves so it is always 4 cm from a straight line AB. How many lines make up the locus?",a:["2"],h:"Think of both sides of AB.",sol:"2: one parallel line on each side of AB"},
+{q:"A goat is tied to a peg with a 7 m rope. Find the area it can graze. (π = 22/7)",a:["154"],h:"The locus is a circle of radius 7 m.",sol:"22/7 × 7 × 7 = 154 m²"},
+{q:"AB = 10 cm. Point M is on AB and equidistant from A and B. How far is M from A (cm)?",a:["5"],h:"M lies on the perpendicular bisector of AB.",sol:"M is the midpoint, so 10 ÷ 2 = 5 cm"},
+{q:"To construct 135°, you construct 90° and add half of which angle?",a:["90"],h:"135° − 90° = 45°.",sol:"45° is half of 90°, so bisect a 90° angle"}],
+"scatter":[
+{q:"Hours spent studying and exam score: positive, negative or none?",a:["positive"],h:"Does one go up as the other goes up?",sol:"Positive: more study usually means higher scores"},
+{q:"Height above sea level and air temperature: positive, negative or none?",a:["negative"],h:"It gets colder as you climb higher.",sol:"Negative: as height goes up, temperature goes down"},
+{q:"Find the mean of y: 4, 6, 8, 10 (for the mean point).",a:["7"],h:"Add them up and divide by 4.",sol:"(4 + 6 + 8 + 10) ÷ 4 = 28 ÷ 4 = 7"},
+{q:"A line of best fit is y = 50 − 3x. Estimate y when x = 10.",a:["20"],h:"Put x = 10 into the equation.",sol:"50 − 3 × 10 = 20"},
+{q:"With strong positive correlation, do the points slope up or down from left to right?",a:["up"],h:"Positive: both values grow together.",sol:"Up"},
+{q:"A line of best fit passes through the mean point (4, 10) and (0, 2). Find its gradient.",a:["2"],h:"Gradient = change in y ÷ change in x.",sol:"(10 − 2) ÷ (4 − 0) = 8 ÷ 4 = 2"}]
+};
+T.forEach(t=>t.pr.push(...(MORE2[t.id]||[])));
 const X=(q,...steps)=>({q:`<span class="exam">Exam style</span> ${q}`,steps});
 const MOREX={
 sets:[X(`100 students: 45 study Maths, 40 English, 35 French. 15 study Maths and English, 12 Maths and French, 10 English and French, and 5 study all three. How many study none?`,`Fill the centre first: all three = 5`,`Maths and English only = 15 − 5 = 10; Maths and French only = 12 − 5 = 7; English and French only = 10 − 5 = 5`,`Maths only = 45 − 10 − 7 − 5 = 23`,`English only = 40 − 10 − 5 − 5 = 20; French only = 35 − 7 − 5 − 5 = 18`,`Inside the circles: 23 + 20 + 18 + 10 + 7 + 5 + 5 = 88`,`None = 100 − 88 = <span class="ans">12 students</span>`)],
