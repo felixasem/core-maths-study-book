@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Maths Study Book</title>
+<meta name="claude:search" content="An interactive Core Mathematics study book for Senior High School learners, covering SHS 1 to 3 and WASSCE topics such as sets, indices, surds, logarithms, simultaneous and quadratic equations, variation, sequences, vectors, trigonometry, circle theorems, bearings, arc length, similar shapes, compound interest, linear programming, business maths, sine and cosine rules, trig graphs, loci, scatter graphs, standard deviation, statistics and probability, with exam-style worked examples and a mixed WASSCE-style review quiz for each strand. Each topic explains the idea in simple words, lists the rules, reveals worked examples one step at a time on squared exercise-book paper, and ends with practice questions that check answers and give hints. Progress is ticked off per topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Kalam:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and encouraging for a 15-year-old
+   IDEA a school exercise book: red cover, squared paper, red margin, handwritten working
+   PICTURE the worked example on squared paper, each step written in one at a time
+   COLOUR paper white, ink #1d2433, cover red #b8262b, tick green #0b7a4b, highlighter gold #ffd23f
+   TYPE Baloo 2 for titles, Nunito for text, Kalam for the handwritten steps
+   LAYOUT laptop: topic list left, lesson right; phone: cover, folding topic list, lesson */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1d2433,#e8eaf0);--soft:light-dark(#5b6275,#a3a9b8);--line:light-dark(#dfe6f1,#2a2f3b);--grid:light-dark(#e6eefa,#1f2430);--cover:#b8262b;--red:light-dark(#d6312b,#ff6b63);--green:light-dark(#0b7a4b,#4fd193);--gold:#ffd23f;--panel:light-dark(#f6f8fc,#1b1e26);--hl:light-dark(#fff3b0,#4a3f0f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+.cover{background:var(--cover);color:#fff;padding:22px max(4vw,16px) 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.cover h1{font:700 clamp(30px,4.4vw,46px)/1.05 "Baloo 2",sans-serif;margin:0;letter-spacing:-.02em}
+.cover p{margin:4px 0 0;opacity:.9}
+.prog{flex:0 1 320px;width:100%}
+.prog span{font-weight:800}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
+@media(min-width:860px){.wrap{grid-template-columns:270px minmax(0,1fr)}#navbox{position:sticky;top:0;max-height:100vh;overflow:auto;border-right:1px solid var(--line)}#navbox summary{display:none}}
+#navbox{padding:14px 16px 24px}
+#navbox summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+.search{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.chips{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strand{font:700 15px "Baloo 2",sans-serif;color:var(--red);margin:16px 0 4px}
+.tlink{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px;font-size:15.5px}
+.tlink:hover{background:var(--panel)}
+.tlink[aria-current=true]{background:var(--hl);font-weight:800}
+.tlink .ok{margin-left:auto;color:var(--green);font-weight:800}
+.tlink small{color:var(--soft);font-size:13px}
+main{padding:22px max(4vw,16px) 60px}
+.meta{color:var(--soft);font-size:15px}
+h2{font:700 clamp(32px,4vw,44px)/1.05 "Baloo 2",sans-serif;margin:2px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h3{font:700 23px/1.2 "Baloo 2",sans-serif;margin:30px 0 10px}
+.simple{font-size:18px;max-width:68ch}
+.rules{background:var(--panel);border-radius:14px;padding:14px 18px;display:grid;gap:4px}
+.rules div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.rules div:last-child{border:0}
+.tip{border-left:4px solid var(--red);padding:8px 14px;margin:14px 0;background:var(--panel);border-radius:0 10px 10px 0}
+.paper{position:relative;border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:16px 18px 16px 58px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.paper::before{content:"";position:absolute;left:42px;top:0;bottom:0;border-left:2px solid var(--red);opacity:.6}
+.paper .n{position:absolute;left:10px;top:14px;font:700 20px Kalam,cursive;color:var(--red)}
+.q{font-weight:800;margin:0 0 8px}
+.steps{list-style:none;margin:0;padding:0;font:19px/1.55 Kalam,cursive}
+.steps li{padding:6px 0;animation:write .35s ease-out}
+.steps li[hidden]{display:none}
+.steps li b.s{font:700 14px Nunito,sans-serif;color:var(--soft);display:block}
+.ans{display:inline-block;background:var(--hl);padding:2px 10px;border-radius:6px;font-weight:700}
+@keyframes write{from{opacity:0;transform:translateX(-8px)}}
+@media(prefers-reduced-motion:reduce){.steps li{animation:none}.bar i{transition:none}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:800;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.done{background:var(--green);color:#fff}
+.btn:focus-visible,.tlink:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pq{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.pq .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pq input{flex:1 1 180px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.fb{margin-top:8px;font-weight:700}
+.fb.good{color:var(--green)}
+.fb.bad{color:var(--red)}
+.fb .sol{font:18px/1.5 Kalam,cursive;color:var(--ink);font-weight:400;display:block;margin-top:4px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+.cv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;padding:0 6px;line-height:1.15;margin:0 2px}
+.cv b{font-weight:inherit}
+sup{line-height:0}
+.how{color:var(--soft);font-size:14px;margin-top:6px}
+.score{font:700 24px "Baloo 2",sans-serif;margin:8px 0}
+.tlink.rv{color:var(--red);font-weight:800}
+.exam{display:inline-block;background:var(--cover);color:#fff;font-size:13px;padding:1px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div>
+    <h1>Core Maths Study Book</h1>
+    <p>SHS 1 to 3 and WASSCE revision · learn each topic with step-by-step examples, then try it yourself</p>
+  </div>
+  <div class="prog" aria-live="polite"><span id="progtxt">0 of 0 topics done</span><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+</header>
+<div class="wrap">
+  <details id="navbox">
+    <summary>All topics ▾</summary>
+    <input id="search" class="search" type="search" placeholder="Search topics, e.g. surds" aria-label="Search topics">
+    <div class="chips" role="group" aria-label="Filter by year">
+      <button class="chip" data-y="0" aria-pressed="true">All</button>
+      <button class="chip" data-y="1" aria-pressed="false">SHS 1</button>
+      <button class="chip" data-y="2" aria-pressed="false">SHS 2</button>
+      <button class="chip" data-y="3" aria-pressed="false">SHS 3</button>
+    </div>
+    <nav id="nav"></nav>
+  </details>
+  <main id="main"></main>
+</div>
+<script>
+{
+const V=(a,b)=>`<span class="cv"><b>${a}</b><b>${b}</b></span>`;
+const S=['Number','Algebra','Geometry and measurement','Data and chance'];
+const T=[
+{id:'sets',y:1,s:0,t:'Sets and Venn diagrams',
+simple:`A <b>set</b> is a group of things that belong together, like the girls in your class or the even numbers below 10. We write sets with curly brackets: A = {2, 4, 6}. A Venn diagram draws each set as a circle so you can see what they share.`,
+rules:[`U is the <b>universal set</b>: everything we are talking about.`,`A ∪ B (union): items in A <b>or</b> B or both.`,`A ∩ B (intersection): items in <b>both</b> A and B.`,`A′ (complement): items in U that are <b>not</b> in A.`,`n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`,`A set with k items has 2<sup>k</sup> subsets.`],
+tip:`In word problems, always fill the middle of the Venn diagram (the "both" part) first, then work outwards.`,
+ex:[{q:`U = {1, 2, 3, …, 10}, A = {even numbers}, B = {multiples of 3}. Find A ∩ B, A ∪ B and A′.`,
+steps:[`List A: A = {2, 4, 6, 8, 10}`,`List B: B = {3, 6, 9}`,`Both lists contain 6 only, so A ∩ B = {6}`,`Put everything from both lists together (no repeats): A ∪ B = {2, 3, 4, 6, 8, 9, 10}`,`A′ is everything in U not in A: A′ = <span class="ans">{1, 3, 5, 7, 9}</span>`]},
+{q:`In a class of 40, 25 like Maths, 18 like English and 7 like both. How many like neither?`,
+steps:[`Middle first: both = 7`,`Maths only = 25 − 7 = 18`,`English only = 18 − 7 = 11`,`Like at least one = 18 + 11 + 7 = 36`,`Neither = 40 − 36 = <span class="ans">4 students</span>`]}],
+pr:[{q:`n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. Find n(A ∪ B).`,a:['17'],h:`Use n(A) + n(B) − n(A ∩ B).`,sol:`12 + 9 − 4 = 17`},
+{q:`How many subsets does A = {a, b, c} have?`,a:['8'],h:`A set with k items has 2^k subsets.`,sol:`2³ = 8`},
+{q:`30 students each play football or volleyball (or both). 20 play football and 15 play volleyball. How many play both?`,a:['5'],h:`Football + volleyball counts the "both" group twice.`,sol:`20 + 15 − 30 = 5`}]},
+
+{id:'bases',y:1,s:0,t:'Number bases',
+simple:`We count in tens (base 10) because we have ten fingers. Computers count in twos (base 2), using only 0 and 1. In base b, each place is worth b times the place to its right.`,
+rules:[`Base 2 place values: … 16, 8, 4, 2, 1`,`Base 5 place values: … 125, 25, 5, 1`,`To base 10: multiply each digit by its place value and add.`,`From base 10: keep dividing by the base, write the remainders, read them from the <b>bottom up</b>.`,`A digit must be smaller than the base (base 5 uses only 0–4).`],
+tip:`The small number at the bottom right (like ₂) tells you the base. Never drop it in your answer.`,
+ex:[{q:`Convert 1101₂ to base 10.`,steps:[`Place values from the right: 8, 4, 2, 1`,`1×8 + 1×4 + 0×2 + 1×1`,`= 8 + 4 + 0 + 1 = <span class="ans">13</span>`]},
+{q:`Convert 45 to base 2.`,steps:[`45 ÷ 2 = 22 remainder 1`,`22 ÷ 2 = 11 remainder 0`,`11 ÷ 2 = 5 remainder 1`,`5 ÷ 2 = 2 remainder 1`,`2 ÷ 2 = 1 remainder 0`,`1 ÷ 2 = 0 remainder 1`,`Read the remainders from the bottom up: <span class="ans">101101₂</span>`]},
+{q:`Convert 213₄ to base 10.`,steps:[`Place values in base 4: 16, 4, 1`,`2×16 + 1×4 + 3×1 = 32 + 4 + 3 = <span class="ans">39</span>`]}],
+pr:[{q:`Convert 101₂ to base 10.`,a:['5'],h:`Place values 4, 2, 1.`,sol:`1×4 + 0×2 + 1×1 = 5`},
+{q:`Convert 23 to base 5.`,a:['43','43₅','43_5'],h:`Divide by 5 and keep the remainders.`,sol:`23 ÷ 5 = 4 r 3, 4 ÷ 5 = 0 r 4 → 43₅`},
+{q:`Convert 32₅ to base 10.`,a:['17'],h:`Place values in base 5 are 5 and 1.`,sol:`3×5 + 2 = 17`}]},
+
+{id:'real-numbers',y:1,s:0,t:'Real numbers and standard form',
+simple:`<b>Rational</b> numbers can be written as a fraction a/b (like 3, −2, 0.5, ¾). <b>Irrational</b> numbers cannot (like √2 and π); their decimals go on forever without repeating. Together they make the <b>real numbers</b>. Standard form is a short way to write very big or very small numbers.`,
+rules:[`Natural numbers: 1, 2, 3, …`,`Integers: … −2, −1, 0, 1, 2 …`,`Standard form: A × 10<sup>n</sup> where 1 ≤ A &lt; 10`,`Big number → n is positive. Small number (below 1) → n is negative.`,`Significant figures start at the first non-zero digit.`],
+tip:`Count how many places the decimal point moves. That count is n.`,
+ex:[{q:`Write 3 450 000 in standard form.`,steps:[`Put the point after the first digit: 3.45`,`The point moved 6 places to the left`,`So the answer is <span class="ans">3.45 × 10<sup>6</sup></span>`]},
+{q:`Write 0.000452 in standard form.`,steps:[`First non-zero digit is 4, so A = 4.52`,`The point moved 4 places to the right`,`Small number, so n is negative: <span class="ans">4.52 × 10<sup>−4</sup></span>`]},
+{q:`Is √9 rational or irrational? What about √7?`,steps:[`√9 = 3 = 3/1, a fraction, so √9 is <b>rational</b>`,`√7 = 2.6457513… never ends or repeats, so √7 is <span class="ans">irrational</span>`]}],
+pr:[{q:`Write 72 000 in standard form.`,a:['7.2x10^4','7.2x104'],h:`Point after the 7, then count the moves.`,sol:`7.2 × 10⁴`},
+{q:`Write 0.0063 in standard form.`,a:['6.3x10^-3','6.3x10-3'],h:`Small number → negative power.`,sol:`6.3 × 10⁻³`},
+{q:`Round 3.14159 to 3 significant figures.`,a:['3.14'],h:`Keep 3 digits, look at the 4th.`,sol:`3.14|159 → the next digit is 1, so 3.14`}]},
+
+{id:'algebra',y:1,s:1,t:'Algebraic expressions',
+simple:`In algebra a letter stands for a number we do not know yet. <b>Like terms</b> have exactly the same letters (3x and 5x are like terms; 3x and 3y are not). Expanding removes brackets; factorising puts them back.`,
+rules:[`Only add or subtract like terms: 3x + 5x = 8x`,`a(b + c) = ab + ac`,`(a + b)(c + d) = ac + ad + bc + bd`,`Factorising: take out the biggest common factor`,`x² + bx + c: find two numbers that multiply to c and add to b`],
+tip:`Watch the signs: −2(x − 3) = −2x + 6, because negative × negative = positive.`,
+ex:[{q:`Simplify 3x + 5y − x + 2y.`,steps:[`Group the x terms: 3x − x = 2x`,`Group the y terms: 5y + 2y = 7y`,`Answer: <span class="ans">2x + 7y</span>`]},
+{q:`Expand (x + 3)(x + 5).`,steps:[`First × first: x × x = x²`,`Outer and inner: x × 5 + 3 × x = 5x + 3x = 8x`,`Last × last: 3 × 5 = 15`,`Answer: <span class="ans">x² + 8x + 15</span>`]},
+{q:`Factorise x² + 5x + 6.`,steps:[`We need two numbers that multiply to 6 and add to 5`,`Try pairs: 1 and 6 (add to 7), 2 and 3 (add to 5) ✓`,`Answer: <span class="ans">(x + 2)(x + 3)</span>`,`Check by expanding: x² + 3x + 2x + 6 = x² + 5x + 6 ✓`]}],
+pr:[{q:`Simplify 4a + 3b − 2a + b.`,a:['2a+4b','4b+2a'],h:`a terms together, b terms together.`,sol:`4a − 2a = 2a, 3b + b = 4b → 2a + 4b`},
+{q:`Expand 5(x + 2).`,a:['5x+10'],h:`Multiply 5 by each term inside.`,sol:`5 × x + 5 × 2 = 5x + 10`},
+{q:`Factorise x² + 7x + 12.`,a:['(x+3)(x+4)','(x+4)(x+3)'],h:`Two numbers that multiply to 12 and add to 7.`,sol:`3 × 4 = 12 and 3 + 4 = 7 → (x + 3)(x + 4)`},
+{q:`Find the value of 2x + 3 when x = 4.`,a:['11'],h:`Replace x with 4.`,sol:`2 × 4 + 3 = 11`}]},
+
+{id:'linear-equations',y:1,s:1,t:'Linear equations and inequalities',
+simple:`An equation is like a balanced scale. Whatever you do to one side, do the same to the other side, and it stays balanced. The goal is to get x by itself.`,
+rules:[`Undo + with −, undo × with ÷ (and the other way round)`,`Clear brackets first, then collect x terms on one side`,`Inequalities (&lt;, &gt;, ≤, ≥) work the same way…`,`…except: multiplying or dividing by a <b>negative</b> number flips the sign`],
+tip:`Always check your answer by putting it back into the original equation.`,
+ex:[{q:`Solve 3x + 5 = 20.`,steps:[`Subtract 5 from both sides: 3x = 15`,`Divide both sides by 3: <span class="ans">x = 5</span>`,`Check: 3(5) + 5 = 20 ✓`]},
+{q:`Solve 2(x − 3) = x + 4.`,steps:[`Expand: 2x − 6 = x + 4`,`Subtract x from both sides: x − 6 = 4`,`Add 6 to both sides: <span class="ans">x = 10</span>`]},
+{q:`Solve −3x ≥ 9.`,steps:[`Divide both sides by −3`,`Dividing by a negative flips the sign: ≥ becomes ≤`,`<span class="ans">x ≤ −3</span>`]}],
+pr:[{q:`Solve 5x − 2 = 13.`,a:['3'],h:`Add 2 first, then divide.`,sol:`5x = 15 → x = 3`},
+{q:`Solve 4(x + 1) = 20.`,a:['4'],h:`Divide both sides by 4 first, or expand.`,sol:`x + 1 = 5 → x = 4`},
+{q:`Solve 3x + 2 > 11. (Write like x>3)`,a:['x>3'],h:`Treat > like = while you work.`,sol:`3x > 9 → x > 3`}]},
+
+{id:'functions',y:1,s:1,t:'Functions and straight-line graphs',
+simple:`A function is a machine: you put a number in, it follows a rule, and one number comes out. f(x) = 2x + 1 means "double it, then add 1". When you plot the outputs of a linear function you get a straight line.`,
+rules:[`y = mx + c: m is the gradient (steepness), c is where the line cuts the y-axis`,`Gradient between two points = (y₂ − y₁) ÷ (x₂ − x₁)`,`Positive gradient goes up to the right; negative goes down`,`To draw a line: make a table of x and y values, plot, join`],
+tip:`"Rise over run": how far up, divided by how far across.`,
+ex:[{q:`If f(x) = 2x + 1, find f(3) and f(−2).`,steps:[`f(3) = 2(3) + 1 = 7`,`f(−2) = 2(−2) + 1 = −4 + 1 = −3`,`<span class="ans">f(3) = 7, f(−2) = −3</span>`]},
+{q:`Find the gradient of the line through (1, 2) and (4, 8).`,steps:[`Rise: 8 − 2 = 6`,`Run: 4 − 1 = 3`,`Gradient = 6 ÷ 3 = <span class="ans">2</span>`]},
+{q:`For y = 3x − 2, give the gradient, the y-intercept and a table for x = 0, 1, 2.`,steps:[`Compare with y = mx + c: m = 3, c = −2`,`x = 0: y = −2; x = 1: y = 1; x = 2: y = 4`,`<span class="ans">Gradient 3, cuts the y-axis at −2</span>`]}],
+pr:[{q:`f(x) = 3x − 4. Find f(5).`,a:['11'],h:`Replace x with 5.`,sol:`3(5) − 4 = 11`},
+{q:`Find the gradient of the line through (2, 3) and (6, 11).`,a:['2'],h:`(11 − 3) ÷ (6 − 2)`,sol:`8 ÷ 4 = 2`},
+{q:`What is the y-intercept of y = 5x + 7?`,a:['7'],h:`It is c in y = mx + c.`,sol:`c = 7`}]},
+
+{id:'angles',y:1,s:2,t:'Angles and polygons',
+simple:`Angles measure turning. A full turn is 360°, a straight line is 180°. A polygon is a flat shape with straight sides; the more sides, the bigger its angles add up to.`,
+rules:[`Angles on a straight line add to 180°; around a point, 360°`,`Angles in a triangle add to 180°`,`Vertically opposite angles are equal`,`Parallel lines: alternate (Z) angles equal, corresponding (F) angles equal, co-interior (C) angles add to 180°`,`Interior angles of an n-sided polygon add to (n − 2) × 180°`,`Exterior angles of any polygon add to 360°; regular polygon: each = 360° ÷ n`],
+tip:`For a regular polygon, find the exterior angle first. Interior = 180° − exterior.`,
+ex:[{q:`Two angles of a triangle are 50° and 70°. Find the third.`,steps:[`Angles in a triangle add to 180°`,`50 + 70 = 120`,`180 − 120 = <span class="ans">60°</span>`]},
+{q:`Find the sum of the interior angles of a hexagon.`,steps:[`A hexagon has n = 6 sides`,`(6 − 2) × 180 = 4 × 180 = <span class="ans">720°</span>`]},
+{q:`Find each interior angle of a regular octagon.`,steps:[`Octagon: n = 8`,`Exterior angle = 360 ÷ 8 = 45°`,`Interior angle = 180 − 45 = <span class="ans">135°</span>`]}],
+pr:[{q:`Angles 3x and 60° lie on a straight line. Find x.`,a:['40'],h:`3x + 60 = 180`,sol:`3x = 120 → x = 40`},
+{q:`Find the sum of the interior angles of a pentagon.`,a:['540'],h:`n = 5`,sol:`(5 − 2) × 180 = 540°`},
+{q:`Each exterior angle of a regular polygon is 30°. How many sides?`,a:['12'],h:`n = 360 ÷ exterior angle`,sol:`360 ÷ 30 = 12 sides`}]},
+
+{id:'pythagoras',y:1,s:2,t:'Pythagoras theorem',
+simple:`In a right-angled triangle, the longest side (opposite the right angle) is the <b>hypotenuse</b>. Pythagoras found that the square on the hypotenuse equals the two other squares added together.`,
+rules:[`c² = a² + b² where c is the hypotenuse`,`Finding the hypotenuse: add the squares, then square root`,`Finding a shorter side: subtract the squares, then square root`,`Famous triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25`],
+tip:`Always ask first: am I finding the longest side (add) or a shorter side (subtract)?`,
+ex:[{q:`The two shorter sides are 3 cm and 4 cm. Find the hypotenuse.`,steps:[`c² = 3² + 4² = 9 + 16 = 25`,`c = √25 = <span class="ans">5 cm</span>`]},
+{q:`The hypotenuse is 13 cm and one side is 5 cm. Find the other side.`,steps:[`Shorter side, so subtract: b² = 13² − 5²`,`= 169 − 25 = 144`,`b = √144 = <span class="ans">12 cm</span>`]},
+{q:`A 10 m ladder leans on a wall with its foot 6 m from the wall. How high up the wall does it reach?`,steps:[`The ladder is the hypotenuse: 10 m`,`h² = 10² − 6² = 100 − 36 = 64`,`h = √64 = <span class="ans">8 m</span>`]}],
+pr:[{q:`The shorter sides are 6 and 8. Find the hypotenuse.`,a:['10'],h:`Add the squares.`,sol:`36 + 64 = 100, √100 = 10`},
+{q:`Hypotenuse 17, one side 8. Find the other side.`,a:['15'],h:`Subtract the squares.`,sol:`289 − 64 = 225, √225 = 15`},
+{q:`Is a triangle with sides 7, 24, 25 right-angled? (yes/no)`,a:['yes'],h:`Does 7² + 24² equal 25²?`,sol:`49 + 576 = 625 = 25² → yes`}]},
+
+{id:'percentages',y:1,s:0,t:'Percentages and money',
+simple:`Per cent means "out of 100". 25% means 25 out of every 100. We use percentages for discounts, profit and loss, and interest at the bank.`,
+rules:[`x% of a number = (x ÷ 100) × number`,`Profit = selling price − cost price`,`Profit % = (profit ÷ cost price) × 100`,`Simple interest I = (P × R × T) ÷ 100`,`Increase by r%: multiply by (100 + r) ÷ 100`],
+tip:`Profit and loss percentages are always worked out on the <b>cost</b> price, not the selling price.`,
+ex:[{q:`Find 15% of GH₵240.`,steps:[`(15 ÷ 100) × 240`,`= 0.15 × 240 = <span class="ans">GH₵36</span>`]},
+{q:`A trader buys a bag for GH₵50 and sells it for GH₵65. Find the profit percentage.`,steps:[`Profit = 65 − 50 = GH₵15`,`Profit % = (15 ÷ 50) × 100`,`= <span class="ans">30%</span>`]},
+{q:`Find the simple interest on GH₵1000 at 5% per year for 3 years.`,steps:[`P = 1000, R = 5, T = 3`,`I = (1000 × 5 × 3) ÷ 100`,`= 15000 ÷ 100 = <span class="ans">GH₵150</span>`]}],
+pr:[{q:`Find 20% of 150.`,a:['30'],h:`0.2 × 150`,sol:`30`},
+{q:`Cost price GH₵80, selling price GH₵100. Profit percentage?`,a:['25'],h:`Profit ÷ cost × 100`,sol:`20 ÷ 80 × 100 = 25%`},
+{q:`Simple interest on GH₵2000 at 10% for 2 years?`,a:['400'],h:`PRT ÷ 100`,sol:`2000 × 10 × 2 ÷ 100 = GH₵400`}]},
+
+{id:'averages',y:1,s:3,t:'Mean, median and mode',
+simple:`An average is one number that describes a whole list. The <b>mean</b> shares everything out equally, the <b>median</b> is the middle one, and the <b>mode</b> is the most popular one.`,
+rules:[`Mean = total ÷ how many`,`Median: put in order first, then take the middle (two middles → average them)`,`Mode: the value that appears most often`,`Range = biggest − smallest`,`From a frequency table: mean = Σfx ÷ Σf`],
+tip:`Forgetting to put the numbers in order is the most common median mistake.`,
+ex:[{q:`Find the mean, median, mode and range of 4, 7, 2, 7, 5.`,steps:[`In order: 2, 4, 5, 7, 7`,`Mean = (2 + 4 + 5 + 7 + 7) ÷ 5 = 25 ÷ 5 = 5`,`Median = middle value = 5`,`Mode = 7 (it appears twice)`,`Range = 7 − 2 = 5`,`<span class="ans">Mean 5, median 5, mode 7, range 5</span>`]},
+{q:`Find the median of 3, 8, 1, 6.`,steps:[`In order: 1, 3, 6, 8`,`Two middle numbers: 3 and 6`,`Median = (3 + 6) ÷ 2 = <span class="ans">4.5</span>`]},
+{q:`Scores 1, 2, 3 have frequencies 2, 5, 3. Find the mean.`,steps:[`fx: 1×2 = 2, 2×5 = 10, 3×3 = 9`,`Σfx = 21, Σf = 10`,`Mean = 21 ÷ 10 = <span class="ans">2.1</span>`]}],
+pr:[{q:`Mean of 6, 8, 10?`,a:['8'],h:`Total ÷ 3`,sol:`24 ÷ 3 = 8`},
+{q:`Median of 9, 2, 5, 7, 4?`,a:['5'],h:`Order them first.`,sol:`2, 4, 5, 7, 9 → 5`},
+{q:`Mode of 3, 3, 4, 5, 5, 5?`,a:['5'],h:`Which appears most?`,sol:`5 appears three times`}]},
+
+{id:'surds',y:2,s:0,t:'Surds',
+simple:`A surd is a square root that does not come out as a whole number, like √2 or √5. We keep it as a root because its decimal never ends. We simplify surds by pulling out perfect squares (4, 9, 16, 25, 36, 49…).`,
+rules:[`√(ab) = √a × √b`,`√a × √a = a`,`Add or subtract only like surds: 2√3 + 5√3 = 7√3`,`Rationalise: multiply top and bottom by the surd at the bottom`,`(a + √b)(a − √b) = a² − b`],
+tip:`To simplify √n, look for the biggest perfect square that divides n.`,
+ex:[{q:`Simplify √50.`,steps:[`Biggest perfect square in 50 is 25: 50 = 25 × 2`,`√50 = √25 × √2`,`= <span class="ans">5√2</span>`]},
+{q:`Simplify √12 + √27.`,steps:[`√12 = √4 × √3 = 2√3`,`√27 = √9 × √3 = 3√3`,`2√3 + 3√3 = <span class="ans">5√3</span>`]},
+{q:`Rationalise 6/√3.`,steps:[`Multiply top and bottom by √3: (6 × √3)/(√3 × √3)`,`= 6√3/3`,`= <span class="ans">2√3</span>`]},
+{q:`Expand (2 + √3)(2 − √3).`,steps:[`This is a² − b with a = 2, b = 3`,`= 4 − 3 = <span class="ans">1</span>`]}],
+pr:[{q:`Simplify √72. (type √ as sqrt, e.g. 6sqrt2)`,a:['6sqrt2','6√2','6root2'],h:`72 = 36 × 2`,sol:`√36 × √2 = 6√2`},
+{q:`Simplify √8 + √18.`,a:['5sqrt2','5√2','5root2'],h:`Both contain √2.`,sol:`2√2 + 3√2 = 5√2`},
+{q:`Rationalise 10/√5.`,a:['2sqrt5','2√5','2root5'],h:`Multiply top and bottom by √5.`,sol:`10√5 / 5 = 2√5`}]},
+
+{id:'indices',y:2,s:0,t:'Indices (powers)',
+simple:`2⁵ means 2 × 2 × 2 × 2 × 2. The small number is the <b>index</b> (power). The laws of indices are shortcuts so you do not have to write all the multiplications.`,
+rules:[`a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup> (multiply → add powers)`,`a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup> (divide → subtract powers)`,`(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>`,`a<sup>0</sup> = 1`,`a<sup>−n</sup> = 1 ÷ a<sup>n</sup>`,`a<sup>1/n</sup> = n-th root of a; a<sup>m/n</sup> = (n-th root of a)<sup>m</sup>`],
+tip:`To solve 2ˣ = 32, write both sides with the same base, then the powers must be equal.`,
+ex:[{q:`Simplify 2³ × 2⁴.`,steps:[`Same base, multiplying → add powers`,`2<sup>3+4</sup> = 2<sup>7</sup>`,`= <span class="ans">128</span>`]},
+{q:`Evaluate 8<sup>2/3</sup>.`,steps:[`Bottom of the fraction (3) means cube root: ∛8 = 2`,`Top of the fraction (2) means square it: 2² = 4`,`<span class="ans">8<sup>2/3</sup> = 4</span>`]},
+{q:`Solve 3<sup>x+1</sup> = 81.`,steps:[`Write 81 as a power of 3: 81 = 3<sup>4</sup>`,`So 3<sup>x+1</sup> = 3<sup>4</sup>`,`Powers equal: x + 1 = 4`,`<span class="ans">x = 3</span>`]}],
+pr:[{q:`Evaluate 5⁰.`,a:['1'],h:`Anything (not 0) to the power 0…`,sol:`5⁰ = 1`},
+{q:`Evaluate 2⁻³.`,a:['1/8','0.125'],h:`Negative power → 1 over…`,sol:`1 ÷ 2³ = 1/8`},
+{q:`Evaluate 27^(1/3).`,a:['3'],h:`Cube root of 27.`,sol:`3 × 3 × 3 = 27 → 3`},
+{q:`Solve 4ˣ = 64.`,a:['3'],h:`64 = 4 × 4 × 4`,sol:`4³ = 64 → x = 3`}]},
+
+{id:'logarithms',y:2,s:0,t:'Logarithms',
+simple:`A logarithm answers the question "what power?". log₂8 asks: 2 to what power gives 8? Since 2³ = 8, log₂8 = 3. Logs undo indices.`,
+rules:[`log<sub>b</sub>a = c means b<sup>c</sup> = a`,`log(MN) = log M + log N`,`log(M ÷ N) = log M − log N`,`log M<sup>k</sup> = k log M`,`log<sub>b</sub>b = 1 and log<sub>b</sub>1 = 0`,`"log" with no base means base 10`],
+tip:`Stuck? Rewrite the log as a power: log₃x = 4 becomes x = 3⁴.`,
+ex:[{q:`Evaluate log₁₀1000.`,steps:[`10 to what power gives 1000?`,`10³ = 1000`,`<span class="ans">log₁₀1000 = 3</span>`]},
+{q:`Simplify log 2 + log 5.`,steps:[`Adding logs → multiply: log(2 × 5)`,`= log 10`,`= <span class="ans">1</span> (because 10¹ = 10)`]},
+{q:`Simplify log₃27 − log₃3.`,steps:[`Subtracting logs → divide: log₃(27 ÷ 3)`,`= log₃9`,`3² = 9, so <span class="ans">2</span>`]},
+{q:`Solve log₂x = 5.`,steps:[`Rewrite as a power: x = 2<sup>5</sup>`,`<span class="ans">x = 32</span>`]}],
+pr:[{q:`Evaluate log₅25.`,a:['2'],h:`5 to what power is 25?`,sol:`5² = 25 → 2`},
+{q:`Simplify log 4 + log 25.`,a:['2'],h:`Multiply inside: log 100.`,sol:`log 100 = 2`},
+{q:`Solve log₃x = 4.`,a:['81'],h:`x = 3⁴`,sol:`3 × 3 × 3 × 3 = 81`}]},
+
+{id:'modular',y:2,s:0,t:'Modular arithmetic',
+simple:`Modular arithmetic is "clock maths". On a 12-hour clock, 3 hours after 11 o'clock is 2 o'clock, not 14. We only keep the <b>remainder</b> after dividing. It is used for calendars, duty rosters and codes.`,
+rules:[`a mod n = the remainder when a is divided by n`,`a ≡ b (mod n) means a and b leave the same remainder`,`Add, subtract or multiply first, then take the remainder`,`Days of the week work in mod 7`,`A negative answer: add n until it is between 0 and n − 1`],
+tip:`For "what day will it be?" questions, number the days or just count forward the remainder.`,
+ex:[{q:`Find 17 mod 5.`,steps:[`17 ÷ 5 = 3 remainder 2`,`<span class="ans">17 ≡ 2 (mod 5)</span>`]},
+{q:`It is Monday. What day will it be in 30 days?`,steps:[`A week has 7 days: 30 mod 7`,`30 ÷ 7 = 4 remainder 2`,`Count 2 days on from Monday: Tuesday, Wednesday`,`<span class="ans">Wednesday</span>`]},
+{q:`Solve x + 4 ≡ 1 (mod 6).`,steps:[`Subtract 4: x ≡ 1 − 4 = −3`,`Negative, so add 6: −3 + 6 = 3`,`<span class="ans">x ≡ 3 (mod 6)</span>`,`Check: 3 + 4 = 7, and 7 mod 6 = 1 ✓`]}],
+pr:[{q:`Find 23 mod 4.`,a:['3'],h:`Remainder when 23 is divided by 4.`,sol:`23 = 5 × 4 + 3 → 3`},
+{q:`Find (5 × 4) mod 7.`,a:['6'],h:`Multiply first: 20.`,sol:`20 = 2 × 7 + 6 → 6`},
+{q:`Today is Friday. What day is it in 10 days?`,a:['monday'],h:`10 mod 7 = ?`,sol:`10 mod 7 = 3 → Saturday, Sunday, Monday`}]},
+
+{id:'simultaneous',y:2,s:1,t:'Simultaneous equations',
+simple:`Two equations, two unknowns, and both must be true at the same time. We find the one pair (x, y) that works for both. On a graph, it is where the two lines cross.`,
+rules:[`<b>Elimination:</b> add or subtract the equations to remove one letter (make its numbers match first)`,`<b>Substitution:</b> make one letter the subject, put it into the other equation`,`<b>Graph:</b> draw both lines; the crossing point is the answer`,`Always find the second letter by putting the first answer back in`],
+tip:`Same signs → subtract. Different signs → add.`,
+ex:[{q:`Solve x + y = 10 and x − y = 4.`,steps:[`The y terms have different signs, so add the equations`,`(x + y) + (x − y) = 10 + 4 → 2x = 14`,`x = 7`,`Put x = 7 into x + y = 10: 7 + y = 10, so y = 3`,`<span class="ans">x = 7, y = 3</span>`]},
+{q:`Solve y = 2x + 1 and 3x + y = 11.`,steps:[`y is already the subject, so substitute it`,`3x + (2x + 1) = 11 → 5x + 1 = 11`,`5x = 10 → x = 2`,`y = 2(2) + 1 = 5`,`<span class="ans">x = 2, y = 5</span>`]},
+{q:`2 pens and 3 books cost GH₵19. 4 pens and 1 book cost GH₵13. Find the price of each.`,steps:[`Let p = price of a pen, b = price of a book`,`2p + 3b = 19 …(1) and 4p + b = 13 …(2)`,`Multiply (1) by 2: 4p + 6b = 38 …(3)`,`(3) − (2): 5b = 25 → b = 5`,`Into (2): 4p + 5 = 13 → 4p = 8 → p = 2`,`<span class="ans">Pen GH₵2, book GH₵5</span>`]}],
+pr:[{q:`x + y = 9 and x − y = 1. Find x.`,a:['5'],h:`Add the two equations.`,sol:`2x = 10 → x = 5`},
+{q:`Same equations: find y.`,a:['4'],h:`Use x = 5 in x + y = 9.`,sol:`5 + y = 9 → y = 4`},
+{q:`2a + b = 7 and a + b = 5. Find a.`,a:['2'],h:`Same signs → subtract.`,sol:`(2a + b) − (a + b) = 7 − 5 → a = 2`}]},
+
+{id:'transformations',y:2,s:2,t:'Transformations (rigid motion)',
+simple:`A transformation moves a shape. <b>Translation</b> slides it, <b>reflection</b> flips it in a mirror line, <b>rotation</b> turns it about a point, and <b>enlargement</b> makes it bigger or smaller. The first three keep the size the same.`,
+rules:[`Translation by ${V('a','b')}: (x, y) → (x + a, y + b)`,`Reflection in the x-axis: (x, y) → (x, −y)`,`Reflection in the y-axis: (x, y) → (−x, y)`,`Reflection in y = x: (x, y) → (y, x)`,`Rotation 90° anticlockwise about O: (x, y) → (−y, x)`,`Rotation 180° about O: (x, y) → (−x, −y)`,`Enlargement, scale factor k, centre O: (x, y) → (kx, ky); area is multiplied by k²`],
+tip:`Sketch the point on squared paper and turn the page to check a rotation.`,
+ex:[{q:`Translate the point (2, 3) by ${V(4,'−1')}.`,steps:[`Add 4 to x: 2 + 4 = 6`,`Add −1 to y: 3 − 1 = 2`,`<span class="ans">(6, 2)</span>`]},
+{q:`Reflect (3, −5) in the y-axis.`,steps:[`The y-axis is the mirror, so x changes sign`,`<span class="ans">(−3, −5)</span>`]},
+{q:`Rotate (2, 5) through 90° anticlockwise about the origin.`,steps:[`Rule: (x, y) → (−y, x)`,`x = 2, y = 5 → (−5, 2)`,`<span class="ans">(−5, 2)</span>`]},
+{q:`A triangle of area 6 cm² is enlarged by scale factor 3. Find the new area.`,steps:[`Lengths are multiplied by 3`,`Area is multiplied by 3² = 9`,`6 × 9 = <span class="ans">54 cm²</span>`]}],
+pr:[{q:`Reflect (4, 7) in the x-axis.`,a:['(4,-7)'],h:`y changes sign.`,sol:`(4, −7)`},
+{q:`Rotate (3, 1) through 180° about the origin.`,a:['(-3,-1)'],h:`Both signs change.`,sol:`(−3, −1)`},
+{q:`Enlarge (2, −1) by scale factor 3 from the origin.`,a:['(6,-3)'],h:`Multiply both by 3.`,sol:`(6, −3)`}]},
+
+{id:'data',y:2,s:3,t:'Collecting and showing data',
+simple:`Statistics starts with collecting data (surveys, interviews, observation) and then organising it into tables and charts so we can see patterns. Data can be <b>numerical</b> (numbers), <b>categorical</b> (names, like favourite sport) or <b>ordinal</b> (has an order, like small/medium/large).`,
+rules:[`Pie chart angle = (frequency ÷ total) × 360°`,`Class midpoint = (lower limit + upper limit) ÷ 2`,`Grouped mean = Σfx ÷ Σf, where x is the midpoint`,`Modal class: the class with the highest frequency`,`Bar chart for categories; histogram for grouped numbers`],
+tip:`Check your pie chart: the angles must add up to exactly 360°.`,
+ex:[{q:`60 students chose a sport: Football 24, Volleyball 18, Athletics 12, Tennis 6. Find the pie chart angles.`,steps:[`Each student gets 360 ÷ 60 = 6°`,`Football: 24 × 6 = 144°`,`Volleyball: 18 × 6 = 108°`,`Athletics: 12 × 6 = 72°; Tennis: 6 × 6 = 36°`,`Check: 144 + 108 + 72 + 36 = <span class="ans">360°</span> ✓`]},
+{q:`Find the mean: class 1–5 (f = 4), 6–10 (f = 6), 11–15 (f = 10).`,steps:[`Midpoints: 3, 8, 13`,`fx: 4 × 3 = 12, 6 × 8 = 48, 10 × 13 = 130`,`Σfx = 190, Σf = 20`,`Mean = 190 ÷ 20 = <span class="ans">9.5</span>`]}],
+pr:[{q:`Out of 90 people, 30 chose rice. What angle on a pie chart?`,a:['120'],h:`(30 ÷ 90) × 360`,sol:`⅓ × 360 = 120°`},
+{q:`Find the midpoint of the class 21–25.`,a:['23'],h:`(21 + 25) ÷ 2`,sol:`46 ÷ 2 = 23`},
+{q:`Is "shoe size" numerical or categorical data?`,a:['numerical'],h:`Can you do sums with it?`,sol:`Numerical: it is counted or measured in numbers.`}]},
+
+{id:'ratio',y:2,s:0,t:'Ratio, rates and proportion',
+simple:`A <b>ratio</b> compares things of the same kind (2 boys : 3 girls). A <b>rate</b> compares different kinds (km per hour, cedis per litre). <b>Direct proportion</b>: more of one gives more of the other. <b>Inverse proportion</b>: more of one gives less of the other.`,
+rules:[`Simplify a ratio by dividing both parts by the same number`,`Sharing in a ratio: total parts → value of one part → each share`,`Speed = distance ÷ time`,`Direct: find the value of 1 first (unitary method)`,`Inverse: the product stays the same (workers × days)`,`On a distance-time graph, the slope is the speed; flat means stopped`],
+tip:`Ask yourself: if one goes up, should the other go up or down? That tells you direct or inverse.`,
+ex:[{q:`Share GH₵120 between Ama and Kofi in the ratio 2 : 3.`,steps:[`Total parts = 2 + 3 = 5`,`One part = 120 ÷ 5 = GH₵24`,`Ama: 2 × 24 = GH₵48; Kofi: 3 × 24 = GH₵72`,`<span class="ans">GH₵48 and GH₵72</span>`]},
+{q:`4 books cost GH₵60. How much do 7 books cost?`,steps:[`Direct proportion: find 1 first`,`1 book = 60 ÷ 4 = GH₵15`,`7 books = 7 × 15 = <span class="ans">GH₵105</span>`]},
+{q:`6 workers take 10 days to build a wall. How long would 4 workers take?`,steps:[`Fewer workers → more days (inverse)`,`Total work = 6 × 10 = 60 worker-days`,`4 workers: 60 ÷ 4 = <span class="ans">15 days</span>`]}],
+pr:[{q:`Simplify 15 : 25.`,a:['3:5'],h:`Divide both by 5.`,sol:`3 : 5`},
+{q:`Share 200 in the ratio 3 : 5. What is the larger share?`,a:['125'],h:`8 parts in total.`,sol:`200 ÷ 8 = 25, 5 × 25 = 125`},
+{q:`5 workers take 12 days. How many days for 10 workers?`,a:['6'],h:`Workers × days stays the same.`,sol:`60 ÷ 10 = 6 days`}]},
+
+{id:'sequences',y:2,s:1,t:'Sequences and series (AP and GP)',
+simple:`A sequence is a list of numbers that follows a pattern. In an <b>arithmetic progression (AP)</b> you add the same number each time (3, 7, 11, …). In a <b>geometric progression (GP)</b> you multiply by the same number each time (2, 6, 18, …).`,
+rules:[`AP: a = first term, d = common difference`,`AP n-th term: T<sub>n</sub> = a + (n − 1)d`,`AP sum: S<sub>n</sub> = n/2 × [2a + (n − 1)d], or n/2 × (first + last)`,`GP: r = common ratio = any term ÷ the term before`,`GP n-th term: T<sub>n</sub> = a r<sup>n−1</sup>`,`GP sum: S<sub>n</sub> = a(r<sup>n</sup> − 1) ÷ (r − 1)`],
+tip:`The young Gauss added 1 to 100 fast by pairing: 1 + 100, 2 + 99, … that is 50 pairs of 101.`,
+ex:[{q:`Find the 10th term of 3, 7, 11, …`,steps:[`AP with a = 3, d = 7 − 3 = 4`,`T₁₀ = 3 + (10 − 1) × 4`,`= 3 + 36 = <span class="ans">39</span>`]},
+{q:`Find 1 + 2 + 3 + … + 100.`,steps:[`AP with n = 100, first = 1, last = 100`,`S = 100/2 × (1 + 100)`,`= 50 × 101 = <span class="ans">5050</span>`]},
+{q:`For the GP 2, 6, 18, … find the 6th term and the sum of the first 5 terms.`,steps:[`a = 2, r = 6 ÷ 2 = 3`,`T₆ = 2 × 3<sup>5</sup> = 2 × 243 = 486`,`S₅ = 2(3<sup>5</sup> − 1) ÷ (3 − 1) = 2 × 242 ÷ 2 = 242`,`<span class="ans">T₆ = 486, S₅ = 242</span>`]}],
+pr:[{q:`Find the 20th term of 5, 8, 11, …`,a:['62'],h:`a = 5, d = 3`,sol:`5 + 19 × 3 = 62`},
+{q:`Find 2 + 4 + 6 + … + 20.`,a:['110'],h:`10 terms, first 2, last 20.`,sol:`10/2 × (2 + 20) = 110`},
+{q:`Find the 5th term of the GP 3, 6, 12, …`,a:['48'],h:`a = 3, r = 2`,sol:`3 × 2⁴ = 48`}]},
+
+{id:'mensuration',y:2,s:2,t:'Surface area and volume',
+simple:`<b>Surface area</b> is how much material covers the outside of a solid (paint, wrapping paper). <b>Volume</b> is how much space is inside (water, sand). Area is in square units (m², cm²), volume in cubic units (m³, cm³) or litres.`,
+rules:[`Cuboid: V = l × b × h; SA = 2(lb + bh + lh)`,`Cylinder: V = πr²h; SA = 2πr² + 2πrh`,`Cone: V = ⅓πr²h; curved SA = πrl (l = slant height)`,`Sphere: V = (4/3)πr³; SA = 4πr²`,`1 m² = 10 000 cm²; 1 m³ = 1000 litres; 1 litre = 1000 cm³`,`Imperial: 1 ft = 12 in, so 1 ft² = 144 in²`],
+tip:`Change all lengths to the same unit before you multiply.`,
+ex:[{q:`A cuboid is 5 cm by 4 cm by 3 cm. Find its volume and surface area.`,steps:[`V = 5 × 4 × 3 = 60 cm³`,`Faces: 5 × 4 = 20, 4 × 3 = 12, 5 × 3 = 15`,`SA = 2(20 + 12 + 15) = 2 × 47 = 94 cm²`,`<span class="ans">60 cm³ and 94 cm²</span>`]},
+{q:`A cylindrical tank has radius 7 cm and height 10 cm. Find its volume in litres. (π = 22/7)`,steps:[`V = πr²h = 22/7 × 7 × 7 × 10`,`= 22 × 7 × 10 = 1540 cm³`,`1 litre = 1000 cm³, so 1540 ÷ 1000`,`<span class="ans">1.54 litres</span>`]},
+{q:`A wall is 4 m long and 3 m high. One litre of paint covers 6 m². How much paint is needed?`,steps:[`Area = 4 × 3 = 12 m²`,`12 ÷ 6 = <span class="ans">2 litres</span>`]}],
+pr:[{q:`Volume of a cube with side 4 cm?`,a:['64'],h:`4 × 4 × 4`,sol:`64 cm³`},
+{q:`Surface area of a cuboid 2 cm × 3 cm × 4 cm?`,a:['52'],h:`2(lb + bh + lh)`,sol:`2(6 + 12 + 8) = 52 cm²`},
+{q:`How many litres are in 3 m³?`,a:['3000'],h:`1 m³ = 1000 litres`,sol:`3 × 1000 = 3000 litres`}]},
+
+{id:'probability',y:2,s:3,t:'Probability',
+simple:`Probability measures how likely something is, from 0 (impossible) to 1 (certain). A fair coin landing heads has probability ½. We can also find probability by experiment: do it many times and count.`,
+rules:[`P(event) = number of favourable outcomes ÷ total outcomes`,`P(not A) = 1 − P(A)`,`Mutually exclusive (cannot happen together): P(A or B) = P(A) + P(B)`,`Independent (one does not affect the other): P(A and B) = P(A) × P(B)`,`Experimental probability = times it happened ÷ number of trials`],
+tip:`"And" → multiply. "Or" → add.`,
+ex:[{q:`A fair die is thrown. Find P(even number).`,steps:[`Possible outcomes: 1, 2, 3, 4, 5, 6 (6 outcomes)`,`Even: 2, 4, 6 (3 outcomes)`,`P(even) = 3/6 = <span class="ans">1/2</span>`]},
+{q:`A bag has 5 red and 3 blue balls. One is picked. Find P(blue) and P(not blue).`,steps:[`Total = 5 + 3 = 8`,`P(blue) = 3/8`,`P(not blue) = 1 − 3/8 = 5/8`,`<span class="ans">3/8 and 5/8</span>`]},
+{q:`A coin is tossed and a die is thrown. Find P(head and a 6).`,steps:[`The coin does not affect the die: independent`,`P(head) = 1/2, P(6) = 1/6`,`P(head and 6) = 1/2 × 1/6 = <span class="ans">1/12</span>`]},
+{q:`A die is thrown 50 times and shows 6 twelve times. Find the experimental probability of a 6.`,steps:[`12 ÷ 50 = 6/25`,`<span class="ans">6/25 = 0.24</span> (the theory says 1/6 ≈ 0.17; more throws bring them closer)`]}],
+pr:[{q:`A fair die is thrown. P(prime number)? (fraction like 1/2)`,a:['1/2'],h:`Primes on a die: 2, 3, 5.`,sol:`3/6 = 1/2`},
+{q:`A bag has 4 green and 6 yellow sweets. P(green)?`,a:['2/5'],h:`4 out of 10.`,sol:`4/10 = 2/5`},
+{q:`Two dice are thrown. P(total of 12)?`,a:['1/36'],h:`Only 6 and 6 works; 36 outcomes.`,sol:`1/6 × 1/6 = 1/36`}]},
+
+{id:'vectors',y:2,s:2,t:'Vectors',
+simple:`A vector has a size <b>and</b> a direction, like "walk 3 steps east and 2 steps north". We write it as a column: top number is across (x), bottom number is up (y).`,
+rules:[`Add or subtract: work on the top numbers, then the bottom numbers`,`Scalar multiple: k × ${V('x','y')} = ${V('kx','ky')}`,`Magnitude (length) of ${V('x','y')} = √(x² + y²)`,`From A to B: AB = OB − OA (end minus start)`,`a + b = b + a (commutative)`],
+tip:`For AB, always do "where you end minus where you start".`,
+ex:[{q:`a = ${V(3,2)} and b = ${V(1,'−4')}. Find a + b and a − b.`,steps:[`a + b: 3 + 1 = 4, 2 + (−4) = −2 → ${V(4,'−2')}`,`a − b: 3 − 1 = 2, 2 − (−4) = 6 → ${V(2,6)}`,`<span class="ans">a + b = (4, −2), a − b = (2, 6)</span>`]},
+{q:`Find the magnitude of ${V(3,4)}.`,steps:[`√(3² + 4²) = √(9 + 16)`,`= √25 = <span class="ans">5</span>`]},
+{q:`A is (1, 2) and B is (4, 6). Find AB and its length.`,steps:[`AB = B − A = ${V('4 − 1','6 − 2')} = ${V(3,4)}`,`|AB| = √(3² + 4²) = <span class="ans">5 units</span>`]}],
+pr:[{q:`a = (2, 5), b = (3, −1). Find a + b, written as (x,y).`,a:['(5,4)'],h:`Add tops, add bottoms.`,sol:`(2 + 3, 5 − 1) = (5, 4)`},
+{q:`a = (2, 5). Find 2a, written as (x,y).`,a:['(4,10)'],h:`Multiply both numbers by 2.`,sol:`(4, 10)`},
+{q:`Find the magnitude of (6, 8).`,a:['10'],h:`√(36 + 64)`,sol:`√100 = 10`}]},
+
+{id:'trigonometry',y:2,s:2,t:'Trigonometry',
+simple:`Trigonometry links the angles and sides of a right-angled triangle. Name the sides from the angle you are using: <b>opposite</b> (across from it), <b>adjacent</b> (next to it) and <b>hypotenuse</b> (longest). Then remember <b>SOH CAH TOA</b>.`,
+rules:[`sin θ = opposite ÷ hypotenuse (SOH)`,`cos θ = adjacent ÷ hypotenuse (CAH)`,`tan θ = opposite ÷ adjacent (TOA)`,`To find an angle use the inverse: θ = sin⁻¹(…), cos⁻¹(…) or tan⁻¹(…)`,`Special values: sin 30° = cos 60° = 0.5; tan 45° = 1`,`Angle of elevation: looking up from the horizontal; depression: looking down`],
+tip:`Label O, A and H on the triangle first. Then pick the ratio that uses the two sides you know.`,
+ex:[{q:`In a right-angled triangle the hypotenuse is 10 cm and one angle is 30°. Find the side opposite 30°.`,steps:[`We know H, we want O → SOH`,`sin 30° = O ÷ 10`,`O = 10 × sin 30° = 10 × 0.5 = <span class="ans">5 cm</span>`]},
+{q:`The opposite side is 3 and the hypotenuse is 6. Find the angle.`,steps:[`O and H → sin`,`sin θ = 3 ÷ 6 = 0.5`,`θ = sin⁻¹(0.5) = <span class="ans">30°</span>`]},
+{q:`Yaw stands 20 m from a tree. The angle of elevation of the top is 35°. How tall is the tree?`,steps:[`The 20 m is adjacent, the height is opposite → TOA`,`tan 35° = h ÷ 20`,`h = 20 × tan 35° = 20 × 0.7002`,`<span class="ans">h ≈ 14.0 m</span>`]}],
+pr:[{q:`What is sin 30°?`,a:['0.5','1/2'],h:`One of the special values.`,sol:`0.5`},
+{q:`tan θ = 1. Find θ in degrees.`,a:['45'],h:`Opposite equals adjacent.`,sol:`tan⁻¹(1) = 45°`},
+{q:`The adjacent side is 12 cm and the angle is 60°. Find the hypotenuse.`,a:['24'],h:`cos 60° = 12 ÷ H, and cos 60° = 0.5`,sol:`H = 12 ÷ 0.5 = 24 cm`}]},
+
+{id:'quadratics',y:3,s:1,t:'Quadratic equations',
+simple:`A quadratic equation has an x² term, like x² − 5x + 6 = 0. It usually has <b>two</b> answers (roots). Its graph is a U-shaped curve, and the roots are where the curve crosses the x-axis.`,
+rules:[`Standard form: ax² + bx + c = 0 (make one side zero first)`,`Factorisation: if A × B = 0 then A = 0 or B = 0`,`Formula: x = (−b ± √(b² − 4ac)) ÷ 2a`,`Sum of roots = −b/a; product of roots = c/a`,`b² − 4ac &lt; 0 means no real roots`],
+tip:`Never divide both sides by x. In x² = 9x you would lose the answer x = 0.`,
+ex:[{q:`Solve x² − 5x + 6 = 0.`,steps:[`Two numbers that multiply to +6 and add to −5: −2 and −3`,`(x − 2)(x − 3) = 0`,`x − 2 = 0 or x − 3 = 0`,`<span class="ans">x = 2 or x = 3</span>`]},
+{q:`Solve 2x² + x − 6 = 0 using the formula.`,steps:[`a = 2, b = 1, c = −6`,`b² − 4ac = 1 − 4(2)(−6) = 1 + 48 = 49`,`x = (−1 ± √49) ÷ 4 = (−1 ± 7) ÷ 4`,`(−1 + 7) ÷ 4 = 1.5 and (−1 − 7) ÷ 4 = −2`,`<span class="ans">x = 1.5 or x = −2</span>`]},
+{q:`Solve x² = 9x.`,steps:[`Make one side zero: x² − 9x = 0`,`Take out the common factor: x(x − 9) = 0`,`<span class="ans">x = 0 or x = 9</span>`]}],
+pr:[{q:`Solve x² − 7x + 10 = 0. Give the larger root.`,a:['5'],h:`Numbers that multiply to 10 and add to −7.`,sol:`(x − 2)(x − 5) = 0 → x = 2 or 5`},
+{q:`Solve x² − 16 = 0. Give the positive root.`,a:['4'],h:`x² = 16`,sol:`x = ±4 → 4`},
+{q:`Find the sum of the roots of x² − 8x + 15 = 0.`,a:['8'],h:`Sum = −b/a`,sol:`−(−8)/1 = 8 (roots 3 and 5)`}]},
+
+{id:'variation',y:3,s:1,t:'Variation',
+simple:`Variation describes how one quantity changes with another. If y doubles when x doubles, y varies <b>directly</b> as x. If y halves when x doubles, y varies <b>inversely</b> as x. Every variation problem has a constant k that you find first.`,
+rules:[`Direct: y = kx`,`Inverse: y = k ÷ x`,`Direct as a square: y = kx²`,`Joint: y = kxz (with two quantities)`,`Partial: y = a + bx (a fixed part plus a varying part)`,`Method: write the equation, use the given pair to find k, then answer`],
+tip:`Read the words carefully: "square of x", "square root of x" and "inversely" all change the equation.`,
+ex:[{q:`y varies directly as x, and y = 12 when x = 4. Find y when x = 7.`,steps:[`y = kx`,`12 = k × 4 → k = 3`,`So y = 3x`,`x = 7: y = 3 × 7 = <span class="ans">21</span>`]},
+{q:`P varies inversely as V, and P = 6 when V = 4. Find P when V = 8.`,steps:[`P = k ÷ V`,`6 = k ÷ 4 → k = 24`,`V = 8: P = 24 ÷ 8 = <span class="ans">3</span>`]},
+{q:`The cost C of a party is partly fixed and partly varies with the number of guests n. C = GH₵50 for 10 guests and GH₵80 for 20 guests. Find the formula.`,steps:[`C = a + bn`,`50 = a + 10b …(1) and 80 = a + 20b …(2)`,`(2) − (1): 30 = 10b → b = 3`,`Into (1): 50 = a + 30 → a = 20`,`<span class="ans">C = 20 + 3n</span>`]}],
+pr:[{q:`y varies directly as x; y = 10 when x = 2. Find y when x = 9.`,a:['45'],h:`k = 10 ÷ 2`,sol:`k = 5, y = 5 × 9 = 45`},
+{q:`y varies inversely as x; y = 5 when x = 4. Find y when x = 10.`,a:['2'],h:`k = 5 × 4`,sol:`k = 20, y = 20 ÷ 10 = 2`},
+{q:`y varies directly as the square of x; y = 12 when x = 2. Find y when x = 4.`,a:['48'],h:`y = kx², so 12 = k × 4`,sol:`k = 3, y = 3 × 16 = 48`}]},
+
+{id:'logic',y:3,s:1,t:'Logical reasoning',
+simple:`A <b>statement</b> is a sentence that is either true or false, like "Accra is in Ghana". Logic gives rules for joining statements with words like <b>not</b>, <b>and</b>, <b>or</b> and <b>if … then</b>, and for deciding when the result is true.`,
+rules:[`Negation ~p: "not p". It flips true and false`,`p ∧ q (p and q): true only when <b>both</b> are true`,`p ∨ q (p or q): true when <b>at least one</b> is true`,`p ⇒ q (if p then q): false <b>only</b> when p is true and q is false`,`Converse of p ⇒ q is q ⇒ p (not always true)`,`Contrapositive of p ⇒ q is ~q ⇒ ~p (always has the same truth value)`],
+tip:`An "if … then" statement is only broken when the "if" part happens and the "then" part does not.`,
+ex:[{q:`p: It is raining. q: The ground is wet. Write p ⇒ q, its converse and its contrapositive.`,steps:[`p ⇒ q: If it is raining, then the ground is wet`,`Converse q ⇒ p: If the ground is wet, then it is raining (not always true: someone may have watered it)`,`<span class="ans">Contrapositive ~q ⇒ ~p: If the ground is not wet, then it is not raining</span>`]},
+{q:`p is true and q is false. Find the truth value of p ∧ q, p ∨ q and p ⇒ q.`,steps:[`p ∧ q needs both true → false`,`p ∨ q needs at least one true → true`,`p ⇒ q: p happens but q does not → false`,`<span class="ans">False, true, false</span>`]}],
+pr:[{q:`p is true and q is true. Is p ∧ q true or false?`,a:['true'],h:`"And" needs both.`,sol:`Both are true, so true.`},
+{q:`p is false and q is true. Is p ⇒ q true or false?`,a:['true'],h:`It is only false when p is true and q is false.`,sol:`p did not happen, so the promise is not broken: true.`},
+{q:`If p ⇒ q is true, is its contrapositive always true? (yes/no)`,a:['yes'],h:`The contrapositive has the same truth value.`,sol:`Yes: ~q ⇒ ~p always matches p ⇒ q.`}]},
+
+{id:'circle-theorems',y:3,s:2,t:'Circle theorems',
+simple:`Circle theorems are facts about angles inside circles. Once you know them, you can find missing angles without measuring. The trick is spotting which shape you are looking at: a triangle from a diameter, a four-sided shape on the circle, or a tangent.`,
+rules:[`The angle at the centre is twice the angle at the circumference (same arc)`,`Angles in the same segment are equal`,`The angle in a semicircle is 90°`,`Opposite angles of a cyclic quadrilateral add to 180°`,`A tangent meets the radius at 90°`,`Two tangents from the same outside point are equal in length`,`Alternate segment: the angle between a tangent and a chord equals the angle in the opposite segment`],
+tip:`Draw the radius to any point of contact. It often makes an isosceles triangle or a right angle you can use.`,
+ex:[{q:`The angle at the centre on arc AB is 140°. Find the angle at the circumference on the same arc.`,steps:[`Angle at centre = 2 × angle at circumference`,`140 ÷ 2 = <span class="ans">70°</span>`]},
+{q:`ABCD is a cyclic quadrilateral with angle A = 75°. Find angle C.`,steps:[`A and C are opposite angles, so they add to 180°`,`C = 180 − 75 = <span class="ans">105°</span>`]},
+{q:`AB is a diameter and C is on the circle. Angle CAB = 35°. Find angle ABC.`,steps:[`Angle in a semicircle: ACB = 90°`,`Triangle angles add to 180°: ABC = 180 − 90 − 35`,`<span class="ans">ABC = 55°</span>`]},
+{q:`A tangent from P touches a circle (centre O, radius 5 cm) at T. OP = 13 cm. Find PT.`,steps:[`Tangent ⟂ radius, so angle OTP = 90°`,`PT² = 13² − 5² = 169 − 25 = 144`,`<span class="ans">PT = 12 cm</span>`]}],
+pr:[{q:`The angle at the centre is 100°. Find the angle at the circumference on the same arc.`,a:['50'],h:`Halve it.`,sol:`100 ÷ 2 = 50°`},
+{q:`One angle of a cyclic quadrilateral is 112°. Find the opposite angle.`,a:['68'],h:`Opposite angles add to 180°.`,sol:`180 − 112 = 68°`},
+{q:`What is the angle in a semicircle?`,a:['90'],h:`It is a right angle.`,sol:`90°`}]},
+
+{id:'bearings',y:3,s:2,t:'Bearings and distances',
+simple:`A bearing tells you a direction as an angle, measured <b>clockwise from North</b>. Pilots, sailors and surveyors use bearings. Questions usually combine a bearing with Pythagoras or SOH CAH TOA to find a distance.`,
+rules:[`Always measure clockwise from North`,`Write bearings with three digits: 045°, 120°, 300°`,`North = 000°, East = 090°, South = 180°, West = 270°`,`Back bearing (the way back) = bearing ± 180°`,`Draw a North line at every point; North lines are parallel`],
+tip:`Draw a clear sketch first, with a North arrow at each point. Most marks are lost on the sketch, not the sum.`,
+ex:[{q:`Write the bearing of South-West.`,steps:[`South is 180° clockwise from North`,`South-West is 45° further on`,`180 + 45 = <span class="ans">225°</span>`]},
+{q:`The bearing of B from A is 060°. Find the bearing of A from B.`,steps:[`The way back is the opposite direction: add 180°`,`60 + 180 = <span class="ans">240°</span>`]},
+{q:`A ship sails 8 km North, then 6 km East. How far is it from the start, and on what bearing?`,steps:[`Distance² = 8² + 6² = 64 + 36 = 100 → distance = 10 km`,`Angle from North: tan θ = 6 ÷ 8 = 0.75`,`θ = tan⁻¹(0.75) ≈ 36.9°`,`<span class="ans">10 km on a bearing of 036.9°</span>`]}],
+pr:[{q:`What is the bearing of West?`,a:['270'],h:`Three-quarters of a turn clockwise from North.`,sol:`270°`},
+{q:`The bearing of Q from P is 130°. Find the bearing of P from Q.`,a:['310'],h:`Add 180°.`,sol:`130 + 180 = 310°`},
+{q:`A girl walks 5 km East then 12 km South. How far is she from the start (km)?`,a:['13','13km'],h:`Pythagoras.`,sol:`√(25 + 144) = √169 = 13 km`}]},
+
+{id:'cumulative-frequency',y:3,s:3,t:'Cumulative frequency and quartiles',
+simple:`Cumulative frequency is a running total. Plotting it gives an S-shaped curve called an <b>ogive</b>. From the ogive you can read the median (middle) and the quartiles (quarter and three-quarter marks), which show how spread out the data is.`,
+rules:[`Cumulative frequency: add each frequency to the total so far`,`Plot cumulative frequency against the <b>upper class boundary</b>`,`Upper class boundary of 11–20 is 20.5`,`Median at the n/2 position; lower quartile Q₁ at n/4; upper quartile Q₃ at 3n/4`,`Interquartile range = Q₃ − Q₁; semi-interquartile range = (Q₃ − Q₁) ÷ 2`],
+tip:`The last cumulative frequency must equal the total number of items. Use it to check your table.`,
+ex:[{q:`Classes 1–10, 11–20, 21–30, 31–40 have frequencies 3, 7, 10, 5. Make the cumulative frequency table.`,steps:[`Running totals: 3, 3 + 7 = 10, 10 + 10 = 20, 20 + 5 = 25`,`Upper class boundaries: 10.5, 20.5, 30.5, 40.5`,`Check: the last total 25 equals 3 + 7 + 10 + 5 ✓`,`<span class="ans">Plot (10.5, 3), (20.5, 10), (30.5, 20), (40.5, 25)</span>`]},
+{q:`For 40 students, where do you read the median and the quartiles on the ogive?`,steps:[`Median: 40 ÷ 2 = 20th student`,`Q₁: 40 ÷ 4 = 10th student`,`Q₃: 3 × 40 ÷ 4 = 30th student`,`<span class="ans">Go across from 20, 10 and 30 on the vertical axis to the curve, then down</span>`]},
+{q:`Q₁ = 24 and Q₃ = 38. Find the interquartile and semi-interquartile ranges.`,steps:[`IQR = 38 − 24 = 14`,`Semi-IQR = 14 ÷ 2 = 7`,`<span class="ans">14 and 7</span>`]}],
+pr:[{q:`Frequencies are 4, 6 and 5. What is the last cumulative frequency?`,a:['15'],h:`Add them all.`,sol:`4 + 6 + 5 = 15`},
+{q:`What is the upper class boundary of the class 11–20?`,a:['20.5'],h:`Halfway between 20 and 21.`,sol:`20.5`},
+{q:`Q₁ = 12 and Q₃ = 30. Find the interquartile range.`,a:['18'],h:`Q₃ − Q₁`,sol:`30 − 12 = 18`}]},
+
+{id:'formulae',y:3,s:1,t:'Change of subject and algebraic fractions',
+simple:`Making a letter the <b>subject</b> means getting it alone on one side, like turning A = πr² into a formula for r. Algebraic fractions are fractions with letters in them, and they follow the same rules as ordinary fractions.`,
+rules:[`Do the same thing to both sides, undoing operations in reverse order`,`Square root to undo a square; square to undo a root`,`Add or subtract fractions over a common denominator`,`Simplify by cancelling <b>factors</b> (things multiplied), never terms being added`,`A fraction is undefined when its denominator is 0`],
+tip:`(x + 3)/3 is NOT x + 1 or x. You can only cancel the 3 if it multiplies everything on top.`,
+ex:[{q:`Make u the subject of v = u + at.`,steps:[`at is added to u, so subtract at from both sides`,`<span class="ans">u = v − at</span>`]},
+{q:`Make r the subject of A = πr².`,steps:[`Divide both sides by π: r² = A/π`,`Square root both sides`,`<span class="ans">r = √(A/π)</span>`]},
+{q:`Simplify 1/x + 2/(3x).`,steps:[`Common denominator is 3x`,`1/x = 3/(3x)`,`3/(3x) + 2/(3x) = <span class="ans">5/(3x)</span>`]},
+{q:`Simplify (x² − 4)/(x + 2).`,steps:[`Factorise the top: x² − 4 = (x − 2)(x + 2)`,`Cancel the common factor (x + 2)`,`<span class="ans">x − 2</span>`]}],
+pr:[{q:`Make x the subject of y = 3x + 6.`,a:['(y-6)/3','y/3-2'],h:`Subtract 6, then divide by 3.`,sol:`x = (y − 6)/3`},
+{q:`v = u + at. Find t when v = 20, u = 5 and a = 3.`,a:['5'],h:`Make t the subject first: t = (v − u)/a`,sol:`(20 − 5) ÷ 3 = 5`},
+{q:`Make h the subject of V = lbh.`,a:['v/(lb)','v/lb','v/(bl)','v/bl'],h:`Divide both sides by lb.`,sol:`h = V/(lb)`},
+{q:`Simplify 2/x + 3/x.`,a:['5/x'],h:`Same denominator: add the tops.`,sol:`5/x`},
+{q:`Simplify (x² − 9)/(x − 3).`,a:['x+3','3+x'],h:`x² − 9 = (x − 3)(x + 3)`,sol:`x + 3`},
+{q:`For what value of x is 5/(x − 4) undefined?`,a:['4'],h:`When is the bottom zero?`,sol:`x − 4 = 0 → x = 4`}]},
+
+{id:'compound-interest',y:3,s:0,t:'Compound interest and depreciation',
+simple:`With simple interest you earn interest on the original money only. With <b>compound interest</b> the interest is added to the money, so next year you also earn interest on the interest. <b>Depreciation</b> is the opposite: a car or phone loses a percentage of its value every year.`,
+rules:[`Amount A = P(1 + r/100)<sup>n</sup>`,`Compound interest = A − P`,`Depreciation: value V = P(1 − r/100)<sup>n</sup>`,`P = starting amount, r = rate per year, n = number of years`,`Not sure? Work it out year by year`],
+tip:`If the question asks for the interest, subtract the principal from the amount. Don't stop at A.`,
+ex:[{q:`GH₵1000 is saved at 10% compound interest for 2 years. Find the interest.`,steps:[`Year 1: 1000 × 1.1 = GH₵1100`,`Year 2: 1100 × 1.1 = GH₵1210`,`Interest = 1210 − 1000 = <span class="ans">GH₵210</span> (simple interest would give only GH₵200)`]},
+{q:`Find the amount when GH₵5000 is invested at 4% compound interest for 3 years.`,steps:[`A = 5000 × (1.04)<sup>3</sup>`,`1.04<sup>3</sup> = 1.124864`,`A = 5000 × 1.124864 = <span class="ans">GH₵5624.32</span>`]},
+{q:`A phone bought for GH₵2000 depreciates by 20% each year. Find its value after 2 years.`,steps:[`Each year it keeps 80%, so multiply by 0.8`,`V = 2000 × 0.8<sup>2</sup> = 2000 × 0.64`,`<span class="ans">GH₵1280</span>`]}],
+pr:[{q:`Find the amount when GH₵2000 is saved at 5% compound interest for 2 years.`,a:['2205'],h:`2000 × 1.05 × 1.05`,sol:`2000 × 1.1025 = GH₵2205`},
+{q:`In the question above, how much is the interest?`,a:['205'],h:`Amount minus principal.`,sol:`2205 − 2000 = GH₵205`},
+{q:`Find the amount when GH₵800 is saved at 10% compound interest for 2 years.`,a:['968'],h:`800 × 1.1 × 1.1`,sol:`800 × 1.21 = GH₵968`},
+{q:`A car worth GH₵50 000 depreciates by 10% a year. Find its value after 2 years.`,a:['40500'],h:`Multiply by 0.9 twice.`,sol:`50 000 × 0.81 = GH₵40 500`},
+{q:`A machine worth GH₵10 000 depreciates by 15% in one year. Find its new value.`,a:['8500'],h:`It keeps 85%.`,sol:`10 000 × 0.85 = GH₵8500`},
+{q:`GH₵1000 at 10% for 2 years: how much more does compound interest give than simple interest?`,a:['10'],h:`Simple gives 200, compound gives 210.`,sol:`210 − 200 = GH₵10`}]},
+
+{id:'arcs-sectors',y:3,s:2,t:'Arc length and sector area',
+simple:`An <b>arc</b> is part of the edge of a circle. A <b>sector</b> is a slice of the circle, like a slice of pizza. The angle at the centre tells you what fraction of the whole circle you have.`,
+rules:[`Circumference = 2πr; area of a circle = πr²`,`Arc length = (θ/360) × 2πr`,`Sector area = (θ/360) × πr²`,`Perimeter of a sector = r + r + arc length`,`Segment area = sector area − triangle area (½ r² sin θ)`],
+tip:`Work out the fraction θ/360 first (90° is ¼, 60° is ⅙, 45° is ⅛). Then the sums get easy.`,
+ex:[{q:`Find the length of an arc with radius 7 cm and angle 90°. (π = 22/7)`,steps:[`Fraction of the circle: 90/360 = ¼`,`Full circumference = 2 × 22/7 × 7 = 44 cm`,`Arc = ¼ × 44 = <span class="ans">11 cm</span>`]},
+{q:`Find the area of a sector with radius 14 cm and angle 45°. (π = 22/7)`,steps:[`Fraction: 45/360 = ⅛`,`Full area = 22/7 × 14 × 14 = 616 cm²`,`Sector = ⅛ × 616 = <span class="ans">77 cm²</span>`]},
+{q:`An arc of length 22 cm is on a circle of radius 14 cm. Find the angle. (π = 22/7)`,steps:[`Full circumference = 2 × 22/7 × 14 = 88 cm`,`Fraction = 22 ÷ 88 = ¼`,`θ = ¼ × 360 = <span class="ans">90°</span>`]}],
+pr:[{q:`Find the circumference of a circle with radius 7 cm. (π = 22/7)`,a:['44'],h:`2πr`,sol:`2 × 22/7 × 7 = 44 cm`},
+{q:`Find the area of a circle with radius 7 cm. (π = 22/7)`,a:['154'],h:`πr²`,sol:`22/7 × 49 = 154 cm²`},
+{q:`Find the arc length: radius 21 cm, angle 60°. (π = 22/7)`,a:['22'],h:`60° is ⅙ of the circle.`,sol:`⅙ × 132 = 22 cm`},
+{q:`Find the sector area: radius 14 cm, angle 90°. (π = 22/7)`,a:['154'],h:`¼ of πr²`,sol:`¼ × 616 = 154 cm²`},
+{q:`Find the sector area: radius 7 cm, angle 120°, to 2 decimal places. (π = 22/7)`,a:['51.33','154/3'],h:`120° is ⅓ of the circle.`,sol:`⅓ × 154 = 51.33 cm²`},
+{q:`Find the perimeter of a semicircle with radius 7 cm. (π = 22/7)`,a:['36'],h:`Half the circumference plus the diameter.`,sol:`22 + 14 = 36 cm`}]},
+
+{id:'similar-shapes',y:3,s:2,t:'Similar triangles and shapes',
+simple:`Similar shapes have the same shape but different sizes, like a photo and its enlargement. Their angles are equal and their sides are all multiplied by the same <b>scale factor</b>.`,
+rules:[`Corresponding angles are equal`,`Scale factor k = new length ÷ matching old length`,`Lengths × k, areas × k², volumes × k³`,`Two triangles are similar if two pairs of angles are equal`,`Congruent shapes: same shape <b>and</b> same size (k = 1)`],
+tip:`Match the sides carefully: shortest with shortest, longest with longest.`,
+ex:[{q:`Triangle ABC is similar to triangle PQR. AB = 4 cm, BC = 6 cm and PQ = 10 cm. Find QR.`,steps:[`AB matches PQ: k = 10 ÷ 4 = 2.5`,`QR matches BC: 6 × 2.5`,`<span class="ans">QR = 15 cm</span>`]},
+{q:`A 1.5 m pole casts a 2 m shadow. At the same time a tree casts a 12 m shadow. How tall is the tree?`,steps:[`Sun rays make similar triangles`,`Scale factor = 12 ÷ 2 = 6`,`Height = 1.5 × 6 = <span class="ans">9 m</span>`]},
+{q:`Two similar shapes have lengths in the ratio 2 : 3. The smaller has area 20 cm². Find the larger area.`,steps:[`Length scale factor k = 3/2`,`Area scale factor k² = 9/4`,`20 × 9/4 = <span class="ans">45 cm²</span>`]}],
+pr:[{q:`A side of 5 cm is enlarged with scale factor 3. New length?`,a:['15'],h:`Multiply by k.`,sol:`5 × 3 = 15 cm`},
+{q:`Similar triangles: sides 4 and 6 match. Another side on the small triangle is 10. Find its match on the large one.`,a:['15'],h:`k = 6 ÷ 4 = 1.5`,sol:`10 × 1.5 = 15`},
+{q:`Lengths are in the ratio 1 : 2. What is the ratio of areas?`,a:['1:4'],h:`Square the ratio.`,sol:`1² : 2² = 1 : 4`},
+{q:`A small shape has area 12 cm². Lengths are in the ratio 1 : 3. Find the large area.`,a:['108'],h:`Areas × 9`,sol:`12 × 9 = 108 cm²`},
+{q:`Lengths are in the ratio 2 : 5. What is the ratio of volumes?`,a:['8:125'],h:`Cube the ratio.`,sol:`2³ : 5³ = 8 : 125`},
+{q:`A 2 m stick casts a 3 m shadow. A building casts a 30 m shadow. How tall is the building?`,a:['20'],h:`k = 30 ÷ 3`,sol:`2 × 10 = 20 m`}]},
+
+{id:'linear-programming',y:3,s:1,t:'Linear inequalities and linear programming',
+simple:`An inequality in x and y, like x + y ≤ 10, describes a whole <b>region</b> of the graph, not just a line. Linear programming finds the best answer (biggest profit, smallest cost) inside the region where every condition is true.`,
+rules:[`Draw the boundary line as if the sign were =`,`Solid line for ≤ or ≥; dashed line for &lt; or &gt;`,`Test a point such as (0, 0) to find which side is wanted`,`The feasible region is where all the inequalities are true together`,`The largest or smallest value is always at a corner of the region`],
+tip:`Translate the words carefully: "at most" is ≤, "at least" is ≥, "more than" is &gt;.`,
+ex:[{q:`Does the point (2, 3) satisfy 2x + y ≤ 8?`,steps:[`Substitute: 2(2) + 3 = 7`,`7 ≤ 8 is true`,`<span class="ans">Yes</span>`]},
+{q:`Show the region y &gt; 2x − 1.`,steps:[`Draw y = 2x − 1 as a dashed line (the sign is &gt;)`,`Test (0, 0): is 0 &gt; 2(0) − 1, so 0 &gt; −1? True`,`<span class="ans">The wanted region is the side containing the origin</span>`]},
+{q:`A trader buys x bags of rice and y bags of beans. She buys at most 10 bags and at least 3 bags of rice. Write the inequalities.`,steps:[`At most 10 bags in total: x + y ≤ 10`,`At least 3 of rice: x ≥ 3`,`Bags cannot be negative: y ≥ 0`,`<span class="ans">x + y ≤ 10, x ≥ 3, y ≥ 0</span>`]},
+{q:`The corners of a feasible region are (0, 0), (4, 0), (3, 2) and (0, 4). Find the maximum of P = 3x + 2y.`,steps:[`Test every corner`,`(0, 0): 0; (4, 0): 12; (3, 2): 9 + 4 = 13; (0, 4): 8`,`<span class="ans">Maximum P = 13 at (3, 2)</span>`]}],
+pr:[{q:`Does (1, 1) satisfy x + y &lt; 3? (yes/no)`,a:['yes'],h:`1 + 1 = ?`,sol:`2 &lt; 3 → yes`},
+{q:`Does (4, 2) satisfy 2x − y ≥ 7? (yes/no)`,a:['no'],h:`2(4) − 2 = ?`,sol:`6 is not ≥ 7 → no`},
+{q:`Is the boundary line of x + y ≤ 5 solid or dashed?`,a:['solid'],h:`≤ includes the line itself.`,sol:`Solid`},
+{q:`Corners are (0, 0), (5, 0), (0, 6) and (4, 3). Find the maximum of P = 2x + y.`,a:['11'],h:`Test each corner.`,sol:`0, 10, 6, 11 → 11 at (4, 3)`},
+{q:`Corners are (2, 1), (5, 0) and (1, 4). Find the minimum of C = x + 3y.`,a:['5'],h:`Test each corner.`,sol:`5, 5, 13 → minimum 5`},
+{q:`Write "x is at most 8" as an inequality.`,a:['x≤8','x<=8'],h:`At most means it can equal 8 but not go above.`,sol:`x ≤ 8`}]},
+
+{id:'business',y:3,s:0,t:'Business maths',
+simple:`Business maths is the maths of buying, selling and earning money: <b>commission</b> paid to salespeople, <b>tax</b> on goods and on income, <b>hire purchase</b> (paying in instalments) and changing cedis into other currencies.`,
+rules:[`Commission = rate% × total sales`,`VAT = rate% × price; the customer pays price + VAT`,`Hire purchase total = deposit + (number of instalments × each instalment)`,`Extra cost of hire purchase = HP total − cash price`,`Income tax: subtract the tax-free allowance first, then apply the rate to what is left`,`Exchange rate "$1 = GH₵15": dollars × 15 = cedis; cedis ÷ 15 = dollars`],
+tip:`Always read which way an exchange rate goes before you multiply or divide.`,
+ex:[{q:`Esi earns 5% commission on sales. She sells goods worth GH₵12 000. Find her commission.`,steps:[`5% of 12 000 = (5 ÷ 100) × 12 000`,`<span class="ans">GH₵600</span>`]},
+{q:`A TV costs GH₵2000 before 15% VAT. Find the price paid.`,steps:[`VAT = 15% of 2000 = GH₵300`,`Price paid = 2000 + 300 = <span class="ans">GH₵2300</span>`]},
+{q:`A fridge costs GH₵3000 cash. On hire purchase it is GH₵600 deposit plus 12 monthly payments of GH₵250. How much extra does hire purchase cost, as a percentage of the cash price?`,steps:[`Instalments: 12 × 250 = GH₵3000`,`HP total = 600 + 3000 = GH₵3600`,`Extra = 3600 − 3000 = GH₵600`,`Percentage = (600 ÷ 3000) × 100 = <span class="ans">20%</span>`]},
+{q:`$1 = GH₵15. Change $40 to cedis, and GH₵900 to dollars.`,steps:[`Dollars to cedis: multiply. 40 × 15 = GH₵600`,`Cedis to dollars: divide. 900 ÷ 15 = $60`,`<span class="ans">GH₵600 and $60</span>`]},
+{q:`The first GH₵400 of a monthly income is tax-free. The rest is taxed at 10%. Find the tax on an income of GH₵1400.`,steps:[`Taxable income = 1400 − 400 = GH₵1000`,`Tax = 10% of 1000 = <span class="ans">GH₵100</span>`]}],
+pr:[{q:`Find the commission at 4% on sales of GH₵5000.`,a:['200'],h:`4% of 5000`,sol:`0.04 × 5000 = GH₵200`},
+{q:`An item costs GH₵400 before 15% VAT. What price does the customer pay?`,a:['460'],h:`Add 15% of 400.`,sol:`400 + 60 = GH₵460`},
+{q:`Hire purchase: deposit GH₵200 and 10 payments of GH₵50. Find the total cost.`,a:['700'],h:`Deposit + 10 × 50`,sol:`200 + 500 = GH₵700`},
+{q:`The cash price in the question above is GH₵600. How much more does hire purchase cost?`,a:['100'],h:`HP total − cash price`,sol:`700 − 600 = GH₵100`},
+{q:`$1 = GH₵15. Change GH₵450 to dollars.`,a:['30'],h:`Cedis to dollars: divide.`,sol:`450 ÷ 15 = $30`},
+{q:`£1 = GH₵19. Change £20 to cedis.`,a:['380'],h:`Pounds to cedis: multiply.`,sol:`20 × 19 = GH₵380`},
+{q:`The first GH₵500 is tax-free and the rest is taxed at 20%. Find the tax on GH₵1500.`,a:['200'],h:`Taxable income = 1500 − 500`,sol:`20% of 1000 = GH₵200`},
+{q:`A trader gives a 10% discount on a GH₵250 bag. Find the sale price.`,a:['225'],h:`10% of 250 = 25`,sol:`250 − 25 = GH₵225`}]},
+
+{id:'fractions',y:1,s:0,t:'Fractions, decimals and approximation',
+simple:`A fraction is part of a whole: ¾ means 3 parts out of 4 equal parts. To add or subtract fractions the bottoms (denominators) must match. Approximation rounds a number so it is easier to use, and <b>percentage error</b> tells you how far off an estimate is.`,
+rules:[`Add or subtract: change to a common denominator (use the LCM)`,`Multiply: top × top and bottom × bottom`,`Divide: flip the second fraction, then multiply`,`Mixed number: 2¾ = 11/4`,`Decimal places count digits after the point; significant figures start at the first non-zero digit`,`Percentage error = (error ÷ actual value) × 100`],
+tip:`Change mixed numbers into top-heavy fractions before you multiply or divide.`,
+ex:[{q:`Work out 2/3 + 3/4.`,steps:[`LCM of 3 and 4 is 12`,`2/3 = 8/12 and 3/4 = 9/12`,`8/12 + 9/12 = 17/12 = <span class="ans">1 5/12</span>`]},
+{q:`Work out 1½ × 2⅔.`,steps:[`Change to top-heavy fractions: 3/2 × 8/3`,`Multiply: 24/6`,`<span class="ans">= 4</span>`]},
+{q:`Work out 3/4 ÷ 9/10.`,steps:[`Flip the second fraction: 3/4 × 10/9`,`= 30/36`,`Simplify by 6: <span class="ans">5/6</span>`]},
+{q:`A girl estimates a 50 cm stick to be 48 cm long. Find the percentage error.`,steps:[`Error = 50 − 48 = 2 cm`,`Percentage error = (2 ÷ 50) × 100`,`<span class="ans">4%</span>`]}],
+pr:[{q:`Work out 1/2 + 1/3.`,a:['5/6'],h:`LCM is 6.`,sol:`3/6 + 2/6 = 5/6`},
+{q:`Work out 5/6 − 1/4.`,a:['7/12'],h:`LCM is 12.`,sol:`10/12 − 3/12 = 7/12`},
+{q:`Work out 2/5 × 15/16.`,a:['3/8'],h:`Multiply, then simplify.`,sol:`30/80 = 3/8`},
+{q:`Work out 2 ÷ 1/4.`,a:['8'],h:`Flip 1/4 and multiply.`,sol:`2 × 4 = 8`},
+{q:`Write 0.375 as a fraction in its lowest terms.`,a:['3/8'],h:`375/1000, then simplify.`,sol:`375/1000 = 3/8`},
+{q:`Round 7.2561 to 2 decimal places.`,a:['7.26'],h:`Look at the third decimal digit.`,sol:`7.25|61 → 7.26`},
+{q:`A length of 20 cm is measured as 19 cm. Percentage error?`,a:['5'],h:`(1 ÷ 20) × 100`,sol:`5%`}]},
+
+{id:'coordinates',y:1,s:1,t:'Coordinate geometry: distance, midpoint and lines',
+simple:`Every point on a graph has an address (x, y). With two addresses you can find how far apart the points are, the point halfway between them, and the equation of the straight line through them.`,
+rules:[`Distance = √((x₂ − x₁)² + (y₂ − y₁)²)`,`Midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2)`,`Gradient m = (y₂ − y₁) ÷ (x₂ − x₁)`,`Line through (x₁, y₁) with gradient m: y − y₁ = m(x − x₁)`,`Parallel lines have equal gradients`,`Perpendicular lines: gradients multiply to −1`],
+tip:`Keep the order the same: if you start with the second point for x, start with the second point for y too.`,
+ex:[{q:`Find the distance between (1, 2) and (4, 6).`,steps:[`Across: 4 − 1 = 3; up: 6 − 2 = 4`,`√(3² + 4²) = √25`,`<span class="ans">5 units</span>`]},
+{q:`Find the midpoint of (−2, 3) and (6, 7).`,steps:[`x: (−2 + 6) ÷ 2 = 2`,`y: (3 + 7) ÷ 2 = 5`,`<span class="ans">(2, 5)</span>`]},
+{q:`Find the equation of the line through (1, 1) and (3, 7).`,steps:[`Gradient m = (7 − 1) ÷ (3 − 1) = 3`,`y − 1 = 3(x − 1)`,`y − 1 = 3x − 3`,`<span class="ans">y = 3x − 2</span>`]},
+{q:`Find the gradient of a line perpendicular to y = 2x + 1.`,steps:[`The given gradient is 2`,`Perpendicular gradients multiply to −1: 2 × m = −1`,`<span class="ans">m = −1/2</span>`]}],
+pr:[{q:`Find the distance between (0, 0) and (6, 8).`,a:['10'],h:`√(36 + 64)`,sol:`10`},
+{q:`Find the midpoint of (2, 4) and (8, 10), as (x,y).`,a:['(5,7)'],h:`Average the x's, then the y's.`,sol:`(5, 7)`},
+{q:`Find the distance between (−1, 2) and (2, 6).`,a:['5'],h:`Across 3, up 4.`,sol:`√(9 + 16) = 5`},
+{q:`Write the equation of the line through (0, 3) with gradient 2.`,a:['2x+3','3+2x'],h:`y = mx + c`,sol:`y = 2x + 3`},
+{q:`A line has gradient 3. What is the gradient of a line perpendicular to it?`,a:['-1/3'],h:`Flip and change the sign.`,sol:`−1/3`},
+{q:`Find the gradient of the line through (1, 2) and (3, 8).`,a:['3'],h:`(8 − 2) ÷ (3 − 1)`,sol:`6 ÷ 2 = 3`}]},
+
+{id:'area-perimeter',y:1,s:2,t:'Perimeter and area of plane shapes',
+simple:`<b>Perimeter</b> is the distance all the way round a shape (like fencing a garden). <b>Area</b> is the space inside it (like the tiles on a floor), measured in square units.`,
+rules:[`Rectangle: A = l × b; P = 2(l + b)`,`Triangle: A = ½ × base × height`,`Parallelogram: A = base × height`,`Trapezium: A = ½(a + b) × h, where a and b are the parallel sides`,`Kite or rhombus: A = ½ × d₁ × d₂ (the diagonals)`,`1 m² = 10 000 cm²; 1 hectare = 10 000 m²`],
+tip:`The height is always measured at right angles to the base, never along a slanted side.`,
+ex:[{q:`A trapezium has parallel sides 6 cm and 10 cm, and height 4 cm. Find its area.`,steps:[`Add the parallel sides: 6 + 10 = 16`,`½ × 16 × 4`,`<span class="ans">32 cm²</span>`]},
+{q:`A kite has diagonals 8 cm and 12 cm. Find its area.`,steps:[`½ × 8 × 12`,`<span class="ans">48 cm²</span>`]},
+{q:`A room 5 m by 4 m is tiled with square tiles of side 50 cm. How many tiles are needed?`,steps:[`Room area = 5 × 4 = 20 m²`,`Tile side 50 cm = 0.5 m, so tile area = 0.25 m²`,`20 ÷ 0.25 = <span class="ans">80 tiles</span>`]}],
+pr:[{q:`Area of a triangle with base 10 cm and height 6 cm?`,a:['30'],h:`½ × b × h`,sol:`30 cm²`},
+{q:`Area of a parallelogram with base 7 cm and height 4 cm?`,a:['28'],h:`b × h`,sol:`28 cm²`},
+{q:`Area of a trapezium with parallel sides 5 and 9 cm, height 6 cm?`,a:['42'],h:`½(5 + 9) × 6`,sol:`42 cm²`},
+{q:`Area of a rhombus with diagonals 6 cm and 10 cm?`,a:['30'],h:`½ × d₁ × d₂`,sol:`30 cm²`},
+{q:`Perimeter of a rectangle 8 m by 5 m?`,a:['26'],h:`2(l + b)`,sol:`26 m`},
+{q:`How many m² are in 3 hectares?`,a:['30000'],h:`1 hectare = 10 000 m²`,sol:`30 000 m²`}]},
+
+{id:'spread',y:2,s:3,t:'Measures of spread: variance and standard deviation',
+simple:`Two classes can have the same average mark but very different spreads. Measures of spread tell you how far the data is from the mean. A small <b>standard deviation</b> means the values are close together.`,
+rules:[`Range = largest − smallest`,`Mean deviation = Σ|x − x̄| ÷ n`,`Variance = Σ(x − x̄)² ÷ n`,`Standard deviation = √variance`,`Frequency table: variance = Σf(x − x̄)² ÷ Σf`],
+tip:`Make a table with columns x, x − x̄ and (x − x̄)². It keeps the working tidy and easy to check.`,
+ex:[{q:`Find the variance and standard deviation of 2, 4, 6, 8, 10.`,steps:[`Mean = 30 ÷ 5 = 6`,`x − x̄: −4, −2, 0, 2, 4`,`(x − x̄)²: 16, 4, 0, 4, 16 → total 40`,`Variance = 40 ÷ 5 = 8`,`<span class="ans">SD = √8 ≈ 2.83</span>`]},
+{q:`Find the mean deviation of 2, 4, 6, 8, 10.`,steps:[`Distances from the mean (ignore signs): 4, 2, 0, 2, 4`,`Total = 12`,`<span class="ans">Mean deviation = 12 ÷ 5 = 2.4</span>`]},
+{q:`Class A: mean 60, SD 5. Class B: mean 60, SD 15. Which class is more consistent?`,steps:[`Same average, so compare the spread`,`A smaller SD means the marks are closer together`,`<span class="ans">Class A</span>`]}],
+pr:[{q:`Find the variance of 1, 3, 5 (2 d.p. or a fraction).`,a:['2.67','8/3'],h:`Mean is 3; squares are 4, 0, 4.`,sol:`8 ÷ 3 ≈ 2.67`},
+{q:`Find the standard deviation of 2, 4, 6, 8, 10 to 2 d.p.`,a:['2.83'],h:`√8`,sol:`2.83`},
+{q:`What is the standard deviation of 5, 5, 5, 5?`,a:['0'],h:`How far is each value from the mean?`,sol:`0: no spread at all`},
+{q:`The variance is 16. Find the standard deviation.`,a:['4'],h:`Square root.`,sol:`√16 = 4`},
+{q:`Find the mean deviation of 1, 2, 3 (2 d.p. or a fraction).`,a:['0.67','2/3'],h:`Mean 2; distances 1, 0, 1.`,sol:`2 ÷ 3 ≈ 0.67`},
+{q:`Data set P has SD 3 and Q has SD 8. Which is more spread out? (P or Q)`,a:['q'],h:`Bigger SD = more spread.`,sol:`Q`}]},
+
+{id:'sine-cosine-rules',y:3,s:2,t:'Sine rule, cosine rule and area of a triangle',
+simple:`SOH CAH TOA only works in right-angled triangles. The <b>sine rule</b> and <b>cosine rule</b> work in <b>any</b> triangle, so they are used for bearings, land surveying and navigation questions.`,
+rules:[`Capital letters are angles; the small letter is the side opposite (a is opposite A)`,`Sine rule: a/sin A = b/sin B = c/sin C`,`Cosine rule: a² = b² + c² − 2bc cos A`,`For an angle: cos A = (b² + c² − a²) ÷ 2bc`,`Area = ½ ab sin C (two sides and the angle between them)`,`Use the sine rule with a side and its opposite angle; use the cosine rule with three sides, or two sides and the angle between them`],
+tip:`A negative cosine means the angle is obtuse (between 90° and 180°).`,
+ex:[{q:`In triangle ABC, a = 10 cm, A = 30° and B = 45°. Find b.`,steps:[`We know a side and its opposite angle → sine rule`,`b/sin 45° = 10/sin 30°`,`b = 10 × 0.7071 ÷ 0.5`,`<span class="ans">b ≈ 14.14 cm</span>`]},
+{q:`b = 5 cm, c = 8 cm and A = 60°. Find a.`,steps:[`Two sides and the angle between → cosine rule`,`a² = 25 + 64 − 2 × 5 × 8 × cos 60°`,`= 89 − 80 × 0.5 = 49`,`<span class="ans">a = 7 cm</span>`]},
+{q:`A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.`,steps:[`The largest angle is opposite the longest side (7)`,`cos C = (3² + 5² − 7²) ÷ (2 × 3 × 5) = (9 + 25 − 49) ÷ 30`,`cos C = −15 ÷ 30 = −0.5`,`<span class="ans">C = 120°</span>`]},
+{q:`Find the area of a triangle with sides 6 cm and 8 cm and an angle of 30° between them.`,steps:[`Area = ½ × 6 × 8 × sin 30°`,`= 24 × 0.5`,`<span class="ans">12 cm²</span>`]}],
+pr:[{q:`Area of a triangle with sides 10 and 4 and a 90° angle between them?`,a:['20'],h:`sin 90° = 1`,sol:`½ × 10 × 4 × 1 = 20`},
+{q:`b = 3, c = 4 and A = 90°. Find a.`,a:['5'],h:`cos 90° = 0, so it becomes Pythagoras.`,sol:`a² = 9 + 16 = 25 → 5`},
+{q:`All three sides of a triangle are 5 cm. Find each angle.`,a:['60'],h:`cos A = (25 + 25 − 25) ÷ 50`,sol:`cos A = 0.5 → 60°`},
+{q:`a = 8, A = 30° and B = 90°. Find b.`,a:['16'],h:`b = 8 × sin 90° ÷ sin 30°`,sol:`8 × 1 ÷ 0.5 = 16`},
+{q:`Find the area of a triangle with two sides of 10 cm and an angle of 30° between them.`,a:['25'],h:`½ × 10 × 10 × 0.5`,sol:`25 cm²`},
+{q:`Two sides are 7 cm and 8 cm with 60° between them. Find the third side to 2 d.p.`,a:['7.55'],h:`a² = 49 + 64 − 2 × 7 × 8 × 0.5`,sol:`a² = 57 → a ≈ 7.55 cm`}]},
+
+{id:'trig-graphs',y:3,s:2,t:'Trig ratios from 0° to 360° and their graphs',
+simple:`Sine and cosine also work for angles bigger than 90°. Their graphs are smooth waves that repeat every 360°, rising to 1 and falling to −1, like a wave on the sea.`,
+rules:[`y = sin x: 0 at 0°, 1 at 90°, 0 at 180°, −1 at 270°, 0 at 360°`,`y = cos x: 1 at 0°, 0 at 90°, −1 at 180°, 0 at 270°, 1 at 360°`,`y = a sin x has highest value a and lowest value −a`,`Positive ratios: all in 0–90°; sin in 90–180°; tan in 180–270°; cos in 270–360°`,`sin(180° − x) = sin x; cos(360° − x) = cos x`],
+tip:`To solve sin x = k from 0° to 360°, get the first angle from the calculator, then use the wave's symmetry to find the second.`,
+ex:[{q:`Make a table for y = 2 sin x for x = 0°, 90°, 180°, 270°, 360°, and give its maximum.`,steps:[`sin x: 0, 1, 0, −1, 0`,`Double each: y = 0, 2, 0, −2, 0`,`<span class="ans">Maximum value 2, at x = 90°</span>`]},
+{q:`Solve sin x = 0.5 for 0° ≤ x ≤ 360°.`,steps:[`Calculator: sin⁻¹(0.5) = 30°`,`Sine is also positive between 90° and 180°: 180 − 30 = 150°`,`<span class="ans">x = 30° or 150°</span>`]},
+{q:`Solve cos x = −0.5 for 0° ≤ x ≤ 360°.`,steps:[`Calculator: cos⁻¹(−0.5) = 120°`,`Cosine graph is symmetric about 180°: 360 − 120 = 240°`,`<span class="ans">x = 120° or 240°</span>`]},
+{q:`Find sin 150° without a calculator.`,steps:[`150° = 180° − 30°`,`sin(180° − 30°) = sin 30°`,`<span class="ans">0.5</span>`]}],
+pr:[{q:`What is the maximum value of y = 3 sin x?`,a:['3'],h:`sin x is never more than 1.`,sol:`3 × 1 = 3`},
+{q:`What is sin 270°?`,a:['-1'],h:`The lowest point of the sine wave.`,sol:`−1`},
+{q:`What is cos 180°?`,a:['-1'],h:`The lowest point of the cosine wave.`,sol:`−1`},
+{q:`Solve sin x = 0.5 for 0° to 360°. Give the larger answer.`,a:['150'],h:`180° − 30°`,sol:`150°`},
+{q:`At what angle does the cosine graph first equal 0?`,a:['90'],h:`cos 90° = ?`,sol:`90°`},
+{q:`Find sin 210° without a calculator.`,a:['-0.5','-1/2'],h:`210° = 180° + 30°, and sine is negative there.`,sol:`−0.5`}]},
+
+{id:'loci',y:3,s:2,t:'Constructions and loci',
+simple:`A <b>construction</b> is an exact drawing made with only a ruler and a pair of compasses. A <b>locus</b> is the path of all points that obey a rule, such as every point exactly 5 m from a goat's peg.`,
+rules:[`Points a fixed distance from a point → a circle`,`Points a fixed distance from a straight line → two parallel lines`,`Points equidistant from two points → the perpendicular bisector`,`Points equidistant from two crossing lines → the angle bisector`,`Angles you can construct: 60°, then bisect for 30° and 15°; 90°, then bisect for 45°; 60° + 60° = 120°`],
+tip:`Keep the compasses at the same width for matching arcs, and never rub out your arcs. Examiners give marks for them.`,
+ex:[{q:`Construct an angle of 60° at A.`,steps:[`Draw a straight line AB`,`With centre A, draw an arc cutting AB at P`,`Keep the same width. With centre P, draw an arc cutting the first arc at Q`,`Join A to Q`,`<span class="ans">Angle QAB = 60°</span> (APQ is an equilateral triangle)`]},
+{q:`Construct the perpendicular bisector of a line AB.`,steps:[`Open the compasses to more than half of AB`,`With centre A, draw arcs above and below the line`,`Same width, centre B: draw arcs crossing the first two`,`<span class="ans">Join the two crossing points</span>. Every point on this line is equally far from A and B`]},
+{q:`Construct an angle of 45°.`,steps:[`Construct 90°: draw the perpendicular at the point on the line`,`Bisect the 90° angle: arcs from both arms, join to the vertex`,`<span class="ans">Each half is 45°</span>`]},
+{q:`A goat is tied to a peg with a 5 m rope. Describe the region it can graze.`,steps:[`Every point the goat can reach is at most 5 m from the peg`,`The boundary is the locus of points exactly 5 m from the peg: a circle`,`<span class="ans">The inside of a circle of radius 5 m centred on the peg</span>`]}],
+pr:[{q:`What is the locus of points equidistant from two points A and B?`,a:['perpendicular bisector','the perpendicular bisector','perpendicular bisector of ab'],h:`It cuts AB in half at right angles.`,sol:`The perpendicular bisector of AB`},
+{q:`What shape is the locus of points 4 cm from a fixed point?`,a:['circle','a circle'],h:`Like a goat on a rope.`,sol:`A circle of radius 4 cm`},
+{q:`Bisecting a 60° angle gives what angle?`,a:['30'],h:`Half of 60.`,sol:`30°`},
+{q:`Bisecting a 90° angle gives what angle?`,a:['45'],h:`Half of 90.`,sol:`45°`},
+{q:`What is the locus of points equidistant from two crossing lines?`,a:['angle bisector','the angle bisector','angle bisectors','the angle bisectors'],h:`It cuts the angle in half.`,sol:`The angle bisector(s)`},
+{q:`What is the locus of points 2 cm from a straight line?`,a:['two parallel lines','2 parallel lines','parallel lines'],h:`One on each side of the line.`,sol:`Two lines parallel to it, 2 cm away on each side`}]},
+
+{id:'scatter',y:3,s:3,t:'Scatter graphs and correlation',
+simple:`A scatter graph plots pairs of data, like hours studied and test marks, as dots. The pattern of the dots shows whether the two things are linked. This link is called <b>correlation</b>.`,
+rules:[`Positive correlation: as one goes up, the other goes up`,`Negative correlation: as one goes up, the other goes down`,`No correlation: no clear pattern`,`Line of best fit: a straight line through the middle of the dots, passing through the mean point (x̄, ȳ)`,`Use the line to estimate values inside the range of the data`,`Correlation does not prove that one thing causes the other`],
+tip:`Draw the line of best fit through the mean point, with about the same number of dots above and below it.`,
+ex:[{q:`Hours studied and test marks both rise together. What type of correlation is this?`,steps:[`As hours go up, marks go up`,`<span class="ans">Positive correlation</span>`]},
+{q:`Find the mean point for x: 2, 4, 6, 8 and y: 30, 50, 60, 80.`,steps:[`x̄ = 20 ÷ 4 = 5`,`ȳ = 220 ÷ 4 = 55`,`<span class="ans">Mean point (5, 55)</span>. The line of best fit should pass through it`]},
+{q:`A line of best fit passes through (0, 20) and (10, 90). Use it to estimate y when x = 6.`,steps:[`Gradient = (90 − 20) ÷ 10 = 7`,`Equation: y = 7x + 20`,`x = 6: y = 42 + 20 = <span class="ans">62</span>`]}],
+pr:[{q:`Temperature and ice-cream sales: positive, negative or none?`,a:['positive'],h:`Hotter days…`,sol:`Positive`},
+{q:`Shoe size and maths score: positive, negative or none?`,a:['none','no correlation','no'],h:`Is there any link?`,sol:`None`},
+{q:`Age of a car and its value: positive, negative or none?`,a:['negative'],h:`Older cars are worth…`,sol:`Negative`},
+{q:`Find the mean of x: 1, 3, 5 (for the mean point).`,a:['3'],h:`Add and divide by 3.`,sol:`3`},
+{q:`A line of best fit is y = 2x + 10. Estimate y when x = 15.`,a:['40'],h:`Substitute 15.`,sol:`30 + 10 = 40`},
+{q:`Does a line of best fit for negative correlation have a negative gradient? (yes/no)`,a:['yes'],h:`It slopes downwards.`,sol:`Yes`}]}
+];
+const P=(q,a,h,sol)=>({q,a:[].concat(a),h,sol});
+const MORE={
+sets:[P(`U = {1, 2, …, 12} and A = {1, 2, 3, 4, 5, 6}. Find n(A′).`,'6',`Count what is in U but not in A.`,`A′ = {7, …, 12}, so 6`),P(`A = {2, 3, 5, 7} and B = {1, 3, 5, 9}. Find n(A ∩ B).`,'2',`Which numbers are in both?`,`A ∩ B = {3, 5} → 2`),P(`Of 50 people, 30 drink tea, 25 drink coffee and 8 drink neither. How many drink both?`,'13',`First find how many drink at least one.`,`50 − 8 = 42; 30 + 25 − 42 = 13`),P(`35 students: 20 take Physics, 18 take Chemistry, x take both and 4 take neither. Find x.`,'7',`(20 − x) + x + (18 − x) + 4 = 35`,`42 − x = 35 → x = 7`)],
+bases:[P(`Convert 11011₂ to base 10.`,'27',`Place values 16, 8, 4, 2, 1.`,`16 + 8 + 0 + 2 + 1 = 27`),P(`Convert 19 to base 2.`,['10011','10011₂'],`Keep dividing by 2.`,`19 → 1, 9 → 1, 4 → 0, 2 → 0, 1 → 1; read up: 10011₂`),P(`Convert 124₅ to base 10.`,'39',`Place values 25, 5, 1.`,`25 + 10 + 4 = 39`),P(`Convert 100 to base 8.`,['144','144₈'],`Place values 64, 8, 1.`,`100 = 1×64 + 4×8 + 4 → 144₈`),P(`Work out 101₂ + 11₂, giving the answer in base 2.`,['1000','1000₂'],`Change to base 10, add, change back.`,`5 + 3 = 8 = 1000₂`)],
+'real-numbers':[P(`Write 56 000 000 in standard form.`,['5.6x10^7','5.6x107'],`Count the places the point moves.`,`5.6 × 10⁷`),P(`Write 0.00081 in standard form.`,['8.1x10^-4','8.1x10-4'],`Small number → negative power.`,`8.1 × 10⁻⁴`),P(`Write 0.04567 to 2 significant figures.`,'0.046',`Start counting at the 4.`,`0.045|67 → 0.046`),P(`Write 2.5 × 10³ as an ordinary number.`,'2500',`Move the point 3 places right.`,`2500`),P(`Is π rational or irrational?`,'irrational',`Does its decimal ever end or repeat?`,`Irrational: 3.14159… never ends or repeats.`)],
+algebra:[P(`Expand −3(x − 4).`,['-3x+12','12-3x'],`Negative × negative = positive.`,`−3x + 12`),P(`Expand (x − 2)(x + 6). (type x² as x^2)`,['x^2+4x-12','x²+4x-12'],`First, outer, inner, last.`,`x² + 6x − 2x − 12 = x² + 4x − 12`),P(`Factorise 4x² − 8x.`,['4x(x-2)'],`Take out the biggest common factor.`,`4x(x − 2)`),P(`Factorise x² − 9.`,['(x-3)(x+3)','(x+3)(x-3)'],`Difference of two squares.`,`(x − 3)(x + 3)`),P(`Find 3a² − b when a = 2 and b = 5.`,'7',`Square first, then multiply by 3.`,`3 × 4 − 5 = 7`)],
+'linear-equations':[P(`Solve 7x + 3 = 2x + 18.`,'3',`Collect x terms on one side.`,`5x = 15 → x = 3`),P(`Solve x/3 − 2 = 4.`,'18',`Add 2, then multiply by 3.`,`x/3 = 6 → x = 18`),P(`Solve 3(2x − 1) = 2(x + 5).`,['3.25','13/4'],`Expand both sides first.`,`6x − 3 = 2x + 10 → 4x = 13 → x = 13/4`),P(`Solve 5 − 2x &lt; 11. (Write like x>-3)`,['x>-3'],`Dividing by a negative flips the sign.`,`−2x &lt; 6 → x &gt; −3`),P(`Ama is 3 years older than Kofi. Their ages add up to 27. How old is Kofi?`,'12',`Let Kofi be k: k + (k + 3) = 27`,`2k = 24 → k = 12`)],
+functions:[P(`g(x) = x² + 1. Find g(3).`,'10',`Square 3, then add 1.`,`9 + 1 = 10`),P(`Find the gradient of the line through (−1, 4) and (3, −4).`,'-2',`(−4 − 4) ÷ (3 − (−1))`,`−8 ÷ 4 = −2`),P(`Write the equation of the line with gradient 3 and y-intercept −5.`,['3x-5'],`y = mx + c`,`y = 3x − 5`),P(`f(x) = 2x − 7. Find x when f(x) = 5.`,'6',`Solve 2x − 7 = 5.`,`2x = 12 → x = 6`),P(`Where does y = 2x − 6 cross the x-axis? Give the x value.`,'3',`On the x-axis, y = 0.`,`0 = 2x − 6 → x = 3`)],
+angles:[P(`Vertically opposite angles are (2x + 10)° and 70°. Find x.`,'30',`They are equal.`,`2x + 10 = 70 → x = 30`),P(`Find the sum of the interior angles of a decagon (10 sides).`,'1440',`(n − 2) × 180`,`8 × 180 = 1440°`),P(`Find each interior angle of a regular hexagon.`,'120',`Exterior = 360 ÷ 6`,`180 − 60 = 120°`),P(`An isosceles triangle has a top angle of 40°. Find each base angle.`,'70',`The base angles are equal.`,`(180 − 40) ÷ 2 = 70°`),P(`One co-interior angle is 115°. Find the other.`,'65',`Co-interior angles add to 180°.`,`180 − 115 = 65°`)],
+pythagoras:[P(`The shorter sides are 5 and 12. Find the hypotenuse.`,'13',`Add the squares.`,`25 + 144 = 169 → 13`),P(`The shorter sides are 9 and 12. Find the hypotenuse.`,'15',`Add the squares.`,`81 + 144 = 225 → 15`),P(`Hypotenuse 25, one side 7. Find the other side.`,'24',`Subtract the squares.`,`625 − 49 = 576 → 24`),P(`Find the diagonal of a rectangle 8 cm by 6 cm.`,'10',`The diagonal is the hypotenuse.`,`64 + 36 = 100 → 10 cm`),P(`Find the diagonal of a square of side 5 cm, to 1 decimal place.`,'7.1',`√(25 + 25)`,`√50 ≈ 7.1 cm`)],
+percentages:[P(`Express 18 as a percentage of 72.`,'25',`(18 ÷ 72) × 100`,`25%`),P(`Increase GH₵200 by 15%.`,'230',`15% of 200 is 30.`,`200 + 30 = GH₵230`),P(`A GH₵120 shirt has a 20% discount. Find the sale price.`,'96',`20% of 120 is 24.`,`120 − 24 = GH₵96`),P(`Cost price GH₵150, selling price GH₵120. Find the loss percentage.`,'20',`Loss ÷ cost × 100`,`30 ÷ 150 × 100 = 20%`),P(`Simple interest on GH₵1500 at 8% per year for 5 years?`,'600',`PRT ÷ 100`,`1500 × 8 × 5 ÷ 100 = GH₵600`)],
+averages:[P(`Mean of 12, 15, 9, 20, 14?`,'14',`Total ÷ 5`,`70 ÷ 5 = 14`),P(`Median of 4, 10, 7, 1, 8, 6?`,'6.5',`Order them; there are two middle values.`,`1, 4, 6, 7, 8, 10 → (6 + 7) ÷ 2 = 6.5`),P(`The mean of 5 numbers is 8. Four of them are 6, 7, 9 and 10. Find the fifth.`,'8',`Total of all 5 = 5 × 8`,`40 − 32 = 8`),P(`Range of 15, 3, 22, 9?`,'19',`Biggest − smallest`,`22 − 3 = 19`),P(`Scores 2, 3, 4 have frequencies 1, 4, 5. Find the mean.`,'3.4',`Σfx ÷ Σf`,`(2 + 12 + 20) ÷ 10 = 3.4`)],
+surds:[P(`Simplify √48.`,['4sqrt3','4√3','4root3'],`48 = 16 × 3`,`4√3`),P(`Work out 3√2 × 2√2.`,'12',`√2 × √2 = 2`,`6 × 2 = 12`),P(`Simplify √75 − √27.`,['2sqrt3','2√3','2root3'],`Both contain √3.`,`5√3 − 3√3 = 2√3`),P(`Expand (1 + √2)².`,['3+2sqrt2','3+2√2','3+2root2','2sqrt2+3','2√2+3'],`(1 + √2)(1 + √2)`,`1 + 2√2 + 2 = 3 + 2√2`),P(`Rationalise 12/√6.`,['2sqrt6','2√6','2root6'],`Multiply top and bottom by √6.`,`12√6 / 6 = 2√6`)],
+indices:[P(`Simplify x⁷ ÷ x³. (type powers as x^4)`,['x^4','x4','x⁴'],`Subtract the powers.`,`x⁴`),P(`Evaluate (2³)².`,'64',`Multiply the powers.`,`2⁶ = 64`),P(`Evaluate 16^(3/4).`,'8',`Fourth root first, then cube.`,`(⁴√16)³ = 2³ = 8`),P(`Evaluate 9^(−1/2).`,['1/3'],`Negative → 1 over; ½ → square root.`,`1 ÷ √9 = 1/3`),P(`Solve 2^(x−1) = 16.`,'5',`16 = 2⁴`,`x − 1 = 4 → x = 5`),P(`Solve 25ˣ = 125.`,['1.5','3/2'],`Write both as powers of 5.`,`5^(2x) = 5³ → 2x = 3 → x = 1.5`)],
+logarithms:[P(`Evaluate log₂32.`,'5',`2 to what power is 32?`,`2⁵ = 32 → 5`),P(`Simplify log 8 + log 125.`,'3',`Multiply inside.`,`log 1000 = 3`),P(`Evaluate log₄ 1.`,'0',`Any base to the power 0 is 1.`,`0`),P(`Simplify 2 log 5 + log 4.`,'2',`2 log 5 = log 25`,`log(25 × 4) = log 100 = 2`),P(`Solve log₁₀x = 2.`,'100',`x = 10²`,`100`),P(`Evaluate log₂(1/8).`,'-3',`1/8 = 2 to a negative power.`,`2⁻³ = 1/8 → −3`)],
+modular:[P(`Find 45 mod 7.`,'3',`45 = 6 × 7 + ?`,`45 − 42 = 3`),P(`Find (9 + 8) mod 5.`,'2',`Add first: 17.`,`17 = 3 × 5 + 2 → 2`),P(`Find (6 × 7) mod 9.`,'6',`Multiply first: 42.`,`42 = 4 × 9 + 6 → 6`),P(`Today is Wednesday. What day is it in 100 days?`,'friday',`100 mod 7 = ?`,`100 mod 7 = 2 → Thursday, Friday`),P(`Solve 3x ≡ 1 (mod 5), with x between 0 and 4.`,'2',`Try x = 0, 1, 2, 3, 4.`,`3 × 2 = 6 ≡ 1 → x = 2`),P(`It is 9 o'clock. What time will it be 20 hours later on a 12-hour clock?`,'5',`(9 + 20) mod 12`,`29 mod 12 = 5 → 5 o'clock`)],
+simultaneous:[P(`2x + y = 11 and x − y = 1. Find x.`,'4',`Add the equations.`,`3x = 12 → x = 4`),P(`Same equations: find y.`,'3',`Use x = 4 in x − y = 1.`,`4 − y = 1 → y = 3`),P(`y = x + 2 and 2x + y = 14. Find y.`,'6',`Substitute y first and find x.`,`3x + 2 = 14 → x = 4 → y = 6`),P(`3x + 2y = 12 and x + 2y = 8. Find x.`,'2',`Same signs → subtract.`,`2x = 4 → x = 2`),P(`Two numbers add up to 20 and their difference is 6. Find the larger number.`,'13',`a + b = 20, a − b = 6`,`2a = 26 → 13`),P(`3 oranges and 2 mangoes cost GH₵12. 1 orange and 2 mangoes cost GH₵8. Price of one orange?`,'2',`Subtract the equations.`,`2 oranges = GH₵4 → GH₵2`)],
+transformations:[P(`Translate (−1, 4) by the vector (3, 2).`,['(2,6)'],`Add to each coordinate.`,`(2, 6)`),P(`Reflect (5, 2) in the line y = x.`,['(2,5)'],`Swap x and y.`,`(2, 5)`),P(`Rotate (4, 1) through 90° anticlockwise about the origin.`,['(-1,4)'],`(x, y) → (−y, x)`,`(−1, 4)`),P(`Rotate (4, 1) through 90° clockwise about the origin.`,['(1,-4)'],`(x, y) → (y, −x)`,`(1, −4)`),P(`A shape of area 5 cm² is enlarged by scale factor 2. New area?`,'20',`Area × k²`,`5 × 4 = 20 cm²`),P(`Reflect (−3, 6) in the y-axis.`,['(3,6)'],`x changes sign.`,`(3, 6)`)],
+data:[P(`Out of 72 people, 18 chose kenkey. Pie chart angle?`,'90',`(18 ÷ 72) × 360`,`¼ × 360 = 90°`),P(`A 60° slice of a pie chart of 120 people stands for how many people?`,'20',`60° is ⅙ of 360°.`,`120 ÷ 6 = 20`),P(`Find the midpoint of the class 10–19.`,'14.5',`(10 + 19) ÷ 2`,`14.5`),P(`Class 1–5 has f = 2 and class 6–10 has f = 3. Find the mean.`,'6',`Midpoints are 3 and 8.`,`(6 + 24) ÷ 5 = 6`),P(`Is "favourite colour" numerical or categorical data?`,'categorical',`Is it a number?`,`Categorical: it is a name, not a number.`),P(`Classes 0–9 (f 5), 10–19 (f 12), 20–29 (f 8). What is the modal class?`,['10-19'],`Highest frequency.`,`10–19`)],
+ratio:[P(`Simplify 1.5 : 2.`,'3:4',`Multiply both by 2 first.`,`3 : 4`),P(`Share GH₵90 in the ratio 4 : 5. What is the smaller share?`,'40',`9 parts in total.`,`90 ÷ 9 = 10, 4 × 10 = GH₵40`),P(`A car travels 240 km in 4 hours. Find its speed in km/h.`,'60',`Distance ÷ time`,`240 ÷ 4 = 60 km/h`),P(`3 kg of rice cost GH₵36. Cost of 8 kg?`,'96',`Find 1 kg first.`,`36 ÷ 3 = 12, 12 × 8 = GH₵96`),P(`8 men take 15 days to do a job. How many days for 12 men?`,'10',`Men × days stays the same.`,`120 ÷ 12 = 10 days`),P(`A map scale is 1 : 50 000. How many km is 4 cm on the map?`,'2',`4 × 50 000 cm, then change to km.`,`200 000 cm = 2 km`)],
+sequences:[P(`Find the 10th term of 2, 5, 8, …`,'29',`a = 2, d = 3`,`2 + 9 × 3 = 29`),P(`Find the common difference of 20, 16, 12, …`,'-4',`Second term − first term.`,`16 − 20 = −4`),P(`Which term of 3, 7, 11, … is 43?`,'11',`Solve 3 + (n − 1)4 = 43.`,`(n − 1)4 = 40 → n = 11`),P(`Find the sum of the first 10 terms of 1, 3, 5, …`,'100',`a = 1, d = 2, n = 10`,`10/2 × (2 + 18) = 100`),P(`Find the common ratio of 81, 27, 9, …`,['1/3'],`Second term ÷ first term.`,`27 ÷ 81 = 1/3`),P(`Find the sum of the first 4 terms of the GP 1, 2, 4, …`,'15',`Add them or use the formula.`,`1 + 2 + 4 + 8 = 15`)],
+mensuration:[P(`Volume of a cylinder with r = 7 cm and h = 4 cm? (π = 22/7)`,'616',`πr²h`,`22/7 × 49 × 4 = 616 cm³`),P(`Volume of a cone with r = 3 cm and h = 7 cm? (π = 22/7)`,'66',`⅓πr²h`,`⅓ × 22/7 × 9 × 7 = 66 cm³`),P(`Curved surface area of a cone with r = 7 cm and slant height 10 cm? (π = 22/7)`,'220',`πrl`,`22/7 × 7 × 10 = 220 cm²`),P(`Volume of a sphere with r = 3 cm? (π = 3.14)`,'113.04',`(4/3)πr³`,`4/3 × 3.14 × 27 = 113.04 cm³`),P(`Change 3 m² to cm².`,'30000',`1 m² = 10 000 cm²`,`30 000 cm²`),P(`A tank is 2 m by 1 m by 0.5 m. How many litres does it hold?`,'1000',`Volume in m³, then × 1000.`,`1 m³ = 1000 litres`)],
+probability:[P(`A die is thrown. P(number greater than 4)?`,['1/3'],`Which numbers are greater than 4?`,`5 and 6: 2/6 = 1/3`),P(`A letter is picked from the word GHANA. P(A)?`,['2/5'],`How many A's out of 5 letters?`,`2/5`),P(`P(rain) = 0.3. Find P(no rain).`,'0.7',`1 − P(rain)`,`0.7`),P(`Two coins are tossed. P(two heads)?`,['1/4'],`HH, HT, TH, TT`,`1/4`),P(`A bag has 3 red and 2 white balls. A ball is picked, put back, and another is picked. P(both red)?`,['9/25'],`Independent: multiply.`,`3/5 × 3/5 = 9/25`),P(`A drawing pin lands point up 18 times in 60 throws. Experimental probability?`,['3/10'],`Times ÷ trials`,`18/60 = 3/10`)],
+vectors:[P(`a = (4, −2), b = (−1, 3). Find a − b as (x,y).`,['(5,-5)'],`Subtract tops, subtract bottoms.`,`(4 + 1, −2 − 3) = (5, −5)`),P(`b = (−1, 3). Find 3b as (x,y).`,['(-3,9)'],`Multiply both by 3.`,`(−3, 9)`),P(`Find the magnitude of (5, 12).`,'13',`√(25 + 144)`,`13`),P(`P is (2, 1) and Q is (5, 5). Find PQ as (x,y).`,['(3,4)'],`End minus start.`,`(5 − 2, 5 − 1) = (3, 4)`),P(`a = (1, 2), b = (3, 0). Find 2a + b as (x,y).`,['(5,4)'],`2a = (2, 4) first.`,`(2 + 3, 4 + 0) = (5, 4)`),P(`(k, 4) has magnitude 5 and k is positive. Find k.`,'3',`k² + 16 = 25`,`k² = 9 → k = 3`)],
+trigonometry:[P(`What is cos 60°?`,['0.5','1/2'],`Special value.`,`0.5`),P(`Opposite = 5 and adjacent = 5. Find the angle.`,'45',`tan θ = 1`,`45°`),P(`Hypotenuse 20 cm, angle 30°. Find the side opposite the angle.`,'10',`O = H × sin 30°`,`20 × 0.5 = 10 cm`),P(`sin θ = 0.5. Find θ.`,'30',`sin⁻¹(0.5)`,`30°`),P(`An 8 m ladder makes 60° with the ground. How far is its foot from the wall?`,'4',`Adjacent = H × cos 60°`,`8 × 0.5 = 4 m`),P(`From 30 m away, the angle of elevation of a tower top is 45°. Height?`,'30',`tan 45° = 1`,`30 × 1 = 30 m`)],
+quadratics:[P(`Solve x² + 5x + 6 = 0. Give the larger root.`,'-2',`(x + 2)(x + 3) = 0`,`x = −2 or −3 → −2`),P(`Solve x² − 3x = 0. Give the non-zero root.`,'3',`Take out x.`,`x(x − 3) = 0 → 3`),P(`Find the product of the roots of 2x² − 7x + 3 = 0.`,['1.5','3/2'],`Product = c/a`,`3/2`),P(`Solve x² − 6x + 9 = 0.`,'3',`(x − 3)² = 0`,`x = 3 (a repeated root)`),P(`Find b² − 4ac for x² + 4x + 5 = 0.`,'-4',`a = 1, b = 4, c = 5`,`16 − 20 = −4 (no real roots)`),P(`Solve 2x² − 5x − 3 = 0. Give the positive root.`,'3',`(2x + 1)(x − 3) = 0`,`x = −½ or 3 → 3`)],
+variation:[P(`y varies directly as x; y = 21 when x = 3. Find k.`,'7',`k = y ÷ x`,`21 ÷ 3 = 7`),P(`y varies inversely as x; y = 8 when x = 3. Find x when y = 6.`,'4',`k = 8 × 3 = 24`,`x = 24 ÷ 6 = 4`),P(`y varies as the square root of x; y = 6 when x = 9. Find y when x = 25.`,'10',`y = k√x, so 6 = 3k`,`k = 2, y = 2 × 5 = 10`),P(`4 workers take 9 hours. Time varies inversely as workers. How long for 6 workers?`,'6',`k = 4 × 9`,`36 ÷ 6 = 6 hours`),P(`y = kxz; y = 24 when x = 2 and z = 3. Find y when x = 5 and z = 2.`,'40',`24 = k × 6`,`k = 4, y = 4 × 5 × 2 = 40`),P(`y varies as x². If x is doubled, y is multiplied by what?`,'4',`(2x)² = 4x²`,`4`)],
+logic:[P(`p is false and q is false. Is p ∨ q true or false?`,'false',`"Or" needs at least one true.`,`False`),P(`p is true and q is false. Is p ⇒ q true or false?`,'false',`This is the only false case.`,`False`),P(`p is true. Is ~p true or false?`,'false',`~ flips the value.`,`False`),P(`p is true and q is false. Is p ∨ q true or false?`,'true',`At least one is true.`,`True`),P(`Is "Close the door" a statement? (yes/no)`,'no',`Can it be true or false?`,`No: it is a command, not true or false.`),P(`Is the converse of a true statement always true? (yes/no)`,'no',`"If it rains the ground is wet" vs "if the ground is wet it rains".`,`No`)],
+'circle-theorems':[P(`The angle at the circumference is 35°. Find the angle at the centre on the same arc.`,'70',`Double it.`,`70°`),P(`Two angles stand in the same segment. One is 48°. Find the other.`,'48',`Angles in the same segment are equal.`,`48°`),P(`OT is a radius and PT is a tangent at T. Find angle OTP.`,'90',`Tangent and radius.`,`90°`),P(`In a cyclic quadrilateral, opposite angles are 3x and x + 40. Find x.`,'35',`3x + x + 40 = 180`,`4x = 140 → x = 35`),P(`A circle has radius 6 cm and OP = 10 cm. Find the tangent length PT.`,'8',`Right angle at T.`,`√(100 − 36) = 8 cm`),P(`PA and PB are tangents from P. PA = 7 cm. Find PB.`,'7',`Tangents from one point are equal.`,`7 cm`)],
+bearings:[P(`What is the bearing of North-East?`,['045'],`Halfway between North and East.`,`045°`),P(`What is the bearing of South?`,'180',`Half a turn.`,`180°`),P(`Find the back bearing of 250°.`,['070'],`Subtract 180°.`,`250 − 180 = 070°`),P(`A man walks 6 km North then 8 km East. How far is he from the start (km)?`,'10',`Pythagoras.`,`√(36 + 64) = 10 km`),P(`The bearing of A from B is 300°. Find the bearing of B from A.`,'120',`Subtract 180°.`,`120°`),P(`A boy walks 3 km North then 3 km East. On what bearing is he from the start?`,['045'],`tan θ = 3 ÷ 3`,`45° → 045°`)],
+'cumulative-frequency':[P(`Frequencies are 2, 5, 8, 5. What is the third cumulative frequency?`,'15',`2 + 5 + 8`,`15`),P(`What is the upper class boundary of 21–30?`,'30.5',`Halfway between 30 and 31.`,`30.5`),P(`There are 60 values. At which position is the median read?`,'30',`n ÷ 2`,`30th`),P(`There are 60 values. At which position is Q₃ read?`,'45',`3n ÷ 4`,`45th`),P(`Q₁ = 15 and Q₃ = 27. Find the semi-interquartile range.`,'6',`(Q₃ − Q₁) ÷ 2`,`12 ÷ 2 = 6`),P(`There are 80 values. At which position is Q₁ read?`,'20',`n ÷ 4`,`20th`)]
+};
+T.forEach(t=>t.pr.push(...(MORE[t.id]||[])));
+const X=(q,...steps)=>({q:`<span class="exam">Exam style</span> ${q}`,steps});
+const MOREX={
+sets:[X(`100 students: 45 study Maths, 40 English, 35 French. 15 study Maths and English, 12 Maths and French, 10 English and French, and 5 study all three. How many study none?`,`Fill the centre first: all three = 5`,`Maths and English only = 15 − 5 = 10; Maths and French only = 12 − 5 = 7; English and French only = 10 − 5 = 5`,`Maths only = 45 − 10 − 7 − 5 = 23`,`English only = 40 − 10 − 5 − 5 = 20; French only = 35 − 7 − 5 − 5 = 18`,`Inside the circles: 23 + 20 + 18 + 10 + 7 + 5 + 5 = 88`,`None = 100 − 88 = <span class="ans">12 students</span>`)],
+bases:[X(`Find the base x if 23ₓ = 13₁₀.`,`Expand 23ₓ using place values x and 1: 2x + 3`,`Set equal: 2x + 3 = 13`,`2x = 10 → <span class="ans">x = 5</span>`,`Check: 23₅ = 2 × 5 + 3 = 13 ✓`),X(`Work out 1011₂ × 11₂, giving the answer in base 2.`,`1011₂ = 8 + 2 + 1 = 11; 11₂ = 3`,`11 × 3 = 33`,`33 = 32 + 1`,`<span class="ans">100001₂</span>`)],
+'real-numbers':[X(`Evaluate (0.0024 × 3.5 × 10⁴) ÷ (1.2 × 10²), giving the answer in standard form.`,`0.0024 = 2.4 × 10⁻³`,`Top: 2.4 × 3.5 = 8.4 and 10⁻³ × 10⁴ = 10¹, so 8.4 × 10¹`,`Divide: 8.4 ÷ 1.2 = 7 and 10¹ ÷ 10² = 10⁻¹`,`<span class="ans">7 × 10⁻¹</span> (= 0.7)`)],
+algebra:[X(`Factorise 2x² + 7x + 3.`,`Multiply a × c: 2 × 3 = 6`,`Two numbers that multiply to 6 and add to 7: 6 and 1`,`Split the middle: 2x² + 6x + x + 3`,`Group: 2x(x + 3) + 1(x + 3)`,`<span class="ans">(2x + 1)(x + 3)</span>`),X(`Factorise ax + ay + bx + by.`,`Group in pairs: a(x + y) + b(x + y)`,`(x + y) is common`,`<span class="ans">(a + b)(x + y)</span>`)],
+'linear-equations':[X(`A father is 4 times as old as his son. In 5 years he will be 3 times as old. Find their ages.`,`Let the son be s, so the father is 4s`,`In 5 years: 4s + 5 = 3(s + 5)`,`4s + 5 = 3s + 15 → s = 10`,`<span class="ans">Son 10, father 40</span>`,`Check: in 5 years, 45 = 3 × 15 ✓`),X(`Solve (x + 1)/3 − (x − 2)/4 = 1.`,`Multiply every term by 12 (LCM of 3 and 4)`,`4(x + 1) − 3(x − 2) = 12`,`4x + 4 − 3x + 6 = 12`,`x + 10 = 12 → <span class="ans">x = 2</span>`)],
+functions:[X(`f: x → 3x − 2 has domain {−1, 0, 1, 2}. (a) Find the range. (b) Find a if f(a) = 10.`,`f(−1) = −5, f(0) = −2, f(1) = 1, f(2) = 4`,`(a) <span class="ans">Range = {−5, −2, 1, 4}</span>`,`(b) 3a − 2 = 10 → 3a = 12 → <span class="ans">a = 4</span>`,`Each input gives a different output, so f is one-to-one`)],
+angles:[X(`(3x + 20)° and (5x − 40)° are alternate angles between parallel lines. Find x and the size of the angle.`,`Alternate angles are equal: 3x + 20 = 5x − 40`,`60 = 2x → x = 30`,`Angle = 3(30) + 20`,`<span class="ans">x = 30, angle = 110°</span>`),X(`The exterior angle of a triangle is 120° and one opposite interior angle is 45°. Find the other.`,`Exterior angle = sum of the two opposite interior angles`,`120 = 45 + y`,`<span class="ans">y = 75°</span>`)],
+pythagoras:[X(`A 13 m ladder leans against a wall with its foot 5 m from the wall. The foot slides 4 m further out. How far does the top slide down?`,`Start: height = √(13² − 5²) = √144 = 12 m`,`New foot distance = 5 + 4 = 9 m`,`New height = √(169 − 81) = √88 ≈ 9.38 m`,`Slide = 12 − 9.38 = <span class="ans">2.62 m</span>`)],
+percentages:[X(`A trader buys goods for GH₵500, marks them up by 40%, then gives a 10% discount. Find the profit percentage.`,`Marked price = 500 × 1.4 = GH₵700`,`Discount 10%: selling price = 700 × 0.9 = GH₵630`,`Profit = 630 − 500 = GH₵130`,`Profit % = 130 ÷ 500 × 100 = <span class="ans">26%</span>`)],
+averages:[X(`The mean age of 10 students is 15 years. When their teacher joins, the mean becomes 17. How old is the teacher?`,`Total age of students = 10 × 15 = 150`,`New total = 11 × 17 = 187`,`Teacher = 187 − 150 = <span class="ans">37 years</span>`),X(`The mean of x, x + 2, x + 4 and x + 6 is 9. Find x.`,`Total = 4x + 12`,`(4x + 12) ÷ 4 = 9 → 4x + 12 = 36`,`<span class="ans">x = 6</span>`)],
+surds:[X(`Rationalise 3/(2 − √3).`,`Multiply top and bottom by the conjugate (2 + √3)`,`Bottom: (2 − √3)(2 + √3) = 4 − 3 = 1`,`Top: 3(2 + √3) = 6 + 3√3`,`<span class="ans">6 + 3√3</span>`),X(`Given √2 = 1.414, evaluate 1/√2 without dividing by 1.414.`,`Rationalise: 1/√2 = √2/2`,`= 1.414 ÷ 2`,`<span class="ans">0.707</span>`)],
+indices:[X(`Solve 2^(2x) − 6(2ˣ) + 8 = 0.`,`Let y = 2ˣ, so 2^(2x) = y²`,`y² − 6y + 8 = 0 → (y − 2)(y − 4) = 0`,`y = 2 or y = 4`,`2ˣ = 2 → x = 1; 2ˣ = 4 → x = 2`,`<span class="ans">x = 1 or x = 2</span>`),X(`Simplify 27^(2/3) × 4^(−1/2) ÷ 8^(1/3).`,`27^(2/3) = (∛27)² = 9`,`4^(−1/2) = 1 ÷ √4 = 1/2`,`8^(1/3) = 2`,`9 × 1/2 ÷ 2 = <span class="ans">9/4</span>`)],
+logarithms:[X(`Solve log₂(x + 3) + log₂(x − 3) = 4.`,`Combine: log₂[(x + 3)(x − 3)] = 4`,`Rewrite as a power: x² − 9 = 2⁴ = 16`,`x² = 25 → x = 5 or x = −5`,`x − 3 must be positive, so reject −5`,`<span class="ans">x = 5</span>`)],
+modular:[X(`A market is held every 4 days. It was held on a Saturday. After how many days will it next fall on a Saturday?`,`Market days repeat every 4 days; weekdays repeat every 7 days`,`Both repeat together after LCM(4, 7) = 28 days`,`<span class="ans">28 days (4 weeks)</span>`),X(`Solve 2x + 3 ≡ 1 (mod 5).`,`Subtract 3: 2x ≡ −2 ≡ 3 (mod 5)`,`Try x = 0 to 4: 2 × 4 = 8 ≡ 3 ✓`,`<span class="ans">x = 4</span>`,`Check: 2(4) + 3 = 11 ≡ 1 (mod 5) ✓`)],
+simultaneous:[X(`Solve x/2 + y/3 = 4 and x − y = 3.`,`Clear fractions: multiply the first by 6 → 3x + 2y = 24`,`From the second: x = y + 3`,`Substitute: 3(y + 3) + 2y = 24 → 5y + 9 = 24 → y = 3`,`x = 3 + 3 = 6`,`<span class="ans">x = 6, y = 3</span>`),X(`Solve graphically: y = x + 1 and y = −x + 5.`,`Table for y = x + 1: (0, 1), (2, 3), (4, 5)`,`Table for y = −x + 5: (0, 5), (2, 3), (4, 1)`,`Plot both lines; they cross at (2, 3)`,`<span class="ans">x = 2, y = 3</span>`)],
+transformations:[X(`Triangle A(1, 1), B(3, 1), C(1, 4) is reflected in the y-axis, then the image is rotated 180° about the origin. Find the final vertices and describe the single transformation.`,`Reflect in the y-axis (change x sign): (−1, 1), (−3, 1), (−1, 4)`,`Rotate 180° (change both signs): (1, −1), (3, −1), (1, −4)`,`<span class="ans">A″(1, −1), B″(3, −1), C″(1, −4)</span>`,`Only y changed sign overall: a single reflection in the x-axis`)],
+data:[X(`Ages of 30 people: 10–19 (6), 20–29 (10), 30–39 (8), 40–49 (6). Find (a) the modal class (b) the mean (c) the pie chart angle for 20–29.`,`(a) Highest frequency is 10: <span class="ans">modal class 20–29</span>`,`(b) Midpoints 14.5, 24.5, 34.5, 44.5`,`fx: 87, 245, 276, 267 → Σfx = 875`,`Mean = 875 ÷ 30 ≈ <span class="ans">29.2 years</span>`,`(c) (10 ÷ 30) × 360 = <span class="ans">120°</span>`)],
+ratio:[X(`Ama and Kofi invest GH₵4000 and GH₵6000. Ama first takes 10% of the GH₵2500 profit for managing; the rest is shared in the ratio of their investments. How much does Ama get?`,`Management share = 10% of 2500 = GH₵250`,`Remaining = 2500 − 250 = GH₵2250`,`Investment ratio 4000 : 6000 = 2 : 3 (5 parts)`,`One part = 2250 ÷ 5 = 450; Ama 2 × 450 = 900, Kofi 1350`,`Ama total = 250 + 900 = <span class="ans">GH₵1150</span>`)],
+sequences:[X(`The 3rd term of an AP is 11 and the 7th term is 27. Find the first term, common difference and the sum of the first 10 terms.`,`a + 2d = 11 …(1) and a + 6d = 27 …(2)`,`(2) − (1): 4d = 16 → d = 4`,`a = 11 − 8 = 3`,`S₁₀ = 10/2 × [2(3) + 9(4)] = 5 × 42`,`<span class="ans">a = 3, d = 4, S₁₀ = 210</span>`),X(`Esi saves GH₵10 in month 1 and doubles her saving each month. How much has she saved after 6 months?`,`GP with a = 10, r = 2, n = 6`,`S₆ = 10(2⁶ − 1) ÷ (2 − 1) = 10 × 63`,`<span class="ans">GH₵630</span>`)],
+mensuration:[X(`A solid is a cylinder (radius 7 cm, height 10 cm) with a hemisphere on top. Find its volume. (π = 22/7)`,`Cylinder = πr²h = 22/7 × 49 × 10 = 1540 cm³`,`Hemisphere = ⅔πr³ = ⅔ × 22/7 × 343 = ⅔ × 1078 ≈ 718.67 cm³`,`Total = 1540 + 718.67`,`<span class="ans">≈ 2258.67 cm³</span>`)],
+probability:[X(`A bag has 5 red and 3 blue balls. Two are taken out <b>without replacement</b>. Find P(both red) and P(one of each colour).`,`First red: 5/8; then 4 red are left out of 7: 4/7`,`P(both red) = 5/8 × 4/7 = 20/56 = <span class="ans">5/14</span>`,`Red then blue: 5/8 × 3/7 = 15/56; blue then red: 3/8 × 5/7 = 15/56`,`P(one of each) = 30/56 = <span class="ans">15/28</span>`,`Check with both blue (6/56): 20 + 30 + 6 = 56 ✓`)],
+vectors:[X(`OA = (2, 3) and OB = (6, −1). M is the midpoint of AB. Find AB, |AB| and OM.`,`AB = OB − OA = (6 − 2, −1 − 3) = (4, −4)`,`|AB| = √(16 + 16) = √32 = 4√2 ≈ 5.66`,`OM = ½(OA + OB) = ½(8, 2) = (4, 1)`,`<span class="ans">AB = (4, −4), |AB| ≈ 5.66, OM = (4, 1)</span>`)],
+trigonometry:[X(`From the top of a 50 m cliff, the angle of depression of a boat is 30°. How far is the boat from the foot of the cliff?`,`The angle of depression equals the angle of elevation from the boat (alternate angles): 30°`,`Cliff (50 m) is opposite, distance d is adjacent → tan`,`tan 30° = 50 ÷ d → d = 50 ÷ 0.5774`,`<span class="ans">d ≈ 86.6 m</span>`)],
+quadratics:[X(`A rectangle is 3 cm longer than it is wide, and its area is 40 cm². Find its dimensions.`,`Let the width be x, so the length is x + 3`,`x(x + 3) = 40 → x² + 3x − 40 = 0`,`(x + 8)(x − 5) = 0 → x = −8 or 5`,`A width cannot be negative, so x = 5`,`<span class="ans">5 cm by 8 cm</span>`),X(`Draw y = x² − 2x − 3 for −2 ≤ x ≤ 4. Find the roots, the minimum point and the axis of symmetry.`,`Table: x = −2, −1, 0, 1, 2, 3, 4 gives y = 5, 0, −3, −4, −3, 0, 5`,`Roots: where y = 0 → x = −1 and x = 3`,`Lowest point: (1, −4)`,`<span class="ans">Roots −1 and 3; minimum (1, −4); axis of symmetry x = 1</span>`)],
+variation:[X(`z varies directly as x and inversely as y². z = 6 when x = 3 and y = 2. Find z when x = 4 and y = 4.`,`z = kx ÷ y²`,`6 = 3k ÷ 4 → k = 8`,`z = 8 × 4 ÷ 16`,`<span class="ans">z = 2</span>`)],
+logic:[X(`Which argument is valid? (1) All doctors are graduates. Ama is a doctor. So Ama is a graduate. (2) All doctors are graduates. Kofi is a graduate. So Kofi is a doctor.`,`Draw a Venn diagram: the doctors circle sits inside the graduates circle`,`(1) Ama is inside doctors, so she must be inside graduates: <b>valid</b>`,`(2) Kofi is inside graduates, but could be outside the doctors circle: <b>invalid</b>`,`<span class="ans">Only argument (1) is valid</span>. Argument (2) wrongly uses the converse`)],
+'circle-theorems':[X(`ABCD is a cyclic quadrilateral with centre O. Angle AOC = 140°. Find angle ABC (B on the major arc) and angle ADC.`,`Angle at the circumference on arc AC = 140 ÷ 2 = 70°, so ABC = 70°`,`ABC and ADC are opposite angles of a cyclic quadrilateral`,`ADC = 180 − 70 = 110°`,`<span class="ans">ABC = 70°, ADC = 110°</span>`),X(`A tangent touches a circle at A. The angle between the tangent and chord AB is 58°. C is on the circle in the alternate segment. Find angle ACB.`,`Alternate segment theorem: tangent-chord angle = angle in the alternate segment`,`<span class="ans">ACB = 58°</span>`)],
+bearings:[X(`A ship sails 10 km from P on a bearing of 060° to Q, then 6 km on a bearing of 150° to R. Find the distance PR and the bearing of R from P.`,`At Q, the bearing back to P is 060 + 180 = 240°`,`Angle PQR = 240 − 150 = 90°`,`PR = √(10² + 6²) = √136 ≈ 11.66 km`,`Angle QPR = tan⁻¹(6 ÷ 10) ≈ 31°`,`Bearing of R from P = 060 + 31 = <span class="ans">091°, about 11.66 km away</span>`)],
+'cumulative-frequency':[X(`Marks of 40 students: 0–19 (4), 20–39 (10), 40–59 (14), 60–79 (8), 80–99 (4). Estimate the median. If the pass mark is 60, how many passed?`,`Cumulative frequencies: 4, 14, 28, 36, 40`,`Median position = 40 ÷ 2 = 20th, which is in the 40–59 class (14 → 28)`,`Estimate: 39.5 + (20 − 14) ÷ 14 × 20 = 39.5 + 8.6 ≈ <span class="ans">48</span>`,`Scores of 60 and above: 40 − 28 = <span class="ans">12 students passed</span>`)],
+formulae:[X(`Make x the subject of y = (2x + 3)/(x − 1).`,`Multiply both sides by (x − 1): y(x − 1) = 2x + 3`,`Expand: xy − y = 2x + 3`,`Collect x terms: xy − 2x = y + 3`,`Factorise: x(y − 2) = y + 3`,`<span class="ans">x = (y + 3)/(y − 2)</span>`)],
+'compound-interest':[X(`A GH₵20 000 car depreciates by 15% in the first year and 10% each year after. Find its value after 3 years.`,`Year 1: 20 000 × 0.85 = GH₵17 000`,`Year 2: 17 000 × 0.9 = GH₵15 300`,`Year 3: 15 300 × 0.9 = <span class="ans">GH₵13 770</span>`)],
+'arcs-sectors':[X(`Find the area of the minor segment cut off by a 90° angle in a circle of radius 14 cm. (π = 22/7)`,`Sector = ¼ × 22/7 × 196 = 154 cm²`,`Triangle = ½ × 14 × 14 × sin 90° = 98 cm²`,`Segment = sector − triangle = 154 − 98`,`<span class="ans">56 cm²</span>`)],
+'similar-shapes':[X(`Two similar tins are 6 cm and 9 cm tall. The small tin holds 160 cm³. How much does the large tin hold?`,`Length scale factor k = 9 ÷ 6 = 1.5`,`Volume scale factor k³ = 1.5³ = 3.375`,`160 × 3.375`,`<span class="ans">540 cm³</span>`)],
+'linear-programming':[X(`A farmer has 10 hectares for maize (x ha) and cassava (y ha). At most 6 ha can be maize and at least 2 ha must be cassava. Profit is GH₵300 per ha of maize and GH₵200 per ha of cassava. Find the best plan.`,`Inequalities: x + y ≤ 10, x ≤ 6, y ≥ 2, x ≥ 0`,`Corners of the region: (0, 2), (6, 2), (6, 4), (0, 10)`,`Profit P = 300x + 200y: 400, 2200, 2600, 2000`,`<span class="ans">6 ha maize and 4 ha cassava, profit GH₵2600</span>`)],
+business:[X(`Tax rules: the first GH₵500 of monthly income is free, the next GH₵1000 is taxed at 5%, and the rest at 10%. Find the tax and take-home pay on GH₵3000.`,`First 500: no tax`,`Next 1000: 5% = GH₵50`,`Rest: 3000 − 1500 = 1500 at 10% = GH₵150`,`Total tax = 50 + 150 = GH₵200`,`<span class="ans">Tax GH₵200, take-home GH₵2800</span>`)]
+};
+T.forEach(t=>t.ex.push(...(MOREX[t.id]||[])));
+const MOREX2={
+sets:[X(`U = {x : x is a whole number, 1 ≤ x ≤ 15}. P = {prime numbers} and Q = {odd numbers}. List P ∩ Q and (P ∪ Q)′.`,`P = {2, 3, 5, 7, 11, 13}`,`Q = {1, 3, 5, 7, 9, 11, 13, 15}`,`P ∩ Q (in both) = {3, 5, 7, 11, 13}`,`P ∪ Q = {1, 2, 3, 5, 7, 9, 11, 13, 15}`,`(P ∪ Q)′ is what is left in U: <span class="ans">{4, 6, 8, 10, 12, 14}</span>`),X(`Of 60 traders, 30 sell rice, 25 sell beans, x sell both and 2x sell neither. Find x, and how many sell rice only.`,`Rice only = 30 − x; beans only = 25 − x`,`Everyone adds up to 60: (30 − x) + x + (25 − x) + 2x = 60`,`55 + x = 60 → x = 5`,`Rice only = 30 − 5 = 25`,`<span class="ans">x = 5; 25 sell rice only</span> (check: 25 + 5 + 20 + 10 = 60 ✓)`)],
+bases:[X(`Find the base x if 23ₓ = 17 (in base ten).`,`Place values in base x: x and 1`,`So 23ₓ = 2 × x + 3`,`2x + 3 = 17 → 2x = 14`,`<span class="ans">x = 7</span> (check: 2 × 7 + 3 = 17 ✓)`),X(`Convert 245₆ to base 8.`,`First change to base ten. Place values in base 6: 36, 6, 1`,`2 × 36 + 4 × 6 + 5 = 72 + 24 + 5 = 101`,`Now divide by 8: 101 ÷ 8 = 12 r 5; 12 ÷ 8 = 1 r 4; 1 ÷ 8 = 0 r 1`,`Read the remainders upwards: <span class="ans">145₈</span>`),X(`Work out 23₅ × 4₅, giving the answer in base 5.`,`23₅ = 2 × 5 + 3 = 13; 4₅ = 4`,`13 × 4 = 52`,`52 ÷ 5 = 10 r 2; 10 ÷ 5 = 2 r 0; 2 ÷ 5 = 0 r 2`,`<span class="ans">202₅</span>`)],
+'real-numbers':[X(`Evaluate (0.00024 × 1.5 × 10⁵) ÷ (6 × 10²), giving the answer in standard form.`,`Write 0.00024 as 2.4 × 10<sup>−4</sup>`,`Top: 2.4 × 1.5 = 3.6 and 10<sup>−4</sup> × 10<sup>5</sup> = 10<sup>1</sup> → 3.6 × 10<sup>1</sup>`,`Divide: 3.6 ÷ 6 = 0.6 and 10<sup>1</sup> ÷ 10<sup>2</sup> = 10<sup>−1</sup> → 0.6 × 10<sup>−1</sup>`,`0.6 is not between 1 and 10, so move the point: <span class="ans">6 × 10<sup>−2</sup></span>`),X(`From {−3, 0, ¾, √5, 2, π, 0.333…}, list the integers, the rational numbers and the irrational numbers. Then write 0.333… as a fraction.`,`Integers (whole numbers, + or −): −3, 0, 2`,`Rational (can be a fraction): −3, 0, ¾, 2, 0.333…`,`Irrational: √5, π`,`For 0.333…: let x = 0.333…, then 10x = 3.333…`,`Subtract: 9x = 3 → <span class="ans">x = 1/3</span>`)],
+algebra:[X(`Without a calculator, evaluate 49² − 47².`,`This is a difference of two squares: a² − b² = (a + b)(a − b)`,`= (49 + 47)(49 − 47)`,`= 96 × 2 = <span class="ans">192</span>`),X(`Factorise 6xy − 9y + 4x − 6.`,`Group in pairs: (6xy − 9y) + (4x − 6)`,`Take out a factor from each pair: 3y(2x − 3) + 2(2x − 3)`,`(2x − 3) is common: <span class="ans">(2x − 3)(3y + 2)</span>`,`Check by expanding: 6xy + 4x − 9y − 6 ✓`),X(`A binary operation * is defined by a * b = 2a + b − ab. Find 3 * 4 and (1 * 2) * 3.`,`3 * 4 = 2(3) + 4 − 3 × 4 = 6 + 4 − 12 = −2`,`1 * 2 = 2(1) + 2 − 1 × 2 = 2`,`(1 * 2) * 3 = 2 * 3 = 2(2) + 3 − 2 × 3 = 1`,`<span class="ans">3 * 4 = −2 and (1 * 2) * 3 = 1</span>`)],
+'linear-equations':[X(`Solve (x + 1)/3 − (x − 2)/4 = 1.`,`LCM of 3 and 4 is 12. Multiply every term by 12`,`4(x + 1) − 3(x − 2) = 12`,`4x + 4 − 3x + 6 = 12 → x + 10 = 12`,`<span class="ans">x = 2</span> (check: 3/3 − 0/4 = 1 ✓)`),X(`Find the truth set of 2(x − 1) ≤ 3x + 1 &lt; x + 9 for integer values of x, and show it on a number line.`,`Split it into two parts`,`Left: 2x − 2 ≤ 3x + 1 → −3 ≤ x`,`Right: 3x + 1 &lt; x + 9 → 2x &lt; 8 → x &lt; 4`,`So −3 ≤ x &lt; 4: closed dot at −3, open dot at 4`,`<span class="ans">{−3, −2, −1, 0, 1, 2, 3}</span>`),X(`A father is 4 times as old as his son. In 5 years he will be 3 times as old. Find their ages now.`,`Let the son be s, so the father is 4s`,`In 5 years: 4s + 5 = 3(s + 5)`,`4s + 5 = 3s + 15 → s = 10`,`<span class="ans">Son 10 years, father 40 years</span> (check: 45 = 3 × 15 ✓)`)],
+functions:[X(`A mapping takes 1 → 5, 2 → 8, 3 → 11. Find the rule, the image of 4, and the type of mapping.`,`The outputs go up by 3 each time, so the rule starts with 3x`,`3 × 1 = 3, and we need 5, so add 2: f(x) = 3x + 2`,`f(4) = 12 + 2 = 14`,`Each input has one output and no two inputs share an output`,`<span class="ans">f(x) = 3x + 2; 4 → 14; one-to-one</span>`),X(`On the same axes draw y = 2x − 1 and y = 5 − x for 0 ≤ x ≤ 3. Use them to solve 2x − 1 = 5 − x.`,`Table for y = 2x − 1: x = 0, 1, 2, 3 gives y = −1, 1, 3, 5`,`Table for y = 5 − x: x = 0, 1, 2, 3 gives y = 5, 4, 3, 2`,`Both lines pass through (2, 3), so they cross there`,`Check by algebra: 3x = 6 → x = 2`,`<span class="ans">x = 2 (the lines meet at (2, 3))</span>`)],
+angles:[X(`In triangle PQR, angle P = 2x, angle Q = 3x + 10 and the exterior angle at R is 110°. Find x and each angle.`,`Exterior angle = sum of the two interior opposite angles`,`2x + (3x + 10) = 110 → 5x = 100 → x = 20`,`P = 40°, Q = 70°`,`R = 180 − 110 = 70°`,`<span class="ans">x = 20; P = 40°, Q = 70°, R = 70°</span>`),X(`The angles of a pentagon are x, 2x, 3x, 120° and 120°. Find the largest angle.`,`Pentagon: (5 − 2) × 180 = 540°`,`6x + 240 = 540 → 6x = 300 → x = 50`,`Angles: 50°, 100°, 150°, 120°, 120°`,`<span class="ans">Largest angle = 150°</span>`),X(`Each interior angle of a regular polygon is 156°. How many sides has it?`,`Exterior angle = 180 − 156 = 24°`,`n = 360 ÷ 24`,`<span class="ans">15 sides</span>`)],
+pythagoras:[X(`An isosceles triangle has sides 13 cm, 13 cm and 10 cm. Find its height and its area.`,`The height cuts the 10 cm base in half: 5 cm each side`,`h² = 13² − 5² = 169 − 25 = 144 → h = 12 cm`,`Area = ½ × 10 × 12`,`<span class="ans">Height 12 cm, area 60 cm²</span>`),X(`A wire runs from the top of a 15 m pole to a peg 8 m from its foot. How long is the wire? How much would it cost at GH₵4 per metre?`,`The wire is the hypotenuse`,`L² = 15² + 8² = 225 + 64 = 289`,`L = √289 = 17 m`,`Cost = 17 × 4`,`<span class="ans">17 m, costing GH₵68</span>`)],
+percentages:[X(`After a 20% discount a shirt costs GH₵96. What was the price before the discount?`,`After 20% off, the customer pays 80% of the old price`,`80% of P = 96 → 0.8P = 96`,`P = 96 ÷ 0.8`,`<span class="ans">GH₵120</span> (not 96 + 20% of 96!)`),X(`A trader buys 50 oranges at 5 for GH₵2 and sells them all at 50 pesewas each. Find her profit percentage.`,`Cost: 50 ÷ 5 = 10 lots × GH₵2 = GH₵20`,`Selling: 50 × GH₵0.50 = GH₵25`,`Profit = 25 − 20 = GH₵5`,`Profit % = 5 ÷ 20 × 100 = <span class="ans">25%</span>`),X(`GH₵800 earns GH₵192 simple interest at 6% per year. For how many years was it saved?`,`I = PRT ÷ 100, so T = 100 × I ÷ (P × R)`,`T = 100 × 192 ÷ (800 × 6)`,`= 19 200 ÷ 4800 = <span class="ans">4 years</span>`)],
+averages:[X(`Scores 1, 2, 3, 4, 5 have frequencies 2, 4, x, 3, 1. The mean is 2.8. Find x, the median and the mode.`,`Σf = 10 + x; Σfx = 2 + 8 + 3x + 12 + 5 = 27 + 3x`,`(27 + 3x) ÷ (10 + x) = 2.8 → 27 + 3x = 28 + 2.8x`,`0.2x = 1 → x = 5, so there are 15 scores`,`Median is the 8th score. Running totals: 2, 6, 11 → the 8th is a 3`,`<span class="ans">x = 5, median 3, mode 3</span>`),X(`20 boys have a mean mark of 60 and 30 girls have a mean mark of 70. Find the mean mark of the whole class.`,`Boys' total = 20 × 60 = 1200`,`Girls' total = 30 × 70 = 2100`,`Whole class = 3300 ÷ 50`,`<span class="ans">66</span> (not 65: there are more girls)`)],
+fractions:[X(`Simplify (2⅓ − 1½) ÷ (1¼ × ⅔).`,`First bracket: 7/3 − 3/2 = 14/6 − 9/6 = 5/6`,`Second bracket: 5/4 × 2/3 = 10/12 = 5/6`,`5/6 ÷ 5/6`,`<span class="ans">= 1</span>`),X(`Kofi spends ⅓ of his money on food and ¼ of the rest on transport. He has GH₵60 left. How much did he start with?`,`After food, ⅔ is left`,`Transport = ¼ of ⅔ = 1/6`,`Left = 1 − ⅓ − 1/6 = 6/6 − 2/6 − 1/6 = ½`,`½ of his money = GH₵60`,`<span class="ans">GH₵120</span>`),X(`Evaluate 0.0527 × 41.3 ÷ 2.08 to 3 significant figures.`,`Estimate first: 0.05 × 40 ÷ 2 = 1`,`0.0527 × 41.3 = 2.17651`,`2.17651 ÷ 2.08 = 1.04640…`,`<span class="ans">1.05</span> (close to our estimate ✓)`)],
+coordinates:[X(`A(1, 1), B(4, 5) and C(8, 2). Show that triangle ABC is isosceles and right-angled.`,`AB = √(3² + 4²) = √25 = 5`,`BC = √(4² + 3²) = √25 = 5`,`AC = √(7² + 1²) = √50`,`AB = BC, so it is isosceles`,`AB² + BC² = 25 + 25 = 50 = AC², so by Pythagoras <span class="ans">angle B = 90°</span>`),X(`Find the equation of the perpendicular bisector of A(2, 3) and B(6, 7).`,`Midpoint = ((2 + 6)/2, (3 + 7)/2) = (4, 5)`,`Gradient of AB = (7 − 3) ÷ (6 − 2) = 1`,`Perpendicular gradient = −1`,`y − 5 = −1(x − 4) → y = −x + 9`,`<span class="ans">y = 9 − x</span>`)],
+'area-perimeter':[X(`A garden is a 14 m by 10 m rectangle with a semicircle on one 14 m side. Find its area and perimeter. (π = 22/7)`,`Rectangle = 14 × 10 = 140 m²`,`Semicircle radius = 7 m: ½ × 22/7 × 49 = 77 m²`,`Area = 140 + 77 = 217 m²`,`Perimeter = 14 + 10 + 10 + half of 2 × 22/7 × 7 = 34 + 22`,`<span class="ans">217 m² and 56 m</span>`),X(`A lawn 20 m by 12 m has a path 2 m wide all round it. Find the area of the path and the cost of paving it at GH₵5 per m².`,`Outer rectangle = (20 + 4) by (12 + 4) = 24 × 16 = 384 m²`,`Lawn = 20 × 12 = 240 m²`,`Path = 384 − 240 = 144 m²`,`Cost = 144 × 5`,`<span class="ans">144 m², GH₵720</span>`)],
+surds:[X(`Expand and simplify (√3 + 2√2)(√3 − √2).`,`√3 × √3 = 3`,`√3 × (−√2) = −√6`,`2√2 × √3 = 2√6`,`2√2 × (−√2) = −2 × 2 = −4`,`3 − √6 + 2√6 − 4 = <span class="ans">√6 − 1</span>`),X(`Simplify 3/√2 + √50 − √8.`,`3/√2 = 3√2/2 (multiply top and bottom by √2)`,`√50 = 5√2 and √8 = 2√2`,`5√2 − 2√2 = 3√2 = 6√2/2`,`3√2/2 + 6√2/2 = <span class="ans">9√2/2</span>`)],
+indices:[X(`Simplify 27^(2/3) × 16^(−1/4) ÷ 8^(1/3).`,`27^(2/3) = (∛27)² = 3² = 9`,`16^(−1/4) = 1 ÷ ⁴√16 = 1/2`,`8^(1/3) = 2`,`9 × ½ ÷ 2 = <span class="ans">9/4</span>`),X(`Solve 9ˣ × 3^(x+1) = 243.`,`Write everything as powers of 3: 9ˣ = 3^(2x) and 243 = 3⁵`,`3^(2x) × 3^(x+1) = 3^(3x+1)`,`3x + 1 = 5 → 3x = 4`,`<span class="ans">x = 4/3</span>`),X(`Solve 2^(2x) − 6(2ˣ) + 8 = 0.`,`Let y = 2ˣ, so 2^(2x) = y²`,`y² − 6y + 8 = 0 → (y − 2)(y − 4) = 0`,`y = 2 → 2ˣ = 2 → x = 1`,`y = 4 → 2ˣ = 4 → x = 2`,`<span class="ans">x = 1 or x = 2</span>`)],
+logarithms:[X(`Without tables, simplify log √27 ÷ log 9.`,`√27 = 27^(½) = 3^(3/2), so log √27 = (3/2) log 3`,`9 = 3², so log 9 = 2 log 3`,`(3/2) log 3 ÷ 2 log 3 = 3/2 ÷ 2`,`<span class="ans">3/4</span>`),X(`Solve log₂(x + 3) + log₂(x − 3) = 4.`,`Adding logs → multiply: log₂[(x + 3)(x − 3)] = 4`,`x² − 9 = 2⁴ = 16 → x² = 25 → x = ±5`,`x = −5 makes x − 3 negative, and we cannot take the log of a negative number`,`<span class="ans">x = 5</span>`),X(`Use logarithm tables to evaluate 3.142 × 24.5.`,`log 3.142 = 0.4972`,`log 24.5 = 1.3892`,`Multiply → add the logs: 0.4972 + 1.3892 = 1.8864`,`Antilog of 1.8864: the 1 means 2 digits before the point`,`<span class="ans">≈ 76.98</span>`)],
+modular:[X(`Market day in a village comes every 5 days. If market day is on a Tuesday, on what day of the week is the 4th market day after it?`,`4 market days later = 4 × 5 = 20 days`,`20 mod 7 = 6 (20 = 2 × 7 + 6)`,`Count 6 days on from Tuesday`,`<span class="ans">Monday</span>`),X(`Find k and b if 6 + 4 ≡ k (mod 7) and 3 × 5 ≡ b (mod 6). Then list the numbers between 10 and 20 with m ≡ 2 (mod 3).`,`6 + 4 = 10 = 7 + 3 → k = 3`,`3 × 5 = 15 = 2 × 6 + 3 → b = 3`,`m leaves remainder 2 when divided by 3: 11, 14, 17, 20`,`<span class="ans">k = 3, b = 3; m = 11, 14, 17, 20</span>`)],
+simultaneous:[X(`Solve x/2 + y/3 = 4 and x/4 − y/6 = 0.`,`Clear fractions. First × 6: 3x + 2y = 24 …(1)`,`Second × 12: 3x − 2y = 0 …(2)`,`(1) + (2): 6x = 24 → x = 4`,`Into (2): 12 − 2y = 0 → y = 6`,`<span class="ans">x = 4, y = 6</span>`),X(`200 tickets were sold for a school play. Adults paid GH₵5 and children GH₵3. GH₵780 was collected. How many adults came?`,`Let a = adults, c = children`,`a + c = 200 …(1) and 5a + 3c = 780 …(2)`,`From (1): c = 200 − a`,`5a + 3(200 − a) = 780 → 2a + 600 = 780 → a = 90`,`<span class="ans">90 adults and 110 children</span> (check: 450 + 330 = 780 ✓)`),X(`The digits of a two-digit number add up to 9. When the digits are reversed, the number increases by 27. Find the number.`,`Let the tens digit be t and the units digit u. The number is 10t + u`,`t + u = 9 …(1)`,`(10u + t) − (10t + u) = 27 → 9u − 9t = 27 → u − t = 3 …(2)`,`(1) + (2): 2u = 12 → u = 6, t = 3`,`<span class="ans">36</span> (check: 63 − 36 = 27 ✓)`)],
+transformations:[X(`Triangle A(1, 1), B(3, 1), C(1, 4) is reflected in the line x = 2. Find the image.`,`In the line x = k, the rule is (x, y) → (2k − x, y). Here 2k = 4`,`A(1, 1) → (3, 1)`,`B(3, 1) → (1, 1)`,`C(1, 4) → (3, 4)`,`<span class="ans">A′(3, 1), B′(1, 1), C′(3, 4)</span>`),X(`P(2, 5) is mapped to P′(−5, 2). Describe the transformation, then find the image of Q(−3, 1).`,`(x, y) → (−y, x) is the rule for a 90° anticlockwise rotation`,`Check: (2, 5) → (−5, 2) ✓`,`Q(−3, 1) → (−1, −3)`,`<span class="ans">Rotation of 90° anticlockwise about O; Q′ = (−1, −3)</span>`),X(`Enlarge the point (3, 2) with centre (1, 1) and scale factor 2.`,`From the centre to the point: (3 − 1, 2 − 1) = (2, 1)`,`Multiply by 2: (4, 2)`,`Add back to the centre: (1 + 4, 1 + 2)`,`<span class="ans">(5, 3)</span>`)],
+data:[X(`Ages of 30 people: 10–14 (4), 15–19 (9), 20–24 (12), 25–29 (5). Give the class boundaries of 15–19, the modal class and the mean.`,`Class boundaries of 15–19: 14.5 and 19.5 (width 5)`,`Modal class (highest frequency): 20–24`,`Midpoints: 12, 17, 22, 27`,`Σfx = 48 + 153 + 264 + 135 = 600`,`<span class="ans">Mean = 600 ÷ 30 = 20 years</span>`),X(`A pie chart shows a family's monthly spending of GH₵2400: food 150°, rent 90°, transport x° and other 60°. Find x and the amount spent on food and on transport.`,`All angles add to 360°: 150 + 90 + x + 60 = 360 → x = 60`,`Food = 150/360 × 2400 = GH₵1000`,`Transport = 60/360 × 2400 = GH₵400`,`<span class="ans">x = 60; food GH₵1000; transport GH₵400</span>`)],
+ratio:[X(`Ama and Kofi invest GH₵4000 and GH₵6000 in a business. Ama first takes 10% of the GH₵2500 profit for managing it, and the rest is shared in the ratio of their investments. How much does each get?`,`Ama's managing share = 10% of 2500 = GH₵250`,`Left to share = 2500 − 250 = GH₵2250`,`Ratio 4000 : 6000 = 2 : 3, so 5 parts; 1 part = 450`,`Ama 2 × 450 = 900; Kofi 3 × 450 = 1350`,`<span class="ans">Ama GH₵1150 (250 + 900), Kofi GH₵1350</span>`),X(`A bus travels 120 km at 60 km/h, then another 120 km at 40 km/h. Find its average speed.`,`Time 1 = 120 ÷ 60 = 2 hours`,`Time 2 = 120 ÷ 40 = 3 hours`,`Average speed = total distance ÷ total time = 240 ÷ 5`,`<span class="ans">48 km/h</span> (not 50: it spent longer at the slower speed)`),X(`A district of 2500 km² has 450 000 people. Find its population density.`,`Density = people ÷ area`,`450 000 ÷ 2500`,`<span class="ans">180 people per km²</span>`)],
+sequences:[X(`A worker's salary starts at GH₵12 000 a year and rises by GH₵800 each year. Find the salary in the 10th year and the total earned in 10 years.`,`AP with a = 12 000, d = 800`,`T₁₀ = 12 000 + 9 × 800 = GH₵19 200`,`S₁₀ = 10/2 × (12 000 + 19 200) = 5 × 31 200`,`<span class="ans">GH₵19 200; total GH₵156 000</span>`),X(`The 2nd term of a GP is 6 and the 5th term is 162. Find the first term, the common ratio and which term is 1458.`,`ar = 6 and ar⁴ = 162`,`Divide: r³ = 27 → r = 3, so a = 2`,`2 × 3<sup>n−1</sup> = 1458 → 3<sup>n−1</sup> = 729 = 3⁶`,`n − 1 = 6`,`<span class="ans">a = 2, r = 3; 1458 is the 7th term</span>`)],
+mensuration:[X(`A semicircular sheet of radius 14 cm is bent into a cone. Find the base radius, the curved surface area and the volume of the cone. (π = 22/7)`,`Arc of the semicircle = ½ × 2 × 22/7 × 14 = 44 cm; it becomes the base circumference`,`2πr = 44 → r = 7 cm`,`Curved SA = area of the sheet = ½ × 22/7 × 14² = 308 cm²`,`Slant height l = 14, so height h = √(14² − 7²) = √147 ≈ 12.12 cm`,`V = ⅓ × 22/7 × 49 × 12.12`,`<span class="ans">r = 7 cm, curved SA 308 cm², V ≈ 622 cm³</span>`),X(`A cuboid tank 50 cm × 44 cm × 35 cm full of water is emptied into a cylinder of radius 35 cm. How deep is the water in the cylinder? (π = 22/7)`,`Water = 50 × 44 × 35 = 77 000 cm³`,`Cylinder base = 22/7 × 35 × 35 = 3850 cm²`,`Depth = volume ÷ base area = 77 000 ÷ 3850`,`<span class="ans">20 cm</span>`),X(`A right pyramid has a square base of side 6 cm and height 4 cm. Find its volume and total surface area.`,`V = ⅓ × base area × height = ⅓ × 36 × 4 = 48 cm³`,`Slant height of a face (from the middle of a base edge): √(4² + 3²) = 5 cm`,`Each triangle = ½ × 6 × 5 = 15 cm², four of them = 60 cm²`,`Total SA = 36 + 60`,`<span class="ans">48 cm³ and 96 cm²</span>`)],
+probability:[X(`Two fair dice are thrown. Find P(total = 7) and P(total is at least 10).`,`Draw the 6 × 6 table: 36 outcomes`,`Total 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 ways → 6/36 = 1/6`,`Total 10: 3 ways; 11: 2 ways; 12: 1 way → 6 ways`,`<span class="ans">P(7) = 1/6; P(at least 10) = 6/36 = 1/6</span>`),X(`The probability that Ama passes is 0.8 and that Kofi passes is 0.6. Find the probability that both pass, only one passes, and at least one passes.`,`Both: 0.8 × 0.6 = 0.48`,`Only Ama: 0.8 × 0.4 = 0.32; only Kofi: 0.2 × 0.6 = 0.12 → only one = 0.44`,`At least one = 1 − P(neither) = 1 − 0.2 × 0.4 = 0.92`,`<span class="ans">0.48, 0.44, 0.92</span> (check: 0.48 + 0.44 = 0.92 ✓)`)],
+vectors:[X(`Write the vector (10, 120°) (length 10 on a bearing of 120°) as a column vector.`,`Rule: (r, θ) → ${V('r sin θ','r cos θ')}`,`x = 10 sin 120° = 10 × 0.866 = 8.66`,`y = 10 cos 120° = 10 × (−0.5) = −5`,`<span class="ans">${V('8.66','−5')}</span>`),X(`p = ${V(2,'−1')} and q = ${V('−1',3)}. Find m and n so that mp + nq = ${V(4,3)}.`,`Top: 2m − n = 4 …(1)`,`Bottom: −m + 3n = 3 …(2)`,`From (1): n = 2m − 4. Into (2): −m + 6m − 12 = 3 → m = 3`,`n = 2(3) − 4 = 2`,`<span class="ans">m = 3, n = 2</span> (check: (6 − 2, −3 + 6) = (4, 3) ✓)`)],
+trigonometry:[X(`From a point 30 m from a building, the angle of elevation of the top of the building is 40°. The angle of elevation of the top of a flagpole on the building is 48°. Find the height of the flagpole.`,`Height to the top of the pole = 30 × tan 48° = 30 × 1.1106 = 33.32 m`,`Height of the building = 30 × tan 40° = 30 × 0.8391 = 25.17 m`,`Pole = 33.32 − 25.17`,`<span class="ans">≈ 8.1 m</span>`),X(`θ is acute and sin θ = 3/5. Without tables, find cos θ and tan θ.`,`Draw a right triangle with opposite = 3 and hypotenuse = 5`,`Adjacent = √(5² − 3²) = 4`,`cos θ = 4/5; tan θ = 3/4`,`<span class="ans">cos θ = 4/5, tan θ = 3/4</span>`),X(`Without tables, evaluate sin 60° × cos 30° + tan 45°.`,`sin 60° = √3/2 and cos 30° = √3/2`,`√3/2 × √3/2 = 3/4`,`tan 45° = 1`,`<span class="ans">3/4 + 1 = 7/4</span>`)],
+spread:[X(`x = 1, 2, 3, 4, 5 with frequencies 1, 2, 4, 2, 1. Find the variance and standard deviation.`,`Mean = (1 + 4 + 12 + 8 + 5) ÷ 10 = 3`,`(x − 3)²: 4, 1, 0, 1, 4`,`f(x − 3)²: 4, 2, 0, 2, 4 → total 12`,`Variance = 12 ÷ 10 = 1.2`,`<span class="ans">SD = √1.2 ≈ 1.10</span>`),X(`Find the interquartile and semi-interquartile ranges of 3, 5, 7, 8, 9, 11, 13.`,`7 values, already in order`,`Q₁ is the (7 + 1) ÷ 4 = 2nd value = 5`,`Q₃ is the 3 × 8 ÷ 4 = 6th value = 11`,`IQR = 11 − 5 = 6`,`<span class="ans">IQR 6, semi-IQR 3</span>`)],
+quadratics:[X(`Form the quadratic equation whose roots are −3 and 5/2.`,`x = −3 → (x + 3) = 0; x = 5/2 → (2x − 5) = 0`,`(x + 3)(2x − 5) = 0`,`2x² − 5x + 6x − 15 = 0`,`<span class="ans">2x² + x − 15 = 0</span>`),X(`Solve x² + 6x − 7 = 0 by completing the square.`,`Move the number: x² + 6x = 7`,`Add (6 ÷ 2)² = 9 to both sides: x² + 6x + 9 = 16`,`(x + 3)² = 16 → x + 3 = ±4`,`<span class="ans">x = 1 or x = −7</span>`),X(`You have drawn y = x² + 5x + 6. What line must you draw to solve x² + 5x + 4 = 0, and what are the roots?`,`Make the left side match the graph: x² + 5x + 4 = 0 → x² + 5x + 6 = 2`,`So draw the line y = 2`,`It cuts the curve at x = −4 and x = −1`,`<span class="ans">Draw y = 2; x = −4 or x = −1</span> (check: (x + 4)(x + 1) = 0 ✓)`)],
+variation:[X(`V varies jointly as h and the square of r. V = 66 when r = 3 and h = 7. Find V when r = 6 and h = 14.`,`V = khr²`,`66 = k × 7 × 9 → k = 66/63 = 22/21`,`V = 22/21 × 14 × 36`,`<span class="ans">V = 528</span>`),X(`Light intensity I varies inversely as the square of the distance d. I = 36 when d = 2. Find I when d = 6, and d when I = 9.`,`I = k ÷ d² → 36 = k ÷ 4 → k = 144`,`d = 6: I = 144 ÷ 36 = 4`,`I = 9: d² = 144 ÷ 9 = 16 → d = 4`,`<span class="ans">I = 4; d = 4</span>`)],
+logic:[X(`p: x is a prime number greater than 2. q: x is odd. Is p ⇒ q true? Write and test its converse and contrapositive.`,`Every prime above 2 is odd, so p ⇒ q is true`,`Converse q ⇒ p: "if x is odd, it is a prime greater than 2". False: 9 is odd but not prime`,`Contrapositive ~q ⇒ ~p: "if x is not odd, it is not a prime greater than 2"`,`<span class="ans">p ⇒ q true; converse false; contrapositive true</span>`),X(`Use a truth table to show that ~(p ∨ q) has the same truth values as ~p ∧ ~q.`,`p, q = T, T: p ∨ q = T → ~ is F; ~p ∧ ~q = F ∧ F = F`,`T, F: p ∨ q = T → F; F ∧ T = F`,`F, T: p ∨ q = T → F; T ∧ F = F`,`F, F: p ∨ q = F → T; T ∧ T = T`,`<span class="ans">Columns match (F, F, F, T), so they are equivalent</span>`)],
+'circle-theorems':[X(`O is the centre and AB is a chord. Angle OAB = 32°. C is on the major arc. Find angle AOB and angle ACB.`,`OA = OB (radii), so triangle OAB is isosceles: OBA = 32°`,`AOB = 180 − 32 − 32 = 116°`,`Angle at circumference = half the angle at the centre`,`<span class="ans">AOB = 116°, ACB = 58°</span>`),X(`Tangents TA and TB touch a circle with centre O. Angle ATB = 50°. Find angle AOB and angle OAB.`,`Tangent ⟂ radius: OAT = OBT = 90°`,`Quadrilateral OATB: AOB = 360 − 90 − 90 − 50 = 130°`,`OA = OB, so OAB = (180 − 130) ÷ 2`,`<span class="ans">AOB = 130°, OAB = 25°</span>`),X(`A chord of length 16 cm is in a circle of radius 10 cm. How far is the chord from the centre?`,`The perpendicular from the centre bisects the chord: 8 cm each side`,`d² = 10² − 8² = 100 − 64 = 36`,`<span class="ans">d = 6 cm</span>`)],
+bearings:[X(`A boat sails 8 km from A on a bearing of 040° to B, then 5 km on a bearing of 100° to C. Find AC and the bearing of C from A.`,`At B the bearing back to A is 040 + 180 = 220°, so angle ABC = 220 − 100 = 120°`,`Cosine rule: AC² = 8² + 5² − 2 × 8 × 5 × cos 120° = 89 + 40 = 129`,`AC = √129 ≈ 11.36 km`,`Sine rule: sin A = 5 × sin 120° ÷ 11.36 = 0.381 → A ≈ 22.4°`,`<span class="ans">AC ≈ 11.36 km on a bearing of 040 + 22.4 = 062.4°</span>`),X(`Write N35°E, S40°E, S20°W and N70°W as three-figure bearings.`,`N35°E: 35° from North towards East → 035°`,`S40°E: from South (180°) turn 40° back towards East → 140°`,`S20°W: from South turn 20° towards West → 200°`,`N70°W: from North turn 70° anticlockwise → 290°`,`<span class="ans">035°, 140°, 200°, 290°</span>`)],
+'cumulative-frequency':[X(`Heights of 50 plants (cm): 0–9 (5), 10–19 (12), 20–29 (18), 30–39 (10), 40–49 (5). Estimate Q₁, Q₃ and the semi-interquartile range.`,`Cumulative frequencies: 5, 17, 35, 45, 50`,`Q₁ is the 12.5th plant, in 10–19: 9.5 + (12.5 − 5) ÷ 12 × 10 = 15.75`,`Q₃ is the 37.5th plant, in 30–39: 29.5 + (37.5 − 35) ÷ 10 × 10 = 32`,`IQR = 32 − 15.75 = 16.25`,`<span class="ans">Q₁ ≈ 15.8, Q₃ = 32, semi-IQR ≈ 8.1 cm</span>`),X(`Marks of 40 students: 0–19 (4), 20–39 (10), 40–59 (14), 60–79 (8), 80–99 (4). If 30% must fail, estimate the pass mark.`,`30% of 40 = 12 students fail`,`Cumulative frequencies: 4, 14, 28, 36, 40`,`The 12th student is in 20–39`,`19.5 + (12 − 4) ÷ 10 × 20 = 19.5 + 16 = 35.5`,`<span class="ans">Pass mark about 36</span>`)],
+formulae:[X(`Given 1/f = 1/u + 1/v, make v the subject. Find v when u = 12 and f = 8.`,`1/v = 1/f − 1/u`,`Common denominator: 1/v = (u − f)/(fu)`,`Turn both sides upside down: v = fu/(u − f)`,`v = 8 × 12 ÷ (12 − 8) = 96 ÷ 4`,`<span class="ans">v = fu/(u − f); v = 24</span>`),X(`Simplify 1/(x − 2) + 2/(x + 1). For which values of x is it undefined?`,`Common denominator: (x − 2)(x + 1)`,`Top: (x + 1) + 2(x − 2) = 3x − 3`,`= 3(x − 1)/((x − 2)(x + 1))`,`<span class="ans">3(x − 1)/((x − 2)(x + 1)); undefined when x = 2 or x = −1</span>`),X(`Make l the subject of T = 2π√(l/g).`,`Divide by 2π: T/(2π) = √(l/g)`,`Square both sides: T²/(4π²) = l/g`,`Multiply by g`,`<span class="ans">l = gT²/(4π²)</span>`)],
+'compound-interest':[X(`GH₵5000 grows to GH₵6050 in 2 years at compound interest. Find the rate.`,`5000(1 + r)² = 6050`,`(1 + r)² = 1.21`,`1 + r = 1.1 → r = 0.1`,`<span class="ans">10% per year</span>`),X(`Esi saves GH₵1000 at the start of each year for 3 years at 10% compound interest (an annuity). How much has she at the end of year 3?`,`1st deposit grows for 3 years: 1000 × 1.1³ = 1331`,`2nd deposit grows for 2 years: 1000 × 1.1² = 1210`,`3rd deposit grows for 1 year: 1000 × 1.1 = 1100`,`<span class="ans">1331 + 1210 + 1100 = GH₵3641</span>`),X(`A machine costs GH₵12 000 and will be worth GH₵2000 as scrap after 5 years. Find the yearly depreciation by the straight-line method.`,`Total loss in value = 12 000 − 2000 = GH₵10 000`,`Spread equally over 5 years`,`<span class="ans">GH₵2000 per year</span>`)],
+'arcs-sectors':[X(`A sector of radius 7 cm has a perimeter of 25 cm. Find its angle. (π = 22/7)`,`Perimeter = r + r + arc → arc = 25 − 14 = 11 cm`,`Full circumference = 2 × 22/7 × 7 = 44 cm`,`Fraction = 11 ÷ 44 = ¼`,`<span class="ans">θ = 90°</span>`),X(`Find the area of the minor segment cut off by a 60° angle in a circle of radius 6 cm. (π = 3.142)`,`Sector = 60/360 × 3.142 × 36 = 18.852 cm²`,`Triangle = ½ × 6 × 6 × sin 60° = 18 × 0.8660 = 15.588 cm²`,`Segment = 18.852 − 15.588`,`<span class="ans">≈ 3.26 cm²</span>`)],
+'similar-shapes':[X(`In triangle ABC, DE ∥ BC with D on AB and E on AC. AD = 4 cm, DB = 6 cm and DE = 5 cm. Find BC and the ratio of the areas of ADE and ABC.`,`DE ∥ BC, so triangles ADE and ABC are similar`,`AB = 4 + 6 = 10, so k = 10 ÷ 4 = 2.5`,`BC = 5 × 2.5 = 12.5 cm`,`Areas: 4² : 10² = 16 : 100`,`<span class="ans">BC = 12.5 cm; areas 4 : 25</span>`),X(`On a map of scale 1 : 50 000, a farm has an area of 6 cm². Find its real area in km².`,`1 cm on the map = 50 000 cm = 0.5 km`,`1 cm² on the map = 0.5 × 0.5 = 0.25 km²`,`6 × 0.25`,`<span class="ans">1.5 km²</span>`)],
+'linear-programming':[X(`A caterer makes x meat pies and y fish pies. She needs at least 30 pies, at least 10 meat and at least 5 fish, and her oven holds at most 50. Meat pies cost GH₵4 and fish GH₵3 to make. Find the cheapest plan.`,`Inequalities: x + y ≥ 30, x + y ≤ 50, x ≥ 10, y ≥ 5`,`Corners: (10, 20), (25, 5), (45, 5), (10, 40)`,`Cost C = 4x + 3y: 100, 115, 195, 160`,`<span class="ans">10 meat and 20 fish pies, costing GH₵100</span>`),X(`Find the maximum of P = 2x + 3y subject to x ≥ 0, y ≥ 0, x + 2y ≤ 8 and 3x + 2y ≤ 12.`,`Corners on the axes: (0, 0), (4, 0) from 3x = 12, (0, 4) from 2y = 8`,`Where the lines meet: subtract (3x + 2y) − (x + 2y) = 12 − 8 → x = 2, y = 3`,`P at each corner: 0, 8, 12, 13`,`<span class="ans">Maximum P = 13 at (2, 3)</span>`)],
+business:[X(`Yaw buys 500 shares at GH₵2.40 each. The company pays a dividend of 30 pesewas per share. Find the cost, the dividend he receives and the yield.`,`Cost = 500 × 2.40 = GH₵1200`,`Dividend = 500 × 0.30 = GH₵150`,`Yield = 150 ÷ 1200 × 100`,`<span class="ans">Cost GH₵1200, dividend GH₵150, yield 12.5%</span>`),X(`A GH₵10 000 government bond pays 8% interest a year, in two equal payments. Find each payment and the total interest over 3 years.`,`Interest per year = 8% of 10 000 = GH₵800`,`Each half-year payment = 800 ÷ 2 = GH₵400`,`3 years = 6 payments`,`<span class="ans">GH₵400 each; GH₵2400 in total</span>`),X(`$1 = GH₵15 and £1 = $1.25. Change £80 to cedis.`,`£1 = 1.25 × 15 = GH₵18.75`,`£80 = 80 × 18.75`,`<span class="ans">GH₵1500</span>`)],
+'sine-cosine-rules':[X(`A triangle has sides 7 cm, 8 cm and 13 cm. Find its largest angle and its area.`,`Largest angle is opposite 13: cos C = (49 + 64 − 169) ÷ (2 × 7 × 8)`,`= −56 ÷ 112 = −0.5 → C = 120°`,`Area = ½ × 7 × 8 × sin 120° = 28 × 0.866`,`<span class="ans">C = 120°, area ≈ 24.2 cm²</span>`),X(`In triangle PQR, angle P = 40°, angle Q = 75° and PQ = 20 m. Find PR.`,`Angle R = 180 − 40 − 75 = 65° (opposite PQ)`,`PR is opposite Q: PR/sin 75° = 20/sin 65°`,`PR = 20 × 0.9659 ÷ 0.9063`,`<span class="ans">PR ≈ 21.3 m</span>`)],
+'trig-graphs':[X(`Make a table for y = 2 sin x + cos x for x = 0°, 30°, …, 180°, and estimate its maximum.`,`sin x: 0, 0.5, 0.866, 1, 0.866, 0.5, 0`,`cos x: 1, 0.866, 0.5, 0, −0.5, −0.866, −1`,`y: 1, 1.87, 2.23, 2, 1.23, 0.13, −1`,`Plot the points and join them with a smooth curve`,`<span class="ans">Maximum about 2.24, near x = 63°</span>`),X(`Solve tan x = −1 for 0° ≤ x ≤ 360°.`,`tan⁻¹(1) = 45°`,`tan is negative between 90°–180° and 270°–360°`,`180 − 45 = 135° and 360 − 45 = 315°`,`<span class="ans">x = 135° or 315°</span>`)],
+loci:[X(`A and B are 6 cm apart. Find how many points are 4 cm from A and equally far from A and B, and how far each is from AB.`,`Equally far from A and B → the perpendicular bisector of AB (3 cm from A)`,`4 cm from A → a circle of radius 4 cm, centre A`,`The circle cuts the bisector twice, once on each side of AB`,`Distance from AB: √(4² − 3²) = √7`,`<span class="ans">2 points, each ≈ 2.65 cm from AB</span>`),X(`Construct triangle ABC with AB = 8 cm, angle A = 60° and angle B = 45°. Calculate AC to check your drawing.`,`Draw AB = 8 cm`,`At A construct 60°; at B construct 45° (bisect a 90° angle)`,`The two arms meet at C`,`Check: C = 75°, so AC = 8 × sin 45° ÷ sin 75° = 8 × 0.7071 ÷ 0.9659`,`<span class="ans">AC ≈ 5.86 cm</span>`),X(`Construct an angle of 75°.`,`Construct 90° at the point`,`On the same arc, construct 60°`,`Bisect the angle between the 60° and 90° arms: halfway is 75°`,`<span class="ans">60° + 15° = 75°</span>`)],
+scatter:[X(`Hours studied 1, 2, 3, 4, 5 gave marks 35, 45, 50, 62, 68. Find the mean point, draw a line of best fit through it, and estimate the mark for 3.5 hours.`,`x̄ = 15 ÷ 5 = 3; ȳ = 260 ÷ 5 = 52 → mean point (3, 52)`,`Draw the line through (3, 52) following the dots; its gradient is about 8`,`Equation: y − 52 = 8(x − 3) → y = 8x + 28`,`x = 3.5: y = 28 + 28 = 56`,`<span class="ans">About 56 marks</span> (lines drawn by eye may give a slightly different answer)`),X(`Towns that sell more umbrellas also have more road accidents. Does buying umbrellas cause accidents?`,`The scatter graph shows strong positive correlation`,`But both go up because of a third thing: rainy weather`,`<span class="ans">No. Correlation does not prove one thing causes the other</span>`)]
+};
+T.forEach(t=>t.ex.push(...(MOREX2[t.id]||[])));
+T.sort((a,b)=>a.y-b.y||a.s-b.s);
+
+const norm=s=>{s=String(s).toLowerCase().replace(/gh₵|ghc|ghs|cedis|degrees|dollars|cm³|cm²|cm|°|%|\$|£/g,'').replace(/[\s{}]/g,'').replace(/[×*]/g,'x').replace(/[−–]/g,'-').replace(/÷/g,'/').replace(/^[a-z]=/,'').replace(/(\d)(km\/h|km|m|litres|litre|l|kg|hours|days|units)$/,'$1');if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');return s};
+const num=s=>{const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return m[1]/m[2];return /^-?\d*\.?\d+$/.test(s)?+s:NaN};
+const ok=(inp,ans)=>ans.some(a=>{const x=norm(inp),y=norm(a);if(!x)return false;if(x===y||x.replace(/[()]/g,'')===y.replace(/[()]/g,''))return true;const p=num(x),q=num(y);return !isNaN(p)&&!isNaN(q)&&Math.abs(p-q)<=0.005*Math.max(1,Math.abs(q))});
+console.assert(ok('0.5',['1/2'])&&ok('(5, 4)',['(5,4)'])&&ok('5,4',['(5,4)'])&&!ok('6',['5'])&&ok('x = 3',['3'])&&ok('10,000',['10000'])&&ok('X > 3',['x>3'])&&ok('7.2 × 10^4',['7.2x10^4'])&&!ok('',['0']),'answer checker self-test failed');
+
+const store={get(){try{return JSON.parse(localStorage.getItem('cm-done')||'[]')}catch(e){return []}},set(v){try{localStorage.setItem('cm-done',JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get()),yr=0,q='',cur=T[0].id;
+const $=id=>document.getElementById(id);
+
+const prog=()=>{$('progtxt').textContent=`${done.size} of ${T.length} topics done`;$('progbar').style.width=(done.size/T.length*100)+'%'};
+
+const nav=()=>{
+  const list=T.filter(t=>(!yr||t.y===yr)&&(!q||(t.t+' '+t.simple).toLowerCase().includes(q)));
+  $('nav').innerHTML=S.map((s,i)=>{const g=list.filter(t=>t.s===i);return g.length?`<div class="strand">${s}</div>`+g.map(t=>`<button class="tlink" data-id="${t.id}" aria-current="${t.id===cur}"><span>${t.t}<br><small>SHS ${t.y}</small></span>${done.has(t.id)?'<span class="ok" aria-label="done">✓</span>':''}</button>`).join('')+`<button class="tlink rv" data-id="review-${i}" aria-current="${cur==='review-'+i}"><span>${s} review<br><small>10 mixed questions, WASSCE style</small></span></button>`:''}).join('')||'<p class="meta">No topic matches that search.</p>';
+};
+
+let cT=null;
+const pqs=t=>t.pr.map((p,k)=>`<div class="pq" data-k="${k}"><div><b>Q${k+1}.</b> ${p.q}</div><form class="row"><input id="a-${t.id}-${k}" autocomplete="off" aria-label="Your answer to question ${k+1}" placeholder="Your answer"><button class="btn">Check</button><button type="button" class="btn alt" data-hint>Hint</button><button type="button" class="btn alt" data-sol>Show answer</button></form><div class="fb" aria-live="polite"></div></div>`).join('');
+const showReview=s=>{
+  const pool=T.filter(t=>t.s===s).flatMap(t=>t.pr.map(p=>({...p,q:`<span class="meta">${t.t}</span><br>${p.q}`})));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  cT={id:'review-'+s,review:true,pr:pool.slice(0,10)};cur=cT.id;
+  $('main').innerHTML=`<div class="meta">Mixed review · SHS 1 to 3</div><h2>${S[s]} review</h2>
+<p class="simple">Ten questions picked at random from every ${S[s].toLowerCase()} topic, like a WASSCE paper. The grey line above each question names its topic, so you know what to revise when one goes wrong.</p>
+<p class="score">Score: <span id="score">0</span> / ${cT.pr.length}</p>
+${pqs(cT)}
+<div class="btns"><button class="btn" data-go="review-${s}">New set of 10 questions</button></div>`;
+  nav();
+  if(location.hash.slice(1)!==cT.id)history.replaceState(null,'','#'+cT.id);
+};
+const show=id=>{
+  const rv=/^review-(\d)$/.exec(id);if(rv)return showReview(+rv[1]);
+  const i=Math.max(0,T.findIndex(t=>t.id===id)),t=T[i];cur=t.id;cT=t;
+  const pv=T[i-1],nx=T[i+1];
+  $('main').innerHTML=`<div class="meta">SHS ${t.y} · ${S[t.s]}</div><h2>${t.t}</h2>
+<p class="simple">${t.simple}</p>
+<h3>Remember</h3><div class="rules">${t.rules.map(r=>`<div>${r}</div>`).join('')}</div>
+<div class="tip"><b>Watch out:</b> ${t.tip}</div>
+<h3>Worked examples</h3><p class="how">Try each one yourself first, then reveal the working one step at a time.</p>
+${t.ex.map((e,k)=>`<div class="paper"><span class="n">${k+1}.</span><p class="q">${e.q}</p><ol class="steps">${e.steps.map((s,j)=>`<li ${j?'hidden':''}><b class="s">Step ${j+1}</b>${s}</li>`).join('')}</ol><div class="btns"><button class="btn" data-next>Show next step</button><button class="btn alt" data-all>Show all</button></div></div>`).join('')}
+<h3>Try it yourself</h3>
+${pqs(t)}
+<div class="btns"><button class="btn ${done.has(t.id)?'done':''}" id="mark">${done.has(t.id)?'✓ Topic done':'Mark this topic as done'}</button></div>
+<div class="pager">${pv?`<button class="btn alt" data-go="${pv.id}">← ${pv.t}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${nx.t} →</button>`:''}</div>`;
+  nav();
+  if(location.hash.slice(1)!==t.id)history.replaceState(null,'','#'+t.id);
+};
+
+const setDone=(id,v)=>{v?done.add(id):done.delete(id);store.set([...done]);prog()};
+
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const card=b.closest('.paper'),pq=b.closest('.pq'),t=cT;
+  if(b.hasAttribute('data-next')){const h=card.querySelector('li[hidden]');if(h)h.hidden=false;if(!card.querySelector('li[hidden]'))b.textContent='All steps shown ✓';}
+  else if(b.hasAttribute('data-all')){card.querySelectorAll('li[hidden]').forEach(l=>l.hidden=false);card.querySelector('[data-next]').textContent='All steps shown ✓';}
+  else if(b.hasAttribute('data-hint')){const p=t.pr[pq.dataset.k],f=pq.querySelector('.fb');f.className='fb';f.textContent='Hint: '+p.h;}
+  else if(b.hasAttribute('data-sol')){const p=t.pr[pq.dataset.k],f=pq.querySelector('.fb');f.className='fb';f.innerHTML='Answer: <span class="sol"></span>';f.querySelector('.sol').textContent=p.sol;}
+  else if(b.dataset.go){show(b.dataset.go);window.scrollTo({top:0});}
+  else if(b.id==='mark'){setDone(cur,!done.has(cur));show(cur);}
+});
+$('main').addEventListener('submit',e=>{
+  e.preventDefault();const pq=e.target.closest('.pq'),t=cT,p=t.pr[pq.dataset.k],inp=pq.querySelector('input'),f=pq.querySelector('.fb');
+  if(!inp.value.trim()){f.className='fb bad';f.textContent='Type an answer first.';return}
+  const good=ok(inp.value,p.a);pq.dataset.right=good?'1':'';
+  f.className='fb '+(good?'good':'bad');
+  f.textContent=good?['✓ Correct, well done!','✓ Yes! Great work.','✓ Spot on.'][pq.dataset.k%3]:'✗ Not quite. Check your working, or tap Hint.';
+  if(cT.review)$('score').textContent=document.querySelectorAll('.pq[data-right="1"]').length;
+  else if(good&&[...document.querySelectorAll('.pq')].every(x=>x.dataset.right)&&!done.has(cur)){setDone(cur,true);const m=$('mark');m.className='btn done';m.textContent='✓ Topic done';nav();f.textContent+=' You got every question right, so this topic is ticked off.';}
+});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('.tlink');if(!b)return;show(b.dataset.id);if(innerWidth<860)$('navbox').open=false;$('main').scrollIntoView({block:'start'})});
+$('search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();nav()});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{yr=+c.dataset.y;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));nav()}));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&(T.some(t=>t.id===h)||/^review-\d$/.test(h)))show(h)});
+
+if(innerWidth>=860)$('navbox').open=true;
+prog();show(location.hash.slice(1)||T[0].id);
+}
+</script>
+</body>
+</html>
